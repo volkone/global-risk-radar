@@ -1,37 +1,37 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-28T11:45:45.967720+00:00",
+  "generated_at": "2026-11-28T20:03:39.877869+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 33.4,
+    "score": 33.8,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
       {
         "metric": "hy",
         "weight": 25,
-        "signal": 28.67,
+        "signal": 29.5,
         "eligible": true,
         "reason": null,
-        "contribution": 7.963888888888889
+        "contribution": 8.194444444444445
       },
       {
         "metric": "ig",
         "weight": 10,
-        "signal": 19.2,
+        "signal": 19.6,
         "eligible": true,
         "reason": null,
-        "contribution": 2.1333333333333333
+        "contribution": 2.1777777777777776
       },
       {
         "metric": "vix",
         "weight": 20,
-        "signal": 43.52,
+        "signal": 44.85,
         "eligible": true,
         "reason": null,
-        "contribution": 9.671111111111113
+        "contribution": 9.966666666666667
       },
       {
         "metric": "indices",
@@ -52,10 +52,10 @@
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 25.83,
+        "signal": 23.33,
         "eligible": true,
         "reason": null,
-        "contribution": 1.4349999999999998
+        "contribution": 1.296111111111111
       },
       {
         "metric": "breadth",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-11-28T11:45:44.073681+00:00"
+    "as_of": "2026-11-28T20:03:36.410701+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -78,7 +78,7 @@
     "as_of": null,
     "quality_gate": {
       "status": "BLOCKED",
-      "evaluated_for_date": "2026-11-28",
+      "evaluated_for_date": "2026-11-29",
       "checks": [
         {
           "id": "publication",
@@ -108,7 +108,7 @@
           "id": "current_forecast",
           "label": "當日可追溯前瞻分數",
           "passed": false,
-          "evidence": "storage/prospective/forecasts/2026-11-28.json"
+          "evidence": "storage/prospective/forecasts/2026-11-29.json"
         }
       ],
       "blockers": [
