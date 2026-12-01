@@ -15,6 +15,7 @@ CATALOG=[
 ("margin","台股融資餘額","台股","TWSE/TPEx","daily"),("maint","全市場整戶擔保維持率","台股","TWSE 臺股儀表板","daily"),("inst","三大法人及期貨部位","台股","TWSE/TAIFEX","daily"),("taiex","台股回撤與成交量","台股","TWSE","daily"),("fx","美元兌新台幣與美元指數","匯率","Yahoo Finance 非官方","daily")]
 FRED={"hy":"BAMLH0A0HYM2","ig":"BAMLC0A0CM","vix":"VIXCLS","us10y":"DGS10","nfci":"NFCI"}
 YAHOO={"ndx":"%5ENDX","spx":"%5EGSPC","tw":"%5ETWII","twd":"TWD%3DX","sox":"%5ESOX","dxy":"DX-Y.NYB"}
+US_CLOSE_KEYS={"ndx","spx","sox"}
 # The existing collector and the supplemental Taiwan monitor use separate
 # request budgets. The monitor fetches issuer quote batches only in trading hours.
 MAX_REQUESTS=int(os.getenv("MAX_REQUESTS_PER_RUN","25"))
@@ -74,8 +75,13 @@ def fred(series):
   except (ValueError,TypeError,KeyError):pass
  if not rows:raise ValueError("FRED_empty_observations")
  return rows,"FRED official API"
-def yahoo(symbol):
- j=json.loads(fetch("https://query1.finance.yahoo.com/v8/finance/chart/"+symbol+"?range=1y&interval=1d"))["chart"]["result"][0]
+def yahoo(symbol, *, completed_through=None):
+ raw=json.loads(fetch("https://query1.finance.yahoo.com/v8/finance/chart/"+symbol+"?range=1y&interval=1d"))
+ if completed_through:
+  closes=crash_watch.us_prices(raw,urllib.parse.unquote(symbol))
+  return [(session,value) for session,value in sorted(closes.items())
+          if value is not None and session<=completed_through]
+ j=raw["chart"]["result"][0]
  return [(datetime.datetime.fromtimestamp(t,datetime.timezone.utc).strftime("%Y-%m-%d"),float(v)) for t,v in zip(j["timestamp"],j["indicators"]["quote"][0]["close"]) if v is not None]
 def entry(rows,url,unit=""):
  if not rows:raise ValueError("empty source")
@@ -273,13 +279,17 @@ def main():
     print("FRED",k,"unavailable",str(exc)[:150],flush=True)
  taiwan(metrics,old)
  prices={}
+ completed_us=crash_watch.expected_us_session(NOW)
  for k,s in YAHOO.items():
-  try:prices[k]=yahoo(s)
+  if k in US_CLOSE_KEYS and not completed_us:continue
+  try:
+   rows=yahoo(s,completed_through=completed_us if k in US_CLOSE_KEYS else None)
+   if rows:prices[k]=rows
   except Exception:pass
  if "ndx" in prices:
   a=prices["ndx"];high=max(v for _,v in a);e=entry(a,"https://finance.yahoo.com/quote/%5ENDX/","points")
   e["drawdown_pct"]=round(100*(high-a[-1][1])/high,2);e["reference"]="近一年最高收盤價"
-  if "spx" in prices:e["spx"]=round(prices["spx"][-1][1],2)
+  if "spx" in prices and prices["spx"][-1][0]==a[-1][0]:e["spx"]=round(prices["spx"][-1][1],2)
   e["checked_at"]=NOW.isoformat()
   metrics["indices"].update(e)
  # Keep vendor quotes as a same-day comparison only. TWSE owns the display close.
@@ -294,8 +304,8 @@ def main():
   metrics["fx"].update(entry(prices["twd"],"https://finance.yahoo.com/quote/TWD=X/","TWD per USD"))
   metrics["fx"]["checked_at"]=NOW.isoformat()
   if "dxy" in prices:metrics["fx"]["dxy"]=round(prices["dxy"][-1][1],2)
- if "sox" in prices and "ndx" in prices:
-  metrics["breadth"].update({"status":"partial","value":round(prices["sox"][-1][1]/prices["ndx"][-1][1],4),"date":min(prices["sox"][-1][0],prices["ndx"][-1][0]),"unit":"SOX/NDX","reason":"只有半導體相對強弱，市場廣度未取得","source_url":"https://finance.yahoo.com/quote/%5ESOX/"})
+ if "sox" in prices and "ndx" in prices and prices["sox"][-1][0]==prices["ndx"][-1][0]:
+  metrics["breadth"].update({"status":"partial","value":round(prices["sox"][-1][1]/prices["ndx"][-1][1],4),"date":prices["sox"][-1][0],"unit":"SOX/NDX","reason":"只有半導體相對強弱，市場廣度未取得","source_url":"https://finance.yahoo.com/quote/%5ESOX/"})
  for key in ("indices","fx","breadth"):
   if metrics[key]["status"]=="unavailable" and cached(metrics,old,key):metrics[key]["cache_status"]="stale"
  alerts={}

@@ -70,7 +70,17 @@
         "dealer_twd": 199731650,
         "total_twd": 26544243184,
         "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
-      }
+      },
+      "margin_twd": 434052438000,
+      "margin_source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
+      "margin_references": {
+        "2026-11-30": 431064581000,
+        "2026-11-24": 453505173000
+      },
+      "prior_date": "2026-11-30",
+      "five_day_prior_date": "2026-11-24",
+      "one_day_pct": 0.6931344239,
+      "five_day_pct": -4.2894185465
     },
     "credit": {
       "date": "2026-11-30",
@@ -143,9 +153,9 @@
     }
   },
   "source_checks": {
-    "tw_margin": "2026-11-30T16:34:29.951522+00:00",
+    "tw_margin": "2026-12-01T16:52:26.146812+00:00",
     "tw_cash_inst": "2026-12-01T11:52:42.746177+00:00",
-    "tw_futures": "2026-11-30T16:34:28.419441+00:00"
+    "tw_futures": "2026-12-01T16:52:25.142628+00:00"
   },
   "updated_utc": "2026-12-01T11:52:54.754324+00:00",
   "request_stats": {
@@ -2203,28 +2213,28 @@
       "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳",
       "official_sources": {
         "margin": {
-          "status": "ok",
-          "provider": "TWSE",
+          "date": "2026-12-01",
+          "value": 434052438000,
           "unit": "TWD",
-          "date": "2026-11-30",
           "scope": "TWSE上市市場",
-          "value": 431064581000,
+          "provider": "TWSE",
+          "status": "ok",
           "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
-          "checked_at": "2026-11-30T16:34:29.951522+00:00",
+          "checked_at": "2026-12-01T16:52:26.146812+00:00",
           "source_unit": "仟元",
-          "amount_thousands": 431064581,
+          "amount_thousands": 434052438,
           "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳"
         }
       },
       "provider": "TWSE",
       "unit": "TWD",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "scope": "TWSE上市市場",
-      "value": 431064581000,
+      "value": 434052438000,
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
-      "checked_at": "2026-11-30T16:34:29.951522+00:00",
+      "checked_at": "2026-12-01T16:52:26.146812+00:00",
       "source_unit": "仟元",
-      "amount_thousands": 431064581
+      "amount_thousands": 434052438
     },
     "maint": {
       "name": "全市場整戶擔保維持率",
@@ -2295,13 +2305,13 @@
           "status": "ok",
           "provider": "TAIFEX",
           "unit": "口",
-          "date": "2026-11-30",
+          "date": "2026-12-01",
           "contract": "臺股期貨",
           "trader": "外資及陸資",
-          "foreign_tx_net_oi": -109983,
-          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F11%2F30&commodityId=TXF&queryType=1",
-          "source_sha256": "af7f8caef3de113da4359dea487a92f61655b65534971c32736ea91c6c653c80",
-          "checked_at": "2026-11-30T16:34:28.419441+00:00"
+          "foreign_tx_net_oi": -110584,
+          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F01&commodityId=TXF&queryType=1",
+          "source_sha256": "f39e6816a548f284f23e6740aebe83d13430cf7b60bbc3efa0146866acfeb280",
+          "checked_at": "2026-12-01T16:52:25.142628+00:00"
         }
       },
       "cash_categories": [
@@ -2331,10 +2341,10 @@
         }
       ],
       "cash_date": "2026-12-01",
-      "foreign_tx_net_oi": -109983,
-      "futures_date": "2026-11-30",
+      "foreign_tx_net_oi": -110584,
+      "futures_date": "2026-12-01",
       "futures_contract": "臺股期貨",
-      "date": "2026-11-30"
+      "date": "2026-12-01"
     },
     "taiex": {
       "name": "台股回撤與成交量",
