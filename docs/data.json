@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-01",
-    "checked_at": "2026-12-01T01:54:38.511632+00:00",
+    "checked_at": "2026-12-01T11:52:44.567879+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -32,67 +32,50 @@
       }
     },
     "market": {
-      "quote_at": "2026-12-01T09:54:00+08:00",
-      "taiex_pct": 1.4124425,
-      "tpex_pct": 4.470619288,
-      "relative_pp": 3.058176788,
-      "gap_pct": -0.0023832946,
-      "mode": "intraday",
+      "mode": "close",
       "date": "2026-12-01",
+      "checked_at": "2026-12-01T11:52:44.567879+00:00",
+      "taiex_pct": 1.0226036034,
       "tse": {
-        "up": 682,
-        "down": 260,
-        "flat": 79,
-        "limit_down": 1,
-        "compared": 1021,
-        "down_pct": 25.47,
-        "limit_down_pct": 0.1,
-        "members": 1092,
-        "returned": 1092,
-        "coverage_pct": 93.5,
-        "limit_coverage_pct": 100.0
+        "up": 676,
+        "down": 323,
+        "flat": 81,
+        "limit_down": 0,
+        "compared": 1080,
+        "down_pct": 29.91,
+        "limit_down_pct": 0.0,
+        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261201&type=MS&response=json"
       },
       "otc": {
-        "up": 584,
-        "down": 126,
-        "flat": 57,
-        "limit_down": 0,
-        "compared": 767,
-        "down_pct": 16.43,
-        "limit_down_pct": 0.0,
-        "members": 899,
-        "returned": 897,
-        "coverage_pct": 85.32,
-        "limit_coverage_pct": 99.87
+        "up": 634,
+        "down": 182,
+        "flat": 63,
+        "limit_down": 1,
+        "compared": 879,
+        "down_pct": 20.71,
+        "limit_down_pct": 0.11,
+        "index_pct": 4.7411659903,
+        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F12%2F01&response=json"
       },
-      "captured_at": "2026-12-01T01:55:28.868322+00:00",
-      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
-      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
+      "tpex_pct": 4.7411659903,
+      "relative_pp": 3.7185623869,
+      "gap_pct": -0.0023832946,
+      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json"
     },
     "leverage": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "cash": {
-        "foreign_twd": 34254630830,
-        "trust_twd": 12436723277,
-        "dealer_twd": 6993378522,
-        "total_twd": 53684732629,
+        "foreign_twd": 1760685646,
+        "trust_twd": 24583825888,
+        "dealer_twd": 199731650,
+        "total_twd": 26544243184,
         "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
-      },
-      "margin_twd": 431064581000,
-      "margin_source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
-      "margin_references": {
-        "2026-11-23": 433807523000,
-        "2026-11-27": 430171978000
-      },
-      "prior_date": "2026-11-27",
-      "five_day_prior_date": "2026-11-23",
-      "one_day_pct": 0.207499104,
-      "five_day_pct": -0.6322947055
+      }
     },
     "credit": {
       "date": "2026-11-30",
-      "expected_date": "2026-11-30",
-      "status": "ok",
+      "expected_date": "2026-12-01",
+      "status": "pending",
       "source_url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html",
       "disposal_accounts": 21,
       "disposal_twd": 6439516,
@@ -106,54 +89,53 @@
       "change_5d_pp": 18.91
     },
     "trend_breadth": {
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "markets": {
         "tse": {
+          "stocks_with_close": 1084,
           "ma20": {
-            "above": 236,
-            "eligible": 1073,
-            "pct": 21.9944
+            "above": 373,
+            "eligible": 1071,
+            "pct": 34.8273
           },
           "ma60": {
-            "above": 76,
-            "eligible": 1029,
-            "pct": 7.3858
+            "above": 93,
+            "eligible": 1027,
+            "pct": 9.0555
           },
-          "stocks_with_close": 1083,
-          "ma20_change_5d_pp": 18.81,
-          "ma60_change_5d_pp": 4.18,
-          "date": "2026-11-30",
-          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261130&type=ALLBUT0999",
+          "ma20_change_5d_pp": 22.36,
+          "ma60_change_5d_pp": 1.38,
+          "date": "2026-12-01",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?response=json&date=20261201&type=ALLBUT0999",
           "status": "ok"
         },
         "otc": {
+          "stocks_with_close": 879,
           "ma20": {
-            "above": 147,
-            "eligible": 760,
-            "pct": 19.3421
+            "above": 274,
+            "eligible": 758,
+            "pct": 36.1478
           },
           "ma60": {
-            "above": 66,
+            "above": 75,
             "eligible": 683,
-            "pct": 9.6633
+            "pct": 10.981
           },
-          "stocks_with_close": 876,
-          "ma20_change_5d_pp": 15.14,
-          "ma60_change_5d_pp": 5.14,
-          "date": "2026-11-30",
-          "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F11%2F30&id=&response=json",
+          "ma20_change_5d_pp": 22.95,
+          "ma60_change_5d_pp": 2.1,
+          "date": "2026-12-01",
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F12%2F01&id=&response=json",
           "status": "ok"
         }
       }
     },
     "request_stats": {
-      "requests": 17,
-      "success": 17,
+      "requests": 6,
+      "success": 6,
       "failure": 0,
       "by_host": {
-        "mis.twse.com.tw": 15,
-        "openapi.twse.com.tw": 1,
-        "www.tpex.org.tw": 1
+        "www.twse.com.tw": 4,
+        "www.tpex.org.tw": 2
       },
       "errors": [],
       "skipped": [],
@@ -162,15 +144,16 @@
   },
   "source_checks": {
     "tw_margin": "2026-11-30T16:34:29.951522+00:00",
-    "tw_cash_inst": "2026-11-30T16:35:58.692742+00:00",
+    "tw_cash_inst": "2026-12-01T11:52:42.746177+00:00",
     "tw_futures": "2026-11-30T16:34:28.419441+00:00"
   },
-  "updated_utc": "2026-12-01T01:55:29.040669+00:00",
+  "updated_utc": "2026-12-01T11:52:54.754324+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 8,
+    "success": 8,
     "failure": 0,
     "by_host": {
+      "www.twse.com.tw": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -1780,7 +1763,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 27065.432,
+      "value": 27065.43,
       "date": "2026-11-30",
       "unit": "points",
       "source_url": "https://finance.yahoo.com/quote/%5ENDX/",
@@ -2143,13 +2126,13 @@
         },
         {
           "date": "2026-11-30",
-          "value": 27065.432
+          "value": 27065.43
         }
       ],
       "drawdown_pct": 13.32,
       "reference": "近一年最高收盤價",
       "spx": 7344.73,
-      "checked_at": "2026-12-01T01:54:37.324285+00:00"
+      "checked_at": "2026-12-01T11:52:42.746177+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -2267,12 +2250,8 @@
       "reason": "法人現貨金額與期貨口數分別顯示",
       "official_sources": {
         "cash_inst": {
-          "status": "ok",
-          "provider": "TWSE",
-          "unit": "TWD",
-          "date": "2026-11-30",
+          "checked_at": "2026-12-01T11:52:42.746177+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
-          "checked_at": "2026-11-30T16:35:58.692742+00:00",
           "records": 6,
           "sample_fields": [
             "單位名稱",
@@ -2280,22 +2259,24 @@
             "賣出金額",
             "買賣差額"
           ],
+          "date": "2026-12-01",
+          "status": "ok",
           "categories": [
             {
               "name": "自營商(自行買賣)",
-              "net_twd": 426454908
+              "net_twd": -1134093807
             },
             {
               "name": "自營商(避險)",
-              "net_twd": 6566923614
+              "net_twd": 1333825457
             },
             {
               "name": "投信",
-              "net_twd": 12436723277
+              "net_twd": 24583825888
             },
             {
               "name": "外資及陸資(不含外資自營商)",
-              "net_twd": 34254630830
+              "net_twd": 1760685646
             },
             {
               "name": "外資自營商",
@@ -2303,9 +2284,11 @@
             },
             {
               "name": "合計",
-              "net_twd": 53684732629
+              "net_twd": 26544243184
             }
           ],
+          "unit": "TWD",
+          "provider": "TWSE",
           "reason": "集中市場法人現貨買賣超金額；外資自營商不重複計入合計"
         },
         "futures": {
@@ -2324,19 +2307,19 @@
       "cash_categories": [
         {
           "name": "自營商(自行買賣)",
-          "net_twd": 426454908
+          "net_twd": -1134093807
         },
         {
           "name": "自營商(避險)",
-          "net_twd": 6566923614
+          "net_twd": 1333825457
         },
         {
           "name": "投信",
-          "net_twd": 12436723277
+          "net_twd": 24583825888
         },
         {
           "name": "外資及陸資(不含外資自營商)",
-          "net_twd": 34254630830
+          "net_twd": 1760685646
         },
         {
           "name": "外資自營商",
@@ -2344,10 +2327,10 @@
         },
         {
           "name": "合計",
-          "net_twd": 53684732629
+          "net_twd": 26544243184
         }
       ],
-      "cash_date": "2026-11-30",
+      "cash_date": "2026-12-01",
       "foreign_tx_net_oi": -109983,
       "futures_date": "2026-11-30",
       "futures_contract": "臺股期貨",
@@ -2361,20 +2344,16 @@
       "status": "ok",
       "reason": "證交所發行量加權股價指數收盤",
       "provider": "TWSE",
-      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
-      "checked_at": "2026-11-30T16:34:29.819270+00:00",
-      "date": "2026-11-30",
-      "value": 41119.55,
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+      "checked_at": "2026-12-01T11:52:42.746177+00:00",
+      "date": "2026-12-01",
+      "value": 41540.04,
       "unit": "points",
-      "official_close": 41119.55,
-      "official_close_date": "2026-11-30",
-      "official_volume_shares": 12258192143,
-      "official_turnover_twd": 1044432522234,
+      "official_close": 41540.04,
+      "official_close_date": "2026-12-01",
+      "official_volume_shares": 12604360605,
+      "official_turnover_twd": 1042833122430,
       "official_history": [
-        [
-          "2025-11-05",
-          27717.06
-        ],
         [
           "2025-11-06",
           27899.45
@@ -3406,13 +3385,13 @@
         [
           "2026-11-30",
           41119.55
+        ],
+        [
+          "2026-12-01",
+          41540.04
         ]
       ],
       "history": [
-        {
-          "date": "2026-07-21",
-          "value": 44232.87
-        },
         {
           "date": "2026-07-22",
           "value": 44825.78
@@ -3768,27 +3747,31 @@
         {
           "date": "2026-11-30",
           "value": 41119.55
+        },
+        {
+          "date": "2026-12-01",
+          "value": 41540.04
         }
       ],
       "official_sources": {
         "tw_price": {
-          "date": "2026-11-30",
-          "value": 41119.55,
-          "volume_shares": 12258192143,
-          "turnover_twd": 1044432522234,
-          "change_points": 1811.47,
+          "date": "2026-12-01",
+          "value": 41540.04,
+          "volume_shares": 12604360605,
+          "turnover_twd": 1042833122430,
+          "change_points": 420.49,
           "status": "ok",
           "provider": "TWSE",
           "unit": "points",
-          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
-          "checked_at": "2026-11-30T16:34:29.819270+00:00"
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "checked_at": "2026-12-01T11:52:42.746177+00:00"
         }
       },
-      "drawdown_pct": 17.47,
+      "drawdown_pct": 16.62,
       "reference": "證交所近一年最高收盤價",
       "yahoo_comparison": {
-        "date": "2026-11-30",
-        "value": 41119.55078125,
+        "date": "2026-12-01",
+        "value": 41540.0390625,
         "status": "ok"
       }
     },
@@ -3799,7 +3782,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.857,
+      "value": 32.885,
       "date": "2026-12-01",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4162,11 +4145,11 @@
         },
         {
           "date": "2026-12-01",
-          "value": 32.857
+          "value": 32.885
         }
       ],
-      "checked_at": "2026-12-01T01:54:37.324285+00:00",
-      "dxy": 104.39
+      "checked_at": "2026-12-01T11:52:42.746177+00:00",
+      "dxy": 104.19
     }
   },
   "active_alerts": {
@@ -4177,17 +4160,17 @@
     },
     "tw5": {
       "severity": "warning",
-      "message": "台股近一年高點回撤 ≥5%：17.47%",
+      "message": "台股近一年高點回撤 ≥5%：16.62%",
       "first_seen": "2026-11-10T08:42:05.496990+00:00"
     },
     "tw10": {
       "severity": "warning",
-      "message": "台股近一年高點回撤 ≥10%：17.47%",
+      "message": "台股近一年高點回撤 ≥10%：16.62%",
       "first_seen": "2026-11-10T08:42:05.496990+00:00"
     },
     "tw15": {
       "severity": "warning",
-      "message": "台股近一年高點回撤 ≥15%：17.47%",
+      "message": "台股近一年高點回撤 ≥15%：16.62%",
       "first_seen": "2026-11-17T04:29:20.336971+00:00"
     }
   },
