@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-01",
-    "checked_at": "2026-11-30T22:36:31.938498+00:00",
+    "checked_at": "2026-12-01T01:54:38.511632+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -32,35 +32,42 @@
       }
     },
     "market": {
-      "mode": "close",
-      "date": "2026-11-30",
-      "checked_at": "2026-11-30T22:36:31.938498+00:00",
-      "taiex_pct": 4.6083909466,
+      "quote_at": "2026-12-01T09:54:00+08:00",
+      "taiex_pct": 1.4124425,
+      "tpex_pct": 4.470619288,
+      "relative_pp": 3.058176788,
+      "gap_pct": -0.0023832946,
+      "mode": "intraday",
+      "date": "2026-12-01",
       "tse": {
-        "up": 788,
-        "down": 235,
-        "flat": 59,
+        "up": 682,
+        "down": 260,
+        "flat": 79,
         "limit_down": 1,
-        "compared": 1082,
-        "down_pct": 21.72,
-        "limit_down_pct": 0.09,
-        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261130&type=MS&response=json"
+        "compared": 1021,
+        "down_pct": 25.47,
+        "limit_down_pct": 0.1,
+        "members": 1092,
+        "returned": 1092,
+        "coverage_pct": 93.5,
+        "limit_coverage_pct": 100.0
       },
       "otc": {
-        "up": 693,
-        "down": 138,
-        "flat": 45,
+        "up": 584,
+        "down": 126,
+        "flat": 57,
         "limit_down": 0,
-        "compared": 876,
-        "down_pct": 15.75,
+        "compared": 767,
+        "down_pct": 16.43,
         "limit_down_pct": 0.0,
-        "index_pct": 6.0608181405,
-        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F11%2F30&response=json"
+        "members": 899,
+        "returned": 897,
+        "coverage_pct": 85.32,
+        "limit_coverage_pct": 99.87
       },
-      "tpex_pct": 6.0608181405,
-      "relative_pp": 1.4524271939000002,
-      "gap_pct": 1.5162022668,
-      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261101&response=json"
+      "captured_at": "2026-12-01T01:55:28.868322+00:00",
+      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
+      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
     "leverage": {
       "date": "2026-11-30",
@@ -140,10 +147,14 @@
       }
     },
     "request_stats": {
-      "requests": 0,
-      "success": 0,
+      "requests": 17,
+      "success": 17,
       "failure": 0,
-      "by_host": {},
+      "by_host": {
+        "mis.twse.com.tw": 15,
+        "openapi.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
+      },
       "errors": [],
       "skipped": [],
       "limit": 24
@@ -154,7 +165,7 @@
     "tw_cash_inst": "2026-11-30T16:35:58.692742+00:00",
     "tw_futures": "2026-11-30T16:34:28.419441+00:00"
   },
-  "updated_utc": "2026-11-30T22:36:32.144109+00:00",
+  "updated_utc": "2026-12-01T01:55:29.040669+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2138,7 +2149,7 @@
       "drawdown_pct": 13.32,
       "reference": "近一年最高收盤價",
       "spx": 7344.73,
-      "checked_at": "2026-11-30T22:36:30.971249+00:00"
+      "checked_at": "2026-12-01T01:54:37.324285+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3774,7 +3785,12 @@
         }
       },
       "drawdown_pct": 17.47,
-      "reference": "證交所近一年最高收盤價"
+      "reference": "證交所近一年最高收盤價",
+      "yahoo_comparison": {
+        "date": "2026-11-30",
+        "value": 41119.55078125,
+        "status": "ok"
+      }
     },
     "fx": {
       "name": "美元兌新台幣與美元指數",
@@ -3783,15 +3799,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.865,
-      "date": "2026-11-30",
+      "value": 32.857,
+      "date": "2026-12-01",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-07-27",
-          "value": 32.302
-        },
         {
           "date": "2026-07-28",
           "value": 32.364
@@ -4146,11 +4158,15 @@
         },
         {
           "date": "2026-11-30",
-          "value": 32.865
+          "value": 32.987
+        },
+        {
+          "date": "2026-12-01",
+          "value": 32.857
         }
       ],
-      "checked_at": "2026-11-30T22:36:30.971249+00:00",
-      "dxy": 104.43
+      "checked_at": "2026-12-01T01:54:37.324285+00:00",
+      "dxy": 104.39
     }
   },
   "active_alerts": {
