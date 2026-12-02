@@ -1297,7 +1297,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-01T16:59:27.038896+00:00",
       "cache_status": "cached"
     },
     "us10y": {

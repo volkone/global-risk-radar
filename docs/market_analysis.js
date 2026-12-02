@@ -87,14 +87,25 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
     'Nasdaq 100 近一年高點回撤 ' + num(indices.drawdown_pct) + '%',
     '達 ' + (indices.drawdown_pct >= 20 ? 20 : 10) + '%',
     '科技股距前高仍遠。觀察那斯達克反彈時費半是否同步回升，以及波動是否下降。');
-  if (taiexOk && taiex.drawdown_pct >= 5) {
-    const level = [25, 20, 15, 10, 5].find(threshold => taiex.drawdown_pct >= threshold);
-    flag('taiex-drawdown', taiex.date, '台股近一年高點回撤 ' + num(taiex.drawdown_pct) + '%',
-      '達 ' + level + '%', '加權指數仍低於一年高點。確認上市櫃站上 20 日線的家數是否持續增加。');
-  }
-
   const watch = snapshot.taiwan_crash_watch;
   const market = watch?.market;
+  if (taiexOk && taiex.drawdown_pct >= 5) {
+    const level = [25, 20, 15, 10, 5].find(threshold => taiex.drawdown_pct >= threshold);
+    const down = [];
+    if (market?.mode === 'close' && market.date === taiex.date) {
+      for (const [key, label] of [['tse', '上市'], ['otc', '上櫃']]) {
+        const breadth = market[key];
+        if (breadth?.compared > 0 && Number.isFinite(breadth.down_pct) &&
+            breadth.down_pct >= 0 && breadth.down_pct <= 100) {
+          down.push(label + ' ' + num(breadth.down_pct) + '%');
+        }
+      }
+    }
+    const evidence = down.length ? '當日下跌家數占比為' + down.join('、') + '。' : '';
+    flag('taiex-drawdown', taiex.date, '台股近一年高點回撤 ' + num(taiex.drawdown_pct) + '%',
+      '達 ' + level + '%', evidence + '下一交易日觀察下跌家數能否減少，以及上市櫃站上 20 日線的比率能否回升。');
+  }
+
   const post = watch?.leverage;
   const daily = market?.taiex_pct;
   const largeMove = twSameDay && approved(taiex, 'taiex') && market?.mode === 'close' &&
