@@ -66,9 +66,9 @@
       "date": "2026-12-02",
       "cash": {
         "foreign_twd": -267118057,
-        "trust_twd": 4900788486,
+        "trust_twd": 4914085686,
         "dealer_twd": -5694560937,
-        "total_twd": -1060890508,
+        "total_twd": -1047593308,
         "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
       },
       "margin_twd": 434179602000,
@@ -153,7 +153,7 @@
   },
   "source_checks": {
     "tw_margin": "2026-12-02T14:44:25.845276+00:00",
-    "tw_cash_inst": "2026-12-02T10:47:44.610273+00:00",
+    "tw_cash_inst": "2026-12-02T14:44:43.498403+00:00",
     "tw_futures": "2026-12-02T14:44:25.845276+00:00"
   },
   "updated_utc": "2026-12-02T14:44:32.373772+00:00",
@@ -2269,7 +2269,7 @@
       "reason": "法人現貨金額與期貨口數分別顯示",
       "official_sources": {
         "cash_inst": {
-          "checked_at": "2026-12-02T10:47:44.610273+00:00",
+          "checked_at": "2026-12-02T14:44:43.498403+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
           "records": 6,
           "sample_fields": [
@@ -2291,7 +2291,7 @@
             },
             {
               "name": "投信",
-              "net_twd": 4900788486
+              "net_twd": 4914085686
             },
             {
               "name": "外資及陸資(不含外資自營商)",
@@ -2303,7 +2303,7 @@
             },
             {
               "name": "合計",
-              "net_twd": -1060890508
+              "net_twd": -1047593308
             }
           ],
           "unit": "TWD",
@@ -2333,7 +2333,7 @@
         },
         {
           "name": "投信",
-          "net_twd": 4900788486
+          "net_twd": 4914085686
         },
         {
           "name": "外資及陸資(不含外資自營商)",
@@ -2345,7 +2345,7 @@
         },
         {
           "name": "合計",
-          "net_twd": -1060890508
+          "net_twd": -1047593308
         }
       ],
       "cash_date": "2026-12-02",
