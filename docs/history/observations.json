@@ -1,9 +1,36 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T16:59:30.990292+00:00",
-  "record_count": 177,
+  "generated_at": "2026-12-02T10:47:55.319904+00:00",
+  "record_count": 181,
   "revision_count": 290,
   "observations": [
+    {
+      "metric_id": "fx",
+      "provider": "Yahoo Finance 非官方",
+      "scope": "",
+      "observation_date": "2026-12-02",
+      "value": 32.974,
+      "unit": "TWD per USD",
+      "source_url": "https://finance.yahoo.com/quote/TWD=X/"
+    },
+    {
+      "metric_id": "inst.cash_inst",
+      "provider": "TWSE",
+      "scope": "",
+      "observation_date": "2026-12-02",
+      "value": -1060890508.0,
+      "unit": "TWD",
+      "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
+    },
+    {
+      "metric_id": "taiex.tw_price",
+      "provider": "TWSE",
+      "scope": "",
+      "observation_date": "2026-12-02",
+      "value": 41252.01,
+      "unit": "points",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
@@ -12,6 +39,15 @@
       "value": 32.911,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
+    },
+    {
+      "metric_id": "indices",
+      "provider": "Yahoo Finance 非官方",
+      "scope": "",
+      "observation_date": "2026-12-01",
+      "value": 27523.77,
+      "unit": "points",
+      "source_url": "https://finance.yahoo.com/quote/%5ENDX/"
     },
     {
       "metric_id": "inst.cash_inst",
