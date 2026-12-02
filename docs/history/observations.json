@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T14:44:46.735918+00:00",
-  "record_count": 185,
-  "revision_count": 291,
+  "generated_at": "2026-12-02T14:50:12.479329+00:00",
+  "record_count": 187,
+  "revision_count": 293,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-02",
-      "value": 32.973,
+      "value": 32.964,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
@@ -18,7 +18,7 @@
       "provider": "TWSE",
       "scope": "",
       "observation_date": "2026-12-02",
-      "value": -1060890508.0,
+      "value": -1047593308.0,
       "unit": "TWD",
       "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
     },
@@ -212,6 +212,15 @@
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101"
     },
     {
+      "metric_id": "us10y",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-11-30",
+      "value": 4.93,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
       "metric_id": "vix",
       "provider": "FRED official API",
       "scope": "",
@@ -300,6 +309,15 @@
       "value": 430171978000.0,
       "unit": "TWD",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json"
+    },
+    {
+      "metric_id": "nfci",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-11-27",
+      "value": -0.407,
+      "unit": "index",
+      "source_url": "https://fred.stlouisfed.org/series/NFCI"
     },
     {
       "metric_id": "taiex.tw_price",
