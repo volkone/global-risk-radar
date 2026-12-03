@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-12-03T13:27:45.781777+00:00",
+  "checked_at_utc": "2026-12-03T15:01:44.475522+00:00",
   "taipei_date": "2026-12-03",
   "status": "captured",
   "canonical_snapshot_present": true,
-  "last_capture_check_utc": "2026-12-03T13:27:45.598082+00:00",
+  "last_capture_check_utc": "2026-12-03T15:01:44.295939+00:00",
   "capture_errors": {},
   "snapshots": 13,
   "predictions": 0,

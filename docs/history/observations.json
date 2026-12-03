@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T13:27:45.875239+00:00",
-  "record_count": 196,
-  "revision_count": 293,
+  "generated_at": "2026-12-03T15:01:44.526662+00:00",
+  "record_count": 198,
+  "revision_count": 294,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-03",
-      "value": 32.958,
+      "value": 32.935,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
@@ -122,6 +122,15 @@
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
     },
     {
+      "metric_id": "vix",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-02",
+      "value": 18.38,
+      "unit": "index",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS"
+    },
+    {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
@@ -201,6 +210,15 @@
       "value": 41540.04,
       "unit": "points",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
+    {
+      "metric_id": "us10y",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-01",
+      "value": 5.06,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
     },
     {
       "metric_id": "vix",

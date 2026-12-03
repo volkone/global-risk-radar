@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-03",
-    "checked_at": "2026-12-03T13:27:22.641243+00:00",
+    "checked_at": "2026-12-03T15:01:43.926773+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-03",
-      "checked_at": "2026-12-03T13:27:22.641243+00:00",
+      "checked_at": "2026-12-03T15:01:43.926773+00:00",
       "taiex_pct": 1.9176762538,
       "tse": {
         "up": 907,
@@ -87,11 +87,11 @@
       "expected_date": "2026-12-03",
       "status": "ok",
       "source_url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html",
-      "maintenance_pct": 187.64,
-      "margin_call_twd": 8138533,
       "disposal_accounts": 8,
       "disposal_twd": 2392040,
       "low_maintenance_accounts": 75,
+      "maintenance_pct": 187.64,
+      "margin_call_twd": 8138533,
       "observed_at": "2026-12-03T13:27:27.958462+00:00",
       "disposal_date": "2026-12-04",
       "sessions": 84,
@@ -102,7 +102,6 @@
       "expected_date": "2026-12-03",
       "markets": {
         "tse": {
-          "stocks_with_close": 1084,
           "ma20": {
             "above": 511,
             "eligible": 1068,
@@ -113,6 +112,7 @@
             "eligible": 1026,
             "pct": 11.2086
           },
+          "stocks_with_close": 1084,
           "ma20_change_5d_pp": 37.87,
           "ma60_change_5d_pp": 5.09,
           "date": "2026-12-03",
@@ -120,7 +120,6 @@
           "status": "ok"
         },
         "otc": {
-          "stocks_with_close": 871,
           "ma20": {
             "above": 388,
             "eligible": 749,
@@ -131,6 +130,7 @@
             "eligible": 678,
             "pct": 13.1268
           },
+          "stocks_with_close": 871,
           "ma20_change_5d_pp": 41.58,
           "ma60_change_5d_pp": 6.55,
           "date": "2026-12-03",
@@ -140,13 +140,10 @@
       }
     },
     "request_stats": {
-      "requests": 8,
-      "success": 8,
+      "requests": 0,
+      "success": 0,
       "failure": 0,
-      "by_host": {
-        "www.twse.com.tw": 6,
-        "www.tpex.org.tw": 2
-      },
+      "by_host": {},
       "errors": [],
       "skipped": [],
       "limit": 24
@@ -157,15 +154,13 @@
     "tw_cash_inst": "2026-12-03T13:27:18.117357+00:00",
     "tw_futures": "2026-12-03T13:27:18.117357+00:00"
   },
-  "updated_utc": "2026-12-03T13:27:34.749217+00:00",
+  "updated_utc": "2026-12-03T15:01:44.171893+00:00",
   "request_stats": {
-    "requests": 12,
-    "success": 12,
+    "requests": 9,
+    "success": 9,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 2,
-      "www.twse.com.tw": 3,
-      "www.taifex.com.tw": 1,
+      "api.stlouisfed.org": 3,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -557,7 +552,8 @@
       ],
       "provider": "FRED official API",
       "checked_at": "2026-12-03T13:27:18.117357+00:00",
-      "change20bp": 11.0
+      "change20bp": 11.0,
+      "cache_status": "cached"
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -933,7 +929,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-03T13:27:18.117357+00:00"
+      "checked_at": "2026-12-03T13:27:18.117357+00:00",
+      "cache_status": "cached"
     },
     "vix": {
       "name": "VIX",
@@ -942,15 +939,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 19.26,
-      "date": "2026-12-01",
+      "value": 18.38,
+      "date": "2026-12-02",
       "unit": "index",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
       "history": [
-        {
-          "date": "2026-07-29",
-          "value": 20.66
-        },
         {
           "date": "2026-07-30",
           "value": 17.09
@@ -1306,11 +1299,14 @@
         {
           "date": "2026-12-01",
           "value": 19.26
+        },
+        {
+          "date": "2026-12-02",
+          "value": 18.38
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-02T14:44:25.845276+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -1319,8 +1315,8 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 4.93,
-      "date": "2026-11-30",
+      "value": 5.06,
+      "date": "2026-12-01",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
@@ -1671,11 +1667,14 @@
         {
           "date": "2026-11-30",
           "value": 4.93
+        },
+        {
+          "date": "2026-12-01",
+          "value": 5.06
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-02T14:50:10.698309+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1763,8 +1762,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-02T14:50:10.698309+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2142,7 +2140,7 @@
       "drawdown_pct": 12.35,
       "reference": "近一年最高收盤價",
       "spx": 7401.26,
-      "checked_at": "2026-12-03T13:27:18.117357+00:00"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3800,7 +3798,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.958,
+      "value": 32.935,
       "date": "2026-12-03",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4163,11 +4161,11 @@
         },
         {
           "date": "2026-12-03",
-          "value": 32.958
+          "value": 32.935
         }
       ],
-      "checked_at": "2026-12-03T13:27:18.117357+00:00",
-      "dxy": 104.97
+      "checked_at": "2026-12-03T15:01:40.190393+00:00",
+      "dxy": 105.03
     }
   },
   "active_alerts": {
