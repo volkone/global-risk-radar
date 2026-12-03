@@ -551,7 +551,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-03T13:27:18.117357+00:00",
       "change20bp": 11.0,
       "cache_status": "cached"
     },
@@ -929,7 +928,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-03T13:27:18.117357+00:00",
       "cache_status": "cached"
     },
     "vix": {

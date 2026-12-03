@@ -83,16 +83,20 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
     '信用市場重新定價速度加快。觀察投資級債利差是否同步擴大。');
   if (volFlag) flag('vix-value', vix.date, 'VIX ' + num(vix.value), '達 ' + (vix.value >= 35 ? 35 : 25),
     '美股短期預期波動偏高。觀察 VIX 能否回到 25 以下，以及高收益債利差是否繼續擴大。');
-  if (ndxOk && indices.drawdown_pct >= 10) flag('indices-drawdown', indices.date,
-    'Nasdaq 100 近一年高點回撤 ' + num(indices.drawdown_pct) + '%',
-    '達 ' + (indices.drawdown_pct >= 20 ? 20 : 10) + '%',
-    '科技股距前高仍遠。觀察那斯達克反彈時費半是否同步回升，以及波動是否下降。');
+  if (ndxOk && indices.drawdown_pct >= 10) {
+    const volatility = vixOk && vix.date === indices.date ? '同日 VIX 為 ' + num(vix.value) + '。' : '';
+    flag('indices-drawdown', indices.date, 'Nasdaq 100 近一年高點回撤 ' + num(indices.drawdown_pct) + '%',
+      '達 ' + (indices.drawdown_pct >= 20 ? 20 : 10) + '%',
+      volatility + '觀察費半能否跟上後續反彈，同時留意 VIX 是否低於 25。');
+  }
   const watch = snapshot.taiwan_crash_watch;
   const market = watch?.market;
+  const sameDayClose = market?.mode === 'close' && market.date === taiex?.date;
+  const daily = sameDayClose ? market.taiex_pct : undefined;
   if (taiexOk && taiex.drawdown_pct >= 5) {
     const level = [25, 20, 15, 10, 5].find(threshold => taiex.drawdown_pct >= threshold);
     const down = [];
-    if (market?.mode === 'close' && market.date === taiex.date) {
+    if (sameDayClose) {
       for (const [key, label] of [['tse', '上市'], ['otc', '上櫃']]) {
         const breadth = market[key];
         if (breadth?.compared > 0 && Number.isFinite(breadth.down_pct) &&
@@ -101,15 +105,17 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
         }
       }
     }
+    const move = Number.isFinite(daily) ? '加權單日 ' + signed(daily) + '%。' : '';
     const evidence = down.length ? '當日下跌家數占比為' + down.join('、') + '。' : '';
+    const advice = daily > 0
+      ? '下一交易日觀察反彈能否延續，以及上市櫃站上 20 日線的比率能否維持。'
+      : '下一交易日觀察下跌家數能否減少，以及上市櫃站上 20 日線的比率能否回升。';
     flag('taiex-drawdown', taiex.date, '台股近一年高點回撤 ' + num(taiex.drawdown_pct) + '%',
-      '達 ' + level + '%', evidence + '下一交易日觀察下跌家數能否減少，以及上市櫃站上 20 日線的比率能否回升。');
+      '達 ' + level + '%', move + evidence + advice);
   }
 
   const post = watch?.leverage;
-  const daily = market?.taiex_pct;
-  const largeMove = twSameDay && approved(taiex, 'taiex') && market?.mode === 'close' &&
-    market.date === taiex.date && Number.isFinite(daily) && Math.abs(daily) >= 4;
+  const largeMove = twSameDay && approved(taiex, 'taiex') && Number.isFinite(daily) && Math.abs(daily) >= 4;
   if (largeMove) {
     flag('taiex-change', market.date, '加權指數單日 ' + signed(daily) + '%', '單日漲跌幅絕對值達 4%',
       daily > 0
