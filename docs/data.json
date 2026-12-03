@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-03",
-    "checked_at": "2026-12-03T15:01:43.926773+00:00",
+    "checked_at": "2026-12-03T15:35:51.265619+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-03",
-      "checked_at": "2026-12-03T15:01:43.926773+00:00",
+      "checked_at": "2026-12-03T15:35:51.265619+00:00",
       "taiex_pct": 1.9176762538,
       "tse": {
         "up": 907,
@@ -154,13 +154,13 @@
     "tw_cash_inst": "2026-12-03T13:27:18.117357+00:00",
     "tw_futures": "2026-12-03T13:27:18.117357+00:00"
   },
-  "updated_utc": "2026-12-03T15:01:44.171893+00:00",
+  "updated_utc": "2026-12-03T15:35:51.429235+00:00",
   "request_stats": {
-    "requests": 9,
-    "success": 9,
+    "requests": 8,
+    "success": 8,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 3,
+      "api.stlouisfed.org": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -184,15 +184,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 3.51,
-      "date": "2026-12-01",
+      "value": 3.48,
+      "date": "2026-12-02",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "history": [
-        {
-          "date": "2026-07-29",
-          "value": 2.87
-        },
         {
           "date": "2026-07-30",
           "value": 2.84
@@ -548,11 +544,15 @@
         {
           "date": "2026-12-01",
           "value": 3.51
+        },
+        {
+          "date": "2026-12-02",
+          "value": 3.48
         }
       ],
       "provider": "FRED official API",
-      "change20bp": 11.0,
-      "cache_status": "cached"
+      "checked_at": "2026-12-03T15:35:50.330507+00:00",
+      "change20bp": 16.0
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -561,15 +561,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 0.95,
-      "date": "2026-12-01",
+      "value": 0.94,
+      "date": "2026-12-02",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
       "history": [
-        {
-          "date": "2026-07-29",
-          "value": 0.81
-        },
         {
           "date": "2026-07-30",
           "value": 0.8
@@ -925,10 +921,14 @@
         {
           "date": "2026-12-01",
           "value": 0.95
+        },
+        {
+          "date": "2026-12-02",
+          "value": 0.94
         }
       ],
       "provider": "FRED official API",
-      "cache_status": "cached"
+      "checked_at": "2026-12-03T15:35:50.330507+00:00"
     },
     "vix": {
       "name": "VIX",
@@ -1304,7 +1304,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-03T15:01:40.190393+00:00"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00",
+      "cache_status": "cached"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -1672,7 +1673,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-03T15:01:40.190393+00:00"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00",
+      "cache_status": "cached"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1760,7 +1762,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-03T15:01:40.190393+00:00"
+      "checked_at": "2026-12-03T15:01:40.190393+00:00",
+      "cache_status": "cached"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2138,7 +2141,7 @@
       "drawdown_pct": 12.35,
       "reference": "近一年最高收盤價",
       "spx": 7401.26,
-      "checked_at": "2026-12-03T15:01:40.190393+00:00"
+      "checked_at": "2026-12-03T15:35:50.330507+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3796,7 +3799,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.935,
+      "value": 32.949,
       "date": "2026-12-03",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4159,11 +4162,11 @@
         },
         {
           "date": "2026-12-03",
-          "value": 32.935
+          "value": 32.949
         }
       ],
-      "checked_at": "2026-12-03T15:01:40.190393+00:00",
-      "dxy": 105.03
+      "checked_at": "2026-12-03T15:35:50.330507+00:00",
+      "dxy": 105.01
     }
   },
   "active_alerts": {
