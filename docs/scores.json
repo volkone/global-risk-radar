@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-04T08:45:01.087163+00:00",
+  "generated_at": "2026-12-04T17:10:29.902143+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 26.1,
+    "score": 26.6,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
@@ -20,18 +20,18 @@
       {
         "metric": "ig",
         "weight": 10,
-        "signal": 17.6,
+        "signal": 17.2,
         "eligible": true,
         "reason": null,
-        "contribution": 1.9555555555555555
+        "contribution": 1.9111111111111112
       },
       {
         "metric": "vix",
         "weight": 20,
-        "signal": 19.33,
+        "signal": 19.58,
         "eligible": true,
         "reason": null,
-        "contribution": 4.295555555555556
+        "contribution": 4.351111111111111
       },
       {
         "metric": "indices",
@@ -52,10 +52,10 @@
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 48.33,
+        "signal": 57.5,
         "eligible": true,
         "reason": null,
-        "contribution": 2.6849999999999996
+        "contribution": 3.1944444444444446
       },
       {
         "metric": "breadth",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-04T08:44:58.355952+00:00"
+    "as_of": "2026-12-04T17:10:27.848617+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -78,7 +78,7 @@
     "as_of": null,
     "quality_gate": {
       "status": "BLOCKED",
-      "evaluated_for_date": "2026-12-04",
+      "evaluated_for_date": "2026-12-05",
       "checks": [
         {
           "id": "publication",
@@ -108,7 +108,7 @@
           "id": "current_forecast",
           "label": "當日可追溯前瞻分數",
           "passed": false,
-          "evidence": "storage/prospective/forecasts/2026-12-04.json"
+          "evidence": "storage/prospective/forecasts/2026-12-05.json"
         }
       ],
       "blockers": [
