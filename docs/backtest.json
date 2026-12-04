@@ -9,7 +9,7 @@
     "5d_p70": {
       "status": "insufficient_samples",
       "test_cases": 15,
-      "alert_cases": 6,
+      "alert_cases": 4,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
       "baseline_mean_return_pct": null,
@@ -18,7 +18,7 @@
     "5d_p80": {
       "status": "insufficient_samples",
       "test_cases": 15,
-      "alert_cases": 5,
+      "alert_cases": 4,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
       "baseline_mean_return_pct": null,
@@ -27,7 +27,7 @@
     "5d_p90": {
       "status": "insufficient_samples",
       "test_cases": 15,
-      "alert_cases": 3,
+      "alert_cases": 2,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
       "baseline_mean_return_pct": null,
@@ -64,5 +64,5 @@
   "status": "insufficient_samples",
   "full_model_validated": false,
   "recommended_live_threshold": null,
-  "generated_at": "2026-12-03T15:35:53.493386+00:00"
+  "generated_at": "2026-12-04T08:38:44.564494+00:00"
 }
