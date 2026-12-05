@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T09:05:24.082903+00:00",
-  "record_count": 212,
+  "generated_at": "2026-12-05T17:59:57.709571+00:00",
+  "record_count": 213,
   "revision_count": 301,
   "observations": [
     {
@@ -38,7 +38,7 @@
       "observation_date": "2026-12-04",
       "value": -103586.0,
       "unit": "口",
-      "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F04&commodityId=TXF&queryType=1"
+      "source_url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate"
     },
     {
       "metric_id": "maint",
@@ -147,6 +147,15 @@
       "value": 42043.09,
       "unit": "points",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
+    {
+      "metric_id": "us10y",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-03",
+      "value": 5.08,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
     },
     {
       "metric_id": "vix",
