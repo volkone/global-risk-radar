@@ -1,9 +1,9 @@
 {
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-06",
-    "checked_at": "2026-12-06T07:34:17.076343+00:00",
-    "trading_day": false,
+    "date": "2026-12-07",
+    "checked_at": "2026-12-06T17:09:55.589618+00:00",
+    "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
       "prior_day_pct": -3,
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-04",
-      "checked_at": "2026-12-06T07:34:17.076343+00:00",
+      "checked_at": "2026-12-06T17:09:55.589618+00:00",
       "taiex_pct": -2.5679130625,
       "tse": {
         "up": 275,
@@ -154,7 +154,7 @@
     "tw_cash_inst": "2026-12-05T17:59:53.185949+00:00",
     "tw_futures": "2026-12-05T17:59:53.185949+00:00"
   },
-  "updated_utc": "2026-12-06T07:34:17.325102+00:00",
+  "updated_utc": "2026-12-06T17:09:55.779294+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2146,7 +2146,7 @@
       "drawdown_pct": 13.86,
       "reference": "近一年最高收盤價",
       "spx": 7297.07,
-      "checked_at": "2026-12-06T07:34:16.633339+00:00"
+      "checked_at": "2026-12-06T17:09:55.014335+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3822,15 +3822,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.918,
-      "date": "2026-12-04",
+      "value": 33.039,
+      "date": "2026-12-06",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-02",
-          "value": 32.293
-        },
         {
           "date": "2026-08-03",
           "value": 32.396
@@ -4186,9 +4182,13 @@
         {
           "date": "2026-12-04",
           "value": 32.918
+        },
+        {
+          "date": "2026-12-06",
+          "value": 33.039
         }
       ],
-      "checked_at": "2026-12-06T07:34:16.633339+00:00",
+      "checked_at": "2026-12-06T17:09:55.014335+00:00",
       "dxy": 104.9
     }
   },
