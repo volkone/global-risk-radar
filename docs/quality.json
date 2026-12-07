@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-07T08:13:02.347094+00:00",
-  "snapshot_updated_at": "2026-12-07T08:13:02.069256+00:00",
-  "history_generated_at": "2026-12-07T08:13:02.286433+00:00",
+  "evaluated_at": "2026-12-07T21:55:33.459278+00:00",
+  "snapshot_updated_at": "2026-12-07T21:55:33.202642+00:00",
+  "history_generated_at": "2026-12-07T21:55:33.399908+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -52,16 +52,16 @@
     "indices": {
       "quality": "pass",
       "source": "indices",
-      "date": "2026-12-04",
-      "age_days": 3,
+      "date": "2026-12-07",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },
     "breadth": {
       "quality": "blocked",
       "source": "breadth",
-      "date": "2026-12-04",
-      "age_days": 3,
+      "date": "2026-12-07",
+      "age_days": 0,
       "errors": [
         "source_not_verified"
       ],
@@ -156,8 +156,8 @@
     "maint": {
       "quality": "pass",
       "source": "maint",
-      "date": "2026-12-04",
-      "age_days": 3,
+      "date": "2026-12-07",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },

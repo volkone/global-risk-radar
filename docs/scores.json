@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-07T08:13:04.713786+00:00",
+  "generated_at": "2026-12-07T21:55:35.274912+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 27.9,
+    "score": 28.9,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
@@ -36,10 +36,10 @@
       {
         "metric": "indices",
         "weight": 20,
-        "signal": 46.2,
+        "signal": 50.93,
         "eligible": true,
         "reason": null,
-        "contribution": 10.266666666666667
+        "contribution": 11.317777777777778
       },
       {
         "metric": "nfci",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-07T08:13:02.069256+00:00"
+    "as_of": "2026-12-07T21:55:33.202642+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -78,7 +78,7 @@
     "as_of": null,
     "quality_gate": {
       "status": "BLOCKED",
-      "evaluated_for_date": "2026-12-07",
+      "evaluated_for_date": "2026-12-08",
       "checks": [
         {
           "id": "publication",
@@ -108,7 +108,7 @@
           "id": "current_forecast",
           "label": "當日可追溯前瞻分數",
           "passed": false,
-          "evidence": "storage/prospective/forecasts/2026-12-07.json"
+          "evidence": "storage/prospective/forecasts/2026-12-08.json"
         }
       ],
       "blockers": [
