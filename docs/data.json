@@ -64,7 +64,13 @@
     },
     "leverage": {
       "date": "2026-12-08",
-      "cash": null
+      "cash": {
+        "foreign_twd": -24945966032,
+        "trust_twd": -5053920410,
+        "dealer_twd": 1816047068,
+        "total_twd": -28183839374,
+        "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
+      }
     },
     "credit": {
       "date": "2026-12-07",
@@ -138,8 +144,8 @@
   },
   "source_checks": {
     "tw_margin": "2026-12-08T01:55:40.781528+00:00",
-    "tw_cash_inst": "2026-12-08T01:55:40.781528+00:00",
-    "tw_futures": "2026-12-07T21:55:30.339811+00:00"
+    "tw_cash_inst": "2026-12-08T08:49:43.257448+00:00",
+    "tw_futures": "2026-12-08T08:49:42.810186+00:00"
   },
   "updated_utc": "2026-12-08T07:43:50.013847+00:00",
   "request_stats": {
@@ -2253,7 +2259,7 @@
       "reason": "法人現貨金額與期貨口數分別顯示",
       "official_sources": {
         "cash_inst": {
-          "checked_at": "2026-12-08T01:55:40.781528+00:00",
+          "checked_at": "2026-12-08T08:49:43.257448+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
           "records": 6,
           "sample_fields": [
@@ -2262,24 +2268,24 @@
             "賣出金額",
             "買賣差額"
           ],
-          "date": "2026-12-07",
+          "date": "2026-12-08",
           "status": "ok",
           "categories": [
             {
               "name": "自營商(自行買賣)",
-              "net_twd": -1126189690
+              "net_twd": 1000212841
             },
             {
               "name": "自營商(避險)",
-              "net_twd": -2119519804
+              "net_twd": 815834227
             },
             {
               "name": "投信",
-              "net_twd": -6724625597
+              "net_twd": -5053920410
             },
             {
               "name": "外資及陸資(不含外資自營商)",
-              "net_twd": -10707134361
+              "net_twd": -24945966032
             },
             {
               "name": "外資自營商",
@@ -2287,7 +2293,7 @@
             },
             {
               "name": "合計",
-              "net_twd": -20677469452
+              "net_twd": -28183839374
             }
           ],
           "unit": "TWD",
@@ -2295,8 +2301,8 @@
           "reason": "集中市場法人現貨買賣超金額；外資自營商不重複計入合計"
         },
         "futures": {
-          "checked_at": "2026-12-07T21:55:30.339811+00:00",
-          "source_url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
+          "checked_at": "2026-12-08T08:49:42.810186+00:00",
+          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F08&commodityId=TXF&queryType=1",
           "records": 66,
           "sample_fields": [
             "Date",
@@ -2316,30 +2322,31 @@
             "ContractValueofOpenInterest(Net)(Thousands)"
           ],
           "status": "ok",
-          "foreign_tx_net_oi": -103586,
-          "date": "2026-12-04",
+          "foreign_tx_net_oi": -97085,
+          "date": "2026-12-08",
           "unit": "口",
           "provider": "TAIFEX",
           "contract": "臺股期貨",
-          "trader": "外資及陸資"
+          "trader": "外資及陸資",
+          "source_sha256": "e9ba986881919ec32c93fde2d4e3a76e683a220a116e81d2dbd8ae47d001ec7b"
         }
       },
       "cash_categories": [
         {
           "name": "自營商(自行買賣)",
-          "net_twd": -1126189690
+          "net_twd": 1000212841
         },
         {
           "name": "自營商(避險)",
-          "net_twd": -2119519804
+          "net_twd": 815834227
         },
         {
           "name": "投信",
-          "net_twd": -6724625597
+          "net_twd": -5053920410
         },
         {
           "name": "外資及陸資(不含外資自營商)",
-          "net_twd": -10707134361
+          "net_twd": -24945966032
         },
         {
           "name": "外資自營商",
@@ -2347,14 +2354,14 @@
         },
         {
           "name": "合計",
-          "net_twd": -20677469452
+          "net_twd": -28183839374
         }
       ],
-      "cash_date": "2026-12-07",
-      "foreign_tx_net_oi": -103586,
-      "futures_date": "2026-12-04",
+      "cash_date": "2026-12-08",
+      "foreign_tx_net_oi": -97085,
+      "futures_date": "2026-12-08",
       "futures_contract": "臺股期貨",
-      "date": "2026-12-04"
+      "date": "2026-12-08"
     },
     "taiex": {
       "name": "台股回撤與成交量",
