@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-08",
-    "checked_at": "2026-12-08T07:43:40.494291+00:00",
+    "checked_at": "2026-12-08T08:52:19.961529+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-08",
-      "checked_at": "2026-12-08T07:43:40.494291+00:00",
+      "checked_at": "2026-12-08T08:52:19.961529+00:00",
       "taiex_pct": 0.2328070466,
       "tse": {
         "up": 795,
@@ -92,7 +92,6 @@
       "expected_date": "2026-12-08",
       "markets": {
         "tse": {
-          "stocks_with_close": 1079,
           "ma20": {
             "above": 330,
             "eligible": 1060,
@@ -103,6 +102,7 @@
             "eligible": 1023,
             "pct": 9.5797
           },
+          "stocks_with_close": 1079,
           "ma20_change_5d_pp": -3.7,
           "ma60_change_5d_pp": 0.52,
           "date": "2026-12-08",
@@ -110,7 +110,6 @@
           "status": "ok"
         },
         "otc": {
-          "stocks_with_close": 863,
           "ma20": {
             "above": 269,
             "eligible": 744,
@@ -121,6 +120,7 @@
             "eligible": 672,
             "pct": 14.2857
           },
+          "stocks_with_close": 863,
           "ma20_change_5d_pp": 0.01,
           "ma60_change_5d_pp": 3.3,
           "date": "2026-12-08",
@@ -130,12 +130,11 @@
       }
     },
     "request_stats": {
-      "requests": 6,
-      "success": 6,
+      "requests": 1,
+      "success": 1,
       "failure": 0,
       "by_host": {
-        "www.twse.com.tw": 4,
-        "www.tpex.org.tw": 2
+        "www.twse.com.tw": 1
       },
       "errors": [],
       "skipped": [],
@@ -147,14 +146,13 @@
     "tw_cash_inst": "2026-12-08T08:49:43.257448+00:00",
     "tw_futures": "2026-12-08T08:49:42.810186+00:00"
   },
-  "updated_utc": "2026-12-08T07:43:50.013847+00:00",
+  "updated_utc": "2026-12-08T08:52:21.090055+00:00",
   "request_stats": {
-    "requests": 7,
-    "success": 7,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
     "by_host": {
-      "query1.finance.yahoo.com": 6,
-      "www.twse.com.tw": 1
+      "query1.finance.yahoo.com": 6
     },
     "errors": [],
     "skipped": []
@@ -2132,7 +2130,7 @@
       "drawdown_pct": 15.28,
       "reference": "近一年最高收盤價",
       "spx": 7222.54,
-      "checked_at": "2026-12-08T07:43:38.682701+00:00"
+      "checked_at": "2026-12-08T08:52:19.091035+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3809,7 +3807,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.967,
+      "value": 32.95,
       "date": "2026-12-08",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4172,11 +4170,11 @@
         },
         {
           "date": "2026-12-08",
-          "value": 32.967
+          "value": 32.95
         }
       ],
-      "checked_at": "2026-12-08T07:43:38.682701+00:00",
-      "dxy": 104.66
+      "checked_at": "2026-12-08T08:52:19.091035+00:00",
+      "dxy": 104.77
     }
   },
   "active_alerts": {
