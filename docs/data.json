@@ -1,8 +1,8 @@
 {
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-08",
-    "checked_at": "2026-12-08T08:52:19.961529+00:00",
+    "date": "2026-12-09",
+    "checked_at": "2026-12-08T20:28:06.455646+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-08",
-      "checked_at": "2026-12-08T08:52:19.961529+00:00",
+      "checked_at": "2026-12-08T20:28:06.455646+00:00",
       "taiex_pct": 0.2328070466,
       "tse": {
         "up": 795,
@@ -73,20 +73,20 @@
       }
     },
     "credit": {
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "expected_date": "2026-12-08",
-      "status": "pending",
+      "status": "ok",
       "source_url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html",
-      "disposal_accounts": 5,
-      "disposal_twd": 1796850,
-      "low_maintenance_accounts": 118,
-      "maintenance_pct": 171.21,
-      "margin_call_twd": 29082000,
-      "observed_at": "2026-12-07T21:55:33.060080+00:00",
-      "disposal_date": "2026-12-08",
-      "sessions": 86,
-      "change_1d_pp": -10.43,
-      "change_5d_pp": -7.12
+      "maintenance_pct": 172.8,
+      "margin_call_twd": 7170000,
+      "disposal_accounts": 7,
+      "disposal_twd": 3731012,
+      "low_maintenance_accounts": 111,
+      "observed_at": "2026-12-08T20:28:07.539703+00:00",
+      "disposal_date": "2026-12-09",
+      "sessions": 87,
+      "change_1d_pp": 1.59,
+      "change_5d_pp": -12.01
     },
     "trend_breadth": {
       "expected_date": "2026-12-08",
@@ -146,7 +146,7 @@
     "tw_cash_inst": "2026-12-08T08:49:43.257448+00:00",
     "tw_futures": "2026-12-08T08:49:42.810186+00:00"
   },
-  "updated_utc": "2026-12-08T08:52:21.090055+00:00",
+  "updated_utc": "2026-12-08T20:28:07.708607+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2130,7 +2130,7 @@
       "drawdown_pct": 15.28,
       "reference": "近一年最高收盤價",
       "spx": 7222.54,
-      "checked_at": "2026-12-08T08:52:19.091035+00:00"
+      "checked_at": "2026-12-08T20:28:05.082935+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -2243,10 +2243,10 @@
       "provider": "TWSE",
       "scope": "上市櫃整戶信用交易",
       "unit": "%",
-      "date": "2026-12-07",
-      "value": 171.21,
-      "checked_at": "2026-12-07T21:55:33.060080+00:00",
-      "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=1&date=20261207"
+      "date": "2026-12-08",
+      "value": 172.8,
+      "checked_at": "2026-12-08T20:28:07.539703+00:00",
+      "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=1&date=20261208"
     },
     "inst": {
       "name": "三大法人及期貨部位",
@@ -3793,12 +3793,7 @@
         }
       },
       "drawdown_pct": 21.77,
-      "reference": "證交所近一年最高收盤價",
-      "yahoo_comparison": {
-        "date": "2026-12-08",
-        "value": 38976.80859375,
-        "status": "ok"
-      }
+      "reference": "證交所近一年最高收盤價"
     },
     "fx": {
       "name": "美元兌新台幣與美元指數",
@@ -3807,7 +3802,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.95,
+      "value": 32.946,
       "date": "2026-12-08",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4170,11 +4165,11 @@
         },
         {
           "date": "2026-12-08",
-          "value": 32.95
+          "value": 32.946
         }
       ],
-      "checked_at": "2026-12-08T08:52:19.091035+00:00",
-      "dxy": 104.77
+      "checked_at": "2026-12-08T20:28:05.082935+00:00",
+      "dxy": 104.72
     }
   },
   "active_alerts": {

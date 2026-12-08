@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T08:52:21.268841+00:00",
-  "record_count": 228,
-  "revision_count": 306,
+  "generated_at": "2026-12-08T20:28:08.012506+00:00",
+  "record_count": 229,
+  "revision_count": 307,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-08",
-      "value": 32.95,
+      "value": 32.946,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
@@ -30,6 +30,15 @@
       "value": -97085.0,
       "unit": "口",
       "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F08&commodityId=TXF&queryType=1"
+    },
+    {
+      "metric_id": "maint",
+      "provider": "TWSE",
+      "scope": "上市櫃整戶信用交易",
+      "observation_date": "2026-12-08",
+      "value": 172.8,
+      "unit": "%",
+      "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=1&date=20261208"
     },
     {
       "metric_id": "taiex.tw_price",
