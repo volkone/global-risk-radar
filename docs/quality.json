@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-08T20:28:08.500150+00:00",
-  "snapshot_updated_at": "2026-12-08T20:28:07.708607+00:00",
-  "history_generated_at": "2026-12-08T20:28:08.012506+00:00",
+  "evaluated_at": "2026-12-08T23:31:03.015033+00:00",
+  "snapshot_updated_at": "2026-12-08T23:31:02.773070+00:00",
+  "history_generated_at": "2026-12-08T23:31:02.976686+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -52,16 +52,16 @@
     "indices": {
       "quality": "pass",
       "source": "indices",
-      "date": "2026-12-07",
-      "age_days": 1,
+      "date": "2026-12-08",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },
     "breadth": {
       "quality": "blocked",
       "source": "breadth",
-      "date": "2026-12-07",
-      "age_days": 1,
+      "date": "2026-12-08",
+      "age_days": 0,
       "errors": [
         "source_not_verified"
       ],
