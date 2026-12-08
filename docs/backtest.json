@@ -4,11 +4,11 @@
   "target": "TAIEX forward return and maximum intra-window drawdown",
   "train_min": 40,
   "test_min": 20,
-  "common_sessions": 60,
+  "common_sessions": 61,
   "thresholds": {
     "5d_p70": {
       "status": "insufficient_samples",
-      "test_cases": 15,
+      "test_cases": 16,
       "alert_cases": 3,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
@@ -17,7 +17,7 @@
     },
     "5d_p80": {
       "status": "insufficient_samples",
-      "test_cases": 15,
+      "test_cases": 16,
       "alert_cases": 3,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
@@ -26,7 +26,7 @@
     },
     "5d_p90": {
       "status": "insufficient_samples",
-      "test_cases": 15,
+      "test_cases": 16,
       "alert_cases": 1,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
@@ -35,8 +35,8 @@
     },
     "20d_p70": {
       "status": "insufficient_samples",
-      "test_cases": 0,
-      "alert_cases": 0,
+      "test_cases": 1,
+      "alert_cases": 1,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
       "baseline_mean_return_pct": null,
@@ -44,8 +44,8 @@
     },
     "20d_p80": {
       "status": "insufficient_samples",
-      "test_cases": 0,
-      "alert_cases": 0,
+      "test_cases": 1,
+      "alert_cases": 1,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
       "baseline_mean_return_pct": null,
@@ -53,8 +53,8 @@
     },
     "20d_p90": {
       "status": "insufficient_samples",
-      "test_cases": 0,
-      "alert_cases": 0,
+      "test_cases": 1,
+      "alert_cases": 1,
       "mean_forward_return_pct": null,
       "mean_worst_drawdown_pct": null,
       "baseline_mean_return_pct": null,
@@ -64,5 +64,5 @@
   "status": "insufficient_samples",
   "full_model_validated": false,
   "recommended_live_threshold": null,
-  "generated_at": "2026-12-08T01:55:53.100625+00:00"
+  "generated_at": "2026-12-08T07:43:53.075078+00:00"
 }
