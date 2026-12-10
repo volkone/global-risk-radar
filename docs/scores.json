@@ -1,37 +1,37 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-10T02:57:43.796559+00:00",
+  "generated_at": "2026-12-10T04:37:41.440391+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 32.5,
+    "score": 30.9,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
       {
         "metric": "hy",
         "weight": 25,
-        "signal": 27.17,
+        "signal": 26.67,
         "eligible": true,
         "reason": null,
-        "contribution": 7.5472222222222225
+        "contribution": 7.408333333333333
       },
       {
         "metric": "ig",
         "weight": 10,
-        "signal": 18.4,
+        "signal": 18.0,
         "eligible": true,
         "reason": null,
-        "contribution": 2.0444444444444443
+        "contribution": 2.0
       },
       {
         "metric": "vix",
         "weight": 20,
-        "signal": 34.12,
+        "signal": 29.79,
         "eligible": true,
         "reason": null,
-        "contribution": 7.582222222222222
+        "contribution": 6.619999999999999
       },
       {
         "metric": "indices",
@@ -44,18 +44,18 @@
       {
         "metric": "nfci",
         "weight": 10,
-        "signal": 15.24,
+        "signal": 14.58,
         "eligible": true,
         "reason": null,
-        "contribution": 1.6933333333333334
+        "contribution": 1.62
       },
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 59.17,
+        "signal": 52.5,
         "eligible": true,
         "reason": null,
-        "contribution": 3.2872222222222223
+        "contribution": 2.9166666666666665
       },
       {
         "metric": "breadth",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-10T02:57:40.343127+00:00"
+    "as_of": "2026-12-10T04:37:37.975485+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",

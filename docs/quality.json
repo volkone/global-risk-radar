@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-10T02:57:40.646200+00:00",
-  "snapshot_updated_at": "2026-12-10T02:57:40.343127+00:00",
-  "history_generated_at": "2026-12-10T02:57:40.596971+00:00",
+  "evaluated_at": "2026-12-10T04:37:38.291012+00:00",
+  "snapshot_updated_at": "2026-12-10T04:37:37.975485+00:00",
+  "history_generated_at": "2026-12-10T04:37:38.238567+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -12,40 +12,40 @@
     "hy": {
       "quality": "pass",
       "source": "hy",
-      "date": "2026-12-07",
-      "age_days": 3,
+      "date": "2026-12-08",
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
     "ig": {
       "quality": "pass",
       "source": "ig",
-      "date": "2026-12-07",
-      "age_days": 3,
+      "date": "2026-12-08",
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
     "vix": {
       "quality": "pass",
       "source": "vix",
-      "date": "2026-12-07",
-      "age_days": 3,
+      "date": "2026-12-08",
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
     "us10y": {
       "quality": "pass",
       "source": "us10y",
-      "date": "2026-12-07",
-      "age_days": 3,
+      "date": "2026-12-08",
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
     "nfci": {
       "quality": "pass",
       "source": "nfci",
-      "date": "2026-11-27",
-      "age_days": 13,
+      "date": "2026-12-04",
+      "age_days": 6,
       "errors": [],
       "warnings": []
     },
@@ -148,8 +148,8 @@
     "margin": {
       "quality": "pass",
       "source": "margin.margin",
-      "date": "2026-12-08",
-      "age_days": 2,
+      "date": "2026-12-09",
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -164,8 +164,8 @@
     "inst": {
       "quality": "blocked",
       "source": "inst",
-      "date": "2026-12-08",
-      "age_days": 2,
+      "date": "2026-12-09",
+      "age_days": 1,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_numeric_value",
@@ -200,8 +200,8 @@
     "inst.futures": {
       "quality": "pass",
       "source": "inst.futures",
-      "date": "2026-12-08",
-      "age_days": 2,
+      "date": "2026-12-09",
+      "age_days": 1,
       "errors": [],
       "warnings": []
     }

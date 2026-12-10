@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T02:57:40.596971+00:00",
-  "record_count": 241,
-  "revision_count": 310,
+  "generated_at": "2026-12-10T04:37:38.238567+00:00",
+  "record_count": 248,
+  "revision_count": 311,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-10",
-      "value": 32.996,
+      "value": 33.036,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
@@ -41,6 +41,15 @@
       "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
     },
     {
+      "metric_id": "inst.futures",
+      "provider": "TAIFEX",
+      "scope": "",
+      "observation_date": "2026-12-09",
+      "value": -97463.0,
+      "unit": "口",
+      "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F09&commodityId=TXF&queryType=1"
+    },
+    {
       "metric_id": "maint",
       "provider": "TWSE",
       "scope": "上市櫃整戶信用交易",
@@ -48,6 +57,15 @@
       "value": 170.87,
       "unit": "%",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=1&date=20261209"
+    },
+    {
+      "metric_id": "margin.margin",
+      "provider": "TWSE",
+      "scope": "TWSE上市市場",
+      "observation_date": "2026-12-09",
+      "value": 429200307000.0,
+      "unit": "TWD",
+      "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json"
     },
     {
       "metric_id": "taiex.tw_price",
@@ -66,6 +84,24 @@
       "value": 32.959,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
+    },
+    {
+      "metric_id": "hy",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-08",
+      "value": 3.6,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "metric_id": "ig",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-08",
+      "value": 0.95,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
     },
     {
       "metric_id": "indices",
@@ -120,6 +156,24 @@
       "value": 38976.81,
       "unit": "points",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
+    {
+      "metric_id": "us10y",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-08",
+      "value": 5.01,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "metric_id": "vix",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-08",
+      "value": 21.83,
+      "unit": "index",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
       "metric_id": "fx",
@@ -291,6 +345,15 @@
       "value": 436981120000.0,
       "unit": "TWD",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json"
+    },
+    {
+      "metric_id": "nfci",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-04",
+      "value": -0.422,
+      "unit": "index",
+      "source_url": "https://fred.stlouisfed.org/series/NFCI"
     },
     {
       "metric_id": "taiex.tw_price",
