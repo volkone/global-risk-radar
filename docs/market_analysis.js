@@ -55,11 +55,15 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
   const cash = inst?.official_sources?.cash_inst;
   const futures = inst?.official_sources?.futures;
   const total = cash?.categories?.find(row => row.name === '合計')?.net_twd;
+  const foreignCash = cash?.categories?.find(row =>
+    ['外資及陸資(不含外資自營商)', '外資及陸資（不含外資自營商）'].includes(row.name))?.net_twd;
   const cashOk = approved(cash, 'inst.cash_inst') && Number.isFinite(total);
   const futuresOk = valueAvailable(futures, 'inst.futures', 'foreign_tx_net_oi');
   const pos = futures?.foreign_tx_net_oi;
   const cashEvidence = cashOk ? dated(cash, '三大法人現貨' + (total >= 0 ? '買超 ' : '賣超 ') +
-    num(Math.abs(total) / 1e8) + ' 億元') : '法人現貨待核對';
+    num(Math.abs(total) / 1e8) + ' 億元' +
+    (Number.isFinite(foreignCash) ? '，外資現貨' + (foreignCash >= 0 ? '買超 ' : '賣超 ') +
+      num(Math.abs(foreignCash) / 1e8) + ' 億元' : '')) : '法人現貨待核對';
   const futuresEvidence = futuresOk ? dated(futures, '外資台指期' + (pos === 0 ? '淨部位 0 口' :
     (pos > 0 ? '淨多 ' : '淨空 ') + num(Math.abs(pos), 0) + ' 口')) : '外資期貨待核對';
   let flow = '現貨看單日買賣超，期貨看未平倉部位；單日部位無法判定是否加碼。';
@@ -92,7 +96,15 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
   const watch = snapshot.taiwan_crash_watch;
   const market = watch?.market;
   const sameDayClose = market?.mode === 'close' && market.date === taiex?.date;
-  const daily = sameDayClose ? market.taiex_pct : undefined;
+  // The latest intraday quote may already belong to the next session.
+  // Derive the completed-session move from the dated official close instead.
+  const officialCloseOk = twSameDay && approved(taiex, 'taiex') &&
+    twOfficial?.status === 'ok' && twOfficial.cache_status !== 'stale' && !twOfficial.last_error;
+  const priorClose = twOfficial?.value - twOfficial?.change_points;
+  const daily = officialCloseOk && Number.isFinite(twOfficial.value) &&
+    Number.isFinite(twOfficial.change_points) && priorClose > 0
+    ? twOfficial.change_points / priorClose * 100
+    : (sameDayClose ? market.taiex_pct : undefined);
   if (taiexOk && taiex.drawdown_pct >= 5) {
     const level = [25, 20, 15, 10, 5].find(threshold => taiex.drawdown_pct >= threshold);
     const down = [];
@@ -107,17 +119,28 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
     }
     const move = Number.isFinite(daily) ? '加權單日 ' + signed(daily) + '%。' : '';
     const evidence = down.length ? '當日下跌家數占比為' + down.join('、') + '。' : '';
+    const trend = [];
+    for (const [key, label] of [['tse', '上市'], ['otc', '上櫃']]) {
+      const breadth = watch?.trend_breadth?.markets?.[key];
+      const pct = breadth?.ma60?.pct;
+      if (breadth?.status === 'ok' && breadth.date === taiex.date &&
+          breadth.date === watch.trend_breadth.expected_date &&
+          Number.isFinite(pct) && pct >= 0 && pct <= 100 && breadth.ma60.eligible > 0) {
+        trend.push(label + ' ' + num(pct) + '%');
+      }
+    }
+    const trendEvidence = trend.length ? '收盤站上 60 日線比例：' + trend.join('、') + '。' : '';
     const advice = daily > 0
       ? '下一交易日觀察反彈能否延續，以及上市櫃站上 20 日線的比率能否維持。'
       : '下一交易日觀察下跌家數能否減少，以及上市櫃站上 20 日線的比率能否回升。';
     flag('taiex-drawdown', taiex.date, '台股近一年高點回撤 ' + num(taiex.drawdown_pct) + '%',
-      '達 ' + level + '%', move + evidence + advice);
+      '達 ' + level + '%', move + evidence + trendEvidence + advice);
   }
 
   const post = watch?.leverage;
-  const largeMove = twSameDay && approved(taiex, 'taiex') && Number.isFinite(daily) && Math.abs(daily) >= 4;
+  const largeMove = officialCloseOk && Number.isFinite(daily) && Math.abs(daily) >= 4;
   if (largeMove) {
-    flag('taiex-change', market.date, '加權指數單日 ' + signed(daily) + '%', '單日漲跌幅絕對值達 4%',
+    flag('taiex-change', taiex.date, '加權指數單日 ' + signed(daily) + '%', '單日漲跌幅絕對值達 4%',
       daily > 0
         ? '單日大幅反彈。下一交易日用成交額與上市櫃上漲家數確認反彈能否延續。'
         : '單日急跌。下一交易日看開盤缺口、下跌家數與跌停比例是否收斂。');
@@ -128,7 +151,7 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
       ? ranking.top.find(row => row?.date === cash.date && row.net_twd === foreign &&
           Number.isInteger(row.rank) && row.rank >= 1 && row.rank <= 25)
       : null;
-    const divergence = largeMove && daily >= 4 && market.date === cash.date;
+    const divergence = largeMove && daily >= 4 && taiex.date === cash.date;
     if (rank || divergence) {
       const context = futuresOk && futures.date === cash.date && pos < 0
         ? '同日外資台指期淨空 ' + num(-pos, 0) + ' 口。' : '';

@@ -114,6 +114,32 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     }
     const marketQuality = await read(page,'quality.json');
     const ranking = await read(page,'foreign_cash_ranking.json');
+    const officialTw = snapshot.metrics.taiex.official_sources?.tw_price;
+    const datedOfficial = officialTw?.status === 'ok' && officialTw.date === snapshot.metrics.taiex.date &&
+      marketQuality.metrics.taiex.quality === 'pass' &&
+      marketQuality.snapshot_updated_at === snapshot.updated_utc;
+    if (datedOfficial && Number.isFinite(officialTw.value) && Number.isFinite(officialTw.change_points)
+        && snapshot.metrics.taiex.drawdown_pct >= 5) {
+      // An intraday quote from another session must not overwrite the official
+      // daily move in the dated drawdown explanation or hide a large move.
+      await page.evaluate(({snapshot, quality, ranking}) => {
+        const probe = structuredClone(snapshot);
+        const official = probe.metrics.taiex.official_sources.tw_price;
+        official.change_points = -official.value / 19;
+        probe.taiwan_crash_watch.market = {
+          mode: 'intraday', date: '2099-01-01', taiex_pct: 4.5
+        };
+        window.renderMarketAnalysis(probe, quality, ranking);
+      }, {snapshot,quality:marketQuality,ranking});
+      const drawdownNote = await market.locator('#market-risk-taiex-drawdown').textContent();
+      assert(drawdownNote.includes('加權單日 -5%'));
+      assert(!drawdownNote.includes('+4.5%'));
+      const moveNote = await market.locator('#market-risk-taiex-change').textContent();
+      assert(moveNote.includes('加權指數單日 -5%'));
+      assert(moveNote.includes(officialTw.date));
+      await page.evaluate(({snapshot, quality, ranking}) => window.renderMarketAnalysis(snapshot, quality, ranking),
+        {snapshot,quality:marketQuality,ranking});
+    }
     const close = watch?.market;
     if (close?.mode === 'close' && close.date === snapshot.metrics.taiex.date &&
         Math.abs(close.taiex_pct) >= 4 && marketQuality.metrics.taiex.quality === 'pass' &&

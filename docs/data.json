@@ -77,7 +77,17 @@
         "dealer_twd": -1755551315,
         "total_twd": -35336911637,
         "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
-      }
+      },
+      "margin_twd": 429200307000,
+      "margin_source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
+      "margin_references": {
+        "2026-12-08": 429094813000.0,
+        "2026-12-02": 434179602000.0
+      },
+      "prior_date": "2026-12-08",
+      "five_day_prior_date": "2026-12-02",
+      "one_day_pct": 0.0245852424,
+      "five_day_pct": -1.146828404
     },
     "credit": {
       "date": "2026-12-09",
@@ -155,9 +165,9 @@
     }
   },
   "source_checks": {
-    "tw_margin": "2026-12-09T05:46:56.056526+00:00",
+    "tw_margin": "2026-12-10T04:31:40.077391+00:00",
     "tw_cash_inst": "2026-12-09T20:59:37.901256+00:00",
-    "tw_futures": "2026-12-09T20:59:37.901256+00:00"
+    "tw_futures": "2026-12-10T04:31:37.301291+00:00"
   },
   "updated_utc": "2026-12-10T02:57:40.343127+00:00",
   "request_stats": {
@@ -555,7 +565,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-09T05:46:56.056526+00:00",
       "change20bp": 29.0,
       "cache_status": "cached"
     },
@@ -933,7 +942,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-09T05:46:56.056526+00:00",
       "cache_status": "cached"
     },
     "vix": {
@@ -1310,7 +1318,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-09T05:46:56.056526+00:00",
       "cache_status": "cached"
     },
     "us10y": {
@@ -1675,7 +1682,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-09T05:46:56.056526+00:00",
       "cache_status": "cached"
     },
     "nfci": {
@@ -1760,7 +1766,6 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-09T05:46:56.056526+00:00",
       "cache_status": "cached"
     },
     "indices": {
@@ -2210,7 +2215,7 @@
       "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳",
       "official_sources": {
         "margin": {
-          "checked_at": "2026-12-09T05:46:56.056526+00:00",
+          "checked_at": "2026-12-10T04:31:40.077391+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
           "records": 3,
           "sample_fields": [
@@ -2221,26 +2226,30 @@
             "前日餘額",
             "今日餘額"
           ],
-          "date": "2026-12-08",
+          "date": "2026-12-09",
           "status": "ok",
-          "value": 429094813000,
+          "value": 429200307000,
           "unit": "TWD",
           "provider": "TWSE",
           "scope": "TWSE上市市場",
           "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳",
           "source_unit": "仟元",
-          "amount_thousands": 429094813
+          "amount_thousands": 429200307,
+          "source_report_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json&date=20261209",
+          "source_sha256": "3782c08f4868fd2cd2900f706ff44219bed5a66c6525d04a5465f04e7c782575"
         }
       },
-      "checked_at": "2026-12-09T05:46:56.056526+00:00",
+      "checked_at": "2026-12-10T04:31:40.077391+00:00",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
-      "date": "2026-12-08",
-      "value": 429094813000,
+      "date": "2026-12-09",
+      "value": 429200307000,
       "unit": "TWD",
       "provider": "TWSE",
       "scope": "TWSE上市市場",
       "source_unit": "仟元",
-      "amount_thousands": 429094813
+      "amount_thousands": 429200307,
+      "source_report_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json&date=20261209",
+      "source_sha256": "3782c08f4868fd2cd2900f706ff44219bed5a66c6525d04a5465f04e7c782575"
     },
     "maint": {
       "name": "全市場整戶擔保維持率",
@@ -2308,33 +2317,16 @@
           "reason": "集中市場法人現貨買賣超金額；外資自營商不重複計入合計"
         },
         "futures": {
-          "checked_at": "2026-12-09T20:59:37.901256+00:00",
-          "source_url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
-          "records": 66,
-          "sample_fields": [
-            "Date",
-            "ContractCode",
-            "Item",
-            "TradingVolume(Long)",
-            "TradingValue(Long)(Thousands)",
-            "TradingVolume(Short)",
-            "TradingValue(Short)(Thousands)",
-            "TradingVolume(Net)",
-            "TradingValue(Net)(Thousands)",
-            "OpenInterest(Long)",
-            "ContractValueofOpenInterest(Long)(Thousands)",
-            "OpenInterest(Short)",
-            "ContractValueofOpenInterest(Short)(Thousands)",
-            "OpenInterest(Net)",
-            "ContractValueofOpenInterest(Net)(Thousands)"
-          ],
           "status": "ok",
-          "foreign_tx_net_oi": -97085,
-          "date": "2026-12-08",
-          "unit": "口",
+          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F09&commodityId=TXF&queryType=1",
           "provider": "TAIFEX",
+          "date": "2026-12-09",
+          "unit": "口",
+          "foreign_tx_net_oi": -97463,
           "contract": "臺股期貨",
-          "trader": "外資及陸資"
+          "trader": "外資及陸資",
+          "checked_at": "2026-12-10T04:31:37.301291+00:00",
+          "source_sha256": "9ef9089de7ed63593a6d6dbf0021eaf007d5c5305913f1e06805a2e167ff9a97"
         }
       },
       "cash_categories": [
@@ -2364,10 +2356,10 @@
         }
       ],
       "cash_date": "2026-12-09",
-      "foreign_tx_net_oi": -97085,
-      "futures_date": "2026-12-08",
+      "foreign_tx_net_oi": -97463,
+      "futures_date": "2026-12-09",
       "futures_contract": "臺股期貨",
-      "date": "2026-12-08"
+      "date": "2026-12-09"
     },
     "taiex": {
       "name": "台股回撤與成交量",
