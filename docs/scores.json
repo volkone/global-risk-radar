@@ -1,37 +1,37 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-11T05:49:56.656977+00:00",
+  "generated_at": "2026-12-11T20:54:21.738739+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 31.7,
+    "score": 36.2,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
       {
         "metric": "hy",
         "weight": 25,
-        "signal": 26.67,
+        "signal": 29.33,
         "eligible": true,
         "reason": null,
-        "contribution": 7.408333333333333
+        "contribution": 8.147222222222222
       },
       {
         "metric": "ig",
         "weight": 10,
-        "signal": 18.0,
+        "signal": 18.8,
         "eligible": true,
         "reason": null,
-        "contribution": 2.0
+        "contribution": 2.088888888888889
       },
       {
         "metric": "vix",
         "weight": 20,
-        "signal": 26.45,
+        "signal": 43.12,
         "eligible": true,
         "reason": null,
-        "contribution": 5.877777777777778
+        "contribution": 9.582222222222223
       },
       {
         "metric": "indices",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-11T05:49:54.640008+00:00"
+    "as_of": "2026-12-11T20:54:18.780343+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -78,7 +78,7 @@
     "as_of": null,
     "quality_gate": {
       "status": "BLOCKED",
-      "evaluated_for_date": "2026-12-11",
+      "evaluated_for_date": "2026-12-12",
       "checks": [
         {
           "id": "publication",
@@ -108,7 +108,7 @@
           "id": "current_forecast",
           "label": "當日可追溯前瞻分數",
           "passed": false,
-          "evidence": "storage/prospective/forecasts/2026-12-11.json"
+          "evidence": "storage/prospective/forecasts/2026-12-12.json"
         }
       ],
       "blockers": [
@@ -201,7 +201,7 @@
       {
         "metric": "taiex",
         "weight": 35,
-        "signal": 73.2,
+        "signal": 87.03,
         "eligible": true,
         "reason": null
       },

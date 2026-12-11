@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-11T05:49:54.874634+00:00",
-  "snapshot_updated_at": "2026-12-11T05:49:54.640008+00:00",
-  "history_generated_at": "2026-12-11T05:49:54.825413+00:00",
+  "evaluated_at": "2026-12-11T20:54:19.282274+00:00",
+  "snapshot_updated_at": "2026-12-11T20:54:18.780343+00:00",
+  "history_generated_at": "2026-12-11T20:54:19.005646+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -12,24 +12,24 @@
     "hy": {
       "quality": "pass",
       "source": "hy",
-      "date": "2026-12-08",
-      "age_days": 3,
+      "date": "2026-12-10",
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
     "ig": {
       "quality": "pass",
       "source": "ig",
-      "date": "2026-12-08",
-      "age_days": 3,
+      "date": "2026-12-10",
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
     "vix": {
       "quality": "pass",
       "source": "vix",
-      "date": "2026-12-09",
-      "age_days": 2,
+      "date": "2026-12-10",
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -148,16 +148,16 @@
     "margin": {
       "quality": "pass",
       "source": "margin.margin",
-      "date": "2026-12-10",
-      "age_days": 1,
+      "date": "2026-12-11",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },
     "maint": {
       "quality": "pass",
       "source": "maint",
-      "date": "2026-12-10",
-      "age_days": 1,
+      "date": "2026-12-11",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },
@@ -176,8 +176,8 @@
     "taiex": {
       "quality": "pass",
       "source": "taiex.tw_price",
-      "date": "2026-12-10",
-      "age_days": 1,
+      "date": "2026-12-11",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },
@@ -192,8 +192,8 @@
     "inst.cash_inst": {
       "quality": "pass",
       "source": "inst.cash_inst",
-      "date": "2026-12-10",
-      "age_days": 1,
+      "date": "2026-12-11",
+      "age_days": 0,
       "errors": [],
       "warnings": []
     },
