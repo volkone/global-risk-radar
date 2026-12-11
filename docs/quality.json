@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-11T03:29:26.438328+00:00",
-  "snapshot_updated_at": "2026-12-11T03:29:26.188637+00:00",
-  "history_generated_at": "2026-12-11T03:29:26.397261+00:00",
+  "evaluated_at": "2026-12-11T05:49:54.874634+00:00",
+  "snapshot_updated_at": "2026-12-11T05:49:54.640008+00:00",
+  "history_generated_at": "2026-12-11T05:49:54.825413+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -36,8 +36,8 @@
     "us10y": {
       "quality": "pass",
       "source": "us10y",
-      "date": "2026-12-08",
-      "age_days": 3,
+      "date": "2026-12-09",
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
