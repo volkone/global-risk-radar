@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-12",
-    "checked_at": "2026-12-12T05:49:46.204504+00:00",
+    "checked_at": "2026-12-12T11:06:57.975549+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-11",
-      "checked_at": "2026-12-12T05:49:46.204504+00:00",
+      "checked_at": "2026-12-12T11:06:57.975549+00:00",
       "taiex_pct": -5.3130751654,
       "tse": {
         "up": 45,
@@ -154,12 +154,13 @@
     "tw_cash_inst": "2026-12-11T20:54:02.910776+00:00",
     "tw_futures": "2026-12-10T16:51:44.930331+00:00"
   },
-  "updated_utc": "2026-12-12T05:49:46.457483+00:00",
+  "updated_utc": "2026-12-12T11:06:58.145157+00:00",
   "request_stats": {
-    "requests": 7,
-    "success": 7,
+    "requests": 9,
+    "success": 9,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 2,
       "openapi.taifex.com.tw": 1,
       "query1.finance.yahoo.com": 6
     },
@@ -1316,15 +1317,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 4.92,
-      "date": "2026-12-09",
+      "value": 4.93,
+      "date": "2026-12-10",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
-        {
-          "date": "2026-08-03",
-          "value": 4.7
-        },
         {
           "date": "2026-08-04",
           "value": 4.63
@@ -1676,11 +1673,14 @@
         {
           "date": "2026-12-09",
           "value": 4.92
+        },
+        {
+          "date": "2026-12-10",
+          "value": 4.93
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-11T05:49:50.305285+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-12T11:06:55.788022+00:00"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1768,8 +1768,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-11T05:49:50.305285+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-12T11:06:55.788022+00:00"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2147,7 +2146,7 @@
       "drawdown_pct": 15.73,
       "reference": "近一年最高收盤價",
       "spx": 7066.17,
-      "checked_at": "2026-12-12T05:49:44.160456+00:00"
+      "checked_at": "2026-12-12T11:06:55.788022+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -4178,7 +4177,7 @@
           "value": 33.037
         }
       ],
-      "checked_at": "2026-12-12T05:49:44.160456+00:00",
+      "checked_at": "2026-12-12T11:06:55.788022+00:00",
       "dxy": 105.51
     }
   },
