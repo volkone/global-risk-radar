@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-11T20:54:19.282274+00:00",
-  "snapshot_updated_at": "2026-12-11T20:54:18.780343+00:00",
-  "history_generated_at": "2026-12-11T20:54:19.005646+00:00",
+  "evaluated_at": "2026-12-12T05:49:46.818505+00:00",
+  "snapshot_updated_at": "2026-12-12T05:49:46.457483+00:00",
+  "history_generated_at": "2026-12-12T05:49:46.757573+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -13,7 +13,7 @@
       "quality": "pass",
       "source": "hy",
       "date": "2026-12-10",
-      "age_days": 1,
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
@@ -21,7 +21,7 @@
       "quality": "pass",
       "source": "ig",
       "date": "2026-12-10",
-      "age_days": 1,
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
@@ -29,7 +29,7 @@
       "quality": "pass",
       "source": "vix",
       "date": "2026-12-10",
-      "age_days": 1,
+      "age_days": 2,
       "errors": [],
       "warnings": []
     },
@@ -37,7 +37,7 @@
       "quality": "pass",
       "source": "us10y",
       "date": "2026-12-09",
-      "age_days": 2,
+      "age_days": 3,
       "errors": [],
       "warnings": []
     },
@@ -45,14 +45,14 @@
       "quality": "pass",
       "source": "nfci",
       "date": "2026-12-04",
-      "age_days": 7,
+      "age_days": 8,
       "errors": [],
       "warnings": []
     },
     "indices": {
       "quality": "pass",
       "source": "indices",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "age_days": 1,
       "errors": [],
       "warnings": []
@@ -60,7 +60,7 @@
     "breadth": {
       "quality": "blocked",
       "source": "breadth",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "age_days": 1,
       "errors": [
         "source_not_verified"
@@ -149,7 +149,7 @@
       "quality": "pass",
       "source": "margin.margin",
       "date": "2026-12-11",
-      "age_days": 0,
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -157,7 +157,7 @@
       "quality": "pass",
       "source": "maint",
       "date": "2026-12-11",
-      "age_days": 0,
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -165,7 +165,7 @@
       "quality": "blocked",
       "source": "inst",
       "date": "2026-12-10",
-      "age_days": 1,
+      "age_days": 2,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_numeric_value",
@@ -177,7 +177,7 @@
       "quality": "pass",
       "source": "taiex.tw_price",
       "date": "2026-12-11",
-      "age_days": 0,
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -185,7 +185,7 @@
       "quality": "pass",
       "source": "fx",
       "date": "2026-12-11",
-      "age_days": 0,
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -193,7 +193,7 @@
       "quality": "pass",
       "source": "inst.cash_inst",
       "date": "2026-12-11",
-      "age_days": 0,
+      "age_days": 1,
       "errors": [],
       "warnings": []
     },
@@ -201,7 +201,7 @@
       "quality": "pass",
       "source": "inst.futures",
       "date": "2026-12-10",
-      "age_days": 1,
+      "age_days": 2,
       "errors": [],
       "warnings": []
     }
