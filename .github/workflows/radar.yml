@@ -21,21 +21,26 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Run quality regression tests
         run: python -m unittest discover -s tests -v
+      - name: Recover missed capture and settle matured forward windows
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -u scripts/warmstart_forward.py
+      - name: Persist forward ledger before running the longer market update
+        run: bash scripts/persist_warmstart_forward.sh
       - name: Collect risk indicators and evaluate alerts
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/collect.py
-      - name: Capture missing same-day forward snapshot after 20:00 Taipei
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python scripts/forward_health.py --capture-if-due
       - name: Record validated historical observations
         run: python scripts/history.py
       - name: Validate data quality before risk scoring

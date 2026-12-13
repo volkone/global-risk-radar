@@ -1,0 +1,22 @@
+{
+  "version": "warmstart_v2",
+  "freeze_at_utc": "2026-12-13T14:23:51.995564+00:00",
+  "parent_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
+  "lookback_sessions": 20,
+  "lag_sessions": 2,
+  "minimum_factors": 5,
+  "threshold": 63.91871,
+  "horizons": {
+    "5": -3.0,
+    "20": -5.0
+  },
+  "minimum_nonoverlapping_matured_per_horizon": 30,
+  "warmup": "23 consecutive official market sessions including the anchor; validated dated Taiwan history or exact official responses, prior-day ALFRED vintages with original FX release buffer. No imputation. Only needed factor dates must be complete; at least 5/6 factors.",
+  "issuance": "After 20:00 Taipei on the latest completed official session, strictly before 08:30 Taipei on the next official session. Actual UTC timestamp, immutable input evidence and GitHub run identifier. No historical first-seen claims; no backdated forecast.",
+  "evaluation": "Separate cohort. Baseline anchor official TAIEX close; original 5/20 subsequent official trading-session worst closing-price drawdown thresholds; actual dated completed official closes after issuance. Same nonoverlap selection excluding shared endpoints; no retrospective predictions.",
+  "historical_rows_are_independent_samples": false,
+  "research_use_requires_forward_validation": false,
+  "production_scoring_authorized": false,
+  "legacy_cohort": "Version 1 first-seen snapshot, forecast and outcome files remain separate and immutable.",
+  "source_release_minute_certified": false
+}

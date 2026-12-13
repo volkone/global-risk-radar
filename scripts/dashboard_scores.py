@@ -128,6 +128,42 @@ def integrate(report, data):
                           'signal_date':pred['signal_observed_session'],
                           'components':components(pred['model_feature_values'], frozen_distributions()),
                           'status':'prospective_research','created_at_utc':pred['created_at_utc']})
+    # V2 uses verified dated inputs for warm-up, but its forward-only cohort
+    # must remain separate from the original immutable first-seen records.
+    # A missing/failed collection never blocks the historical research panel.
+    warmstart_forecasts = []
+    warmstart_candidate = None
+    warmstart_error = None
+    try:
+        import warmstart_forward as warm
+        status = json.loads(warm.STATUS.read_bytes())
+        if status['status']=='audit_failed':
+            raise ValueError('warmstart_audit_failed')
+        distributions = frozen_distributions()
+        predictions = warm.existing_forecasts()
+        if len(predictions) != status['predictions']:
+            raise ValueError('warmstart_prediction_count_mismatch')
+        for pred in predictions:
+            warmstart_forecasts.append({
+                'date':pred['forecast_session'],'score':pred['score'],
+                'signal_date':pred['signal_observed_session'],
+                'components':components(pred['model_feature_values'], distributions),
+                'status':'prospective_research_warmstart','created_at_utc':pred['created_at_utc'],
+                'next_session':pred['next_session'],'warmup_sessions':pred['warmup_sessions']})
+        warmstart_candidate = warmstart_forecasts[-1] if warmstart_forecasts else None
+        if status.get('research_reconstruction'):
+            _,v2_hash=warm.protocol()
+            reconstructed=warm.audit_research(status['research_reconstruction'],warm.calendar(),v2_hash,distributions)
+            if not warmstart_candidate or reconstructed['date']>warmstart_candidate['date']:
+                warmstart_candidate={'date':reconstructed['date'],'score':reconstructed['score'],
+                    'signal_date':reconstructed['signal_observed_session'],
+                    'components':components(reconstructed['model_feature_values'],distributions),
+                    'status':'historical_warmstart_research','computed_at_utc':reconstructed['computed_at_utc'],
+                    'warmup_sessions':warm.WINDOW}
+    except (OSError,KeyError,TypeError,ValueError,RuntimeError) as exc:
+        warmstart_error = str(exc)[:160]
+        warmstart_forecasts = []
+        warmstart_candidate = None
     from model_gate import evaluate_gate
     today = dt.datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
     gate = evaluate_gate(ROOT, digest, protocol_hash, forecasts[-1] if forecasts else None, today)
@@ -136,12 +172,15 @@ def integrate(report, data):
     calibration = calibration_report(panel, digest, frozen, history)
     (ROOT/'docs/calibration.json').write_text(json.dumps(calibration,ensure_ascii=False,indent=2)+'\n')
     report['taiwan_legacy_prototype'] = dict(report['taiwan'], deprecated=True, use_scope='inactive_legacy_diagnostic')
+    research_candidates = [r for r in (latest, forecasts[-1] if forecasts else None, warmstart_candidate) if r]
+    current_research = max(research_candidates,key=lambda r:r['date']) if research_candidates else None
     report['taiwan'] = {
         'status':'validated' if official else 'formal_model_blocked','score':official['score'] if official else None,'coverage':sum(c['eligible'] for c in official['components'])/6 if official else 0,
         'components':official['components'] if official else [], 'formal_model_validated':bool(official),
         'as_of':official['date'] if official else None,'quality_gate':gate,
         'reason':'；'.join(gate['blockers']),
-        'latest_research':forecasts[-1] if forecasts else latest,
+        'latest_research':current_research,
+        'warmstart_error':warmstart_error,'research_use_requires_forward_validation':False,
         'research_threshold':frozen['alert_score_threshold_frozen_before_future_outcomes'],
         'research_min_factors':5,'research_factor_count':6}
     report['schema_version'] = 3
@@ -168,9 +207,11 @@ def integrate(report, data):
                'historical_sessions':len(history), 'valid_historical_scores':sum(r['score'] is not None for r in history),
                'global':report['global'],'taiwan':report['taiwan'],
                'taiwan_history':history,'global_history':global_history,'prospective_history':forecasts,
+               'warmstart_prospective_history':warmstart_forecasts,
                'limitations':['台灣歷史曲線使用全期間凍結分布重建，並非當時發出的預測，不能作為無前視回測績效。',
                               '全球逐次留存與三年描述性重建分開顯示；重建曲線不是事前預測或 PIT 回測。',
                               '研究分數不是下跌機率；全球原型與台灣六因子模型不宜直接比較高低。',
+                              '歷史補暖與事前留存的新版前瞻預測分開；研究使用不須等待前瞻樣本成熟。',
                               '正式評分依獨立證據關卡判定；資料不齊不等於低風險。']}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n')
     print('3B dashboard:',len(history),'sessions;',payload['valid_historical_scores'],'research scores; formal',gate['status'])

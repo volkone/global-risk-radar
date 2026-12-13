@@ -230,6 +230,23 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       assert(await page.locator('#risk-date').isDisabled());
       assert((await page.locator('#risk-chart').textContent()).includes('尚無'));
     }
+    const warm=await read(page,'warmstart_forward_status.json');
+    await page.waitForFunction(()=>document.getElementById('forward-health')?.textContent!=='讀取中…');
+    assert.equal(warm.research_use_requires_forward_validation,false);
+    assert.equal(warm.production_scoring_authorized,false);
+    assert.equal(warm.independent_validation_passed,false);
+    if(warm.status!=='audit_failed'){
+      assert.equal(dashboard.warmstart_prospective_history.length,warm.predictions);
+      const progress=await page.locator('#warmstart-progress').innerText();
+      for(const horizon of ['5d','20d']){
+        assert(progress.includes(horizon.replace('d',' 日')+'成熟樣本：'+warm.horizons[horizon].nonoverlapping.samples+'／30'));
+      }
+      assert(progress.includes('研究版使用：不需等待成熟樣本'));
+      await page.selectOption('#risk-series','forward_v2');
+      if(dashboard.warmstart_prospective_history.length===1){
+        assert((await page.locator('#risk-chart').textContent()).includes('1 筆已留存'));
+      }
+    }
     await page.selectOption('#risk-series','taiwan');
     await page.setViewportSize({width:360,height:800});
     await buy.click();

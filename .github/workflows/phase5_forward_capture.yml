@@ -1,23 +1,14 @@
 name: Capture immutable forward risk research snapshots
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Probe current public sources or capture first-seen prospective session'
-        type: choice
-        options: [probe, capture]
-        default: probe
-        required: true
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/phase5_forward_capture.yml'
-      - 'scripts/phase5_forward_capture.py'
-      - 'scripts/phase5_forward_ledger.py'
   schedule:
-    # Multiple after-close slots in Taipei (20:10, 21:10, 22:10, 23:10).
-    # GitHub scheduled runs can be delayed; existing first-seen snapshots remain immutable.
-    - cron: '10 12-15 * * 1-5'
+    # Taipei 20:13, 22:37, next morning 04:43 and 07:41.
+    # Fri evening through Mon pre-open is also covered by the hourly fallback.
+    # Same four targeted slots as before, spread across the actual available window.
+    - cron: '13 12 * * 1-5'
+    - cron: '37 14 * * 1-5'
+    - cron: '43 20 * * 0-4'
+    - cron: '41 23 * * 0-4'
 permissions:
   contents: write
 concurrency:
@@ -34,63 +25,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check frozen model and future-date rejection without external requests
+      - name: Verify original frozen model and v2 capture regression tests
         run: |
           python scripts/phase5_forward_capture.py --mode selftest
           python scripts/phase5_forward_ledger.py --mode selftest
-      - name: Probe or capture today's actual first-seen sources
+          python -m unittest discover -s tests -p test_warmstart_forward.py -v
+      - name: Capture latest completed session before next trading day opens
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: |
-          set -euo pipefail
-          if [[ "${{ github.event_name }}" == "schedule" || "${{ github.event_name }}" == "push" ]]; then
-            python -u scripts/phase5_forward_capture.py --mode capture
-          elif [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.mode }}" == "capture" ]]; then
-            python -u scripts/phase5_forward_capture.py --mode capture
-          else
-            python -u scripts/phase5_forward_capture.py --mode probe
-          fi
-      - name: Append future-only research score and matured labels (never backdate)
-        run: python scripts/phase5_forward_ledger.py --mode record
-      - name: Audit matured prospective outcomes
-        run: python scripts/evaluate_forward.py
-      - name: Enforce the independent quality gate remains closed
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          frozen=json.loads(Path("docs/phase4_frozen_prospective_protocol.json").read_text(encoding="utf-8"))
-          status=json.loads(Path("docs/phase5_forward_status.json").read_text(encoding="utf-8"))
-          snap=json.loads(Path("docs/phase5_forward_capture_latest.json").read_text(encoding="utf-8"))
-          assert frozen["formal_full_model_backtest_authorized"] is False
-          assert status["formal_full_model_backtest_authorized"] is False
-          assert status["live_threshold_changes_authorized"] is False
-          assert not (snap.get("prospective_snapshot_created") and snap.get("session_date","") < "2026-11-13")
-          print("Capture result:",snap["status"])
-          print("Forward ledger result:",status["status"])
-          print("All outputs research only, formal model still BLOCKED.")
-          PY
-      - name: Upload snapshot quality report
+        run: python -u scripts/warmstart_forward.py
+      - name: Persist actual-time evidence immediately
+        if: always()
+        run: bash scripts/persist_warmstart_forward.sh
+      - name: Upload forward collection and maturity audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase5-forward-capture-quality
+          name: warmstart-forward-research
           if-no-files-found: warn
-          path: |
-            docs/phase5_forward_capture_latest.json
-            docs/phase5_forward_status.json
-      - name: Commit immutable snapshots, forecast and outcome evidence
-        if: always()
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for path in docs/phase5_forward_capture_latest.json docs/phase5_forward_status.json docs/prospective_evaluation.json storage/prospective; do
-            if test -e "$path"; then git add "$path"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m 'Persist first-seen prospective research evidence [skip ci]'
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          fi
+          path: docs/warmstart_forward_status.json

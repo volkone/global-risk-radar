@@ -78,7 +78,25 @@ def main():
             verify_series(archive_rows, "Global reconstruction") == global_archive["valid_scores"],
             "global reconstruction count mismatch")
     verify_series(dashboard["global_history"], "Archived global snapshots")
-    verify_series(dashboard["prospective_history"], "Prospective predictions")
+    verify_series(dashboard["prospective_history"], "Legacy prospective predictions")
+    warm_rows=dashboard["warmstart_prospective_history"]
+    verify_series(warm_rows, "V2 prospective predictions")
+    warm_status=read("warmstart_forward_status")
+    require(warm_status["research_use_requires_forward_validation"] is False
+            and warm_status["production_scoring_authorized"] is False
+            and warm_status["independent_validation_passed"] is False
+            and dashboard["taiwan"]["research_use_requires_forward_validation"] is False,
+            "research and formal validation are not separated")
+    if warm_status["status"]!="audit_failed":
+        from warmstart_forward import existing_forecasts, report_horizons, calendar
+        preds=existing_forecasts()
+        require(warm_status["horizons"]==report_horizons(preds,calendar()),"V2 maturity audit mismatch")
+        require(len(warm_rows)==warm_status["predictions"]==len(preds),"V2 count discrepancy")
+        require(all(r["date"]==p["forecast_session"] and r["score"]==p["score"] and
+                    r["created_at_utc"]==p["created_at_utc"] for r,p in zip(warm_rows,preds)),
+                "V2 immutable prediction mismatch")
+    else:
+        require(not warm_rows and dashboard["taiwan"]["warmstart_error"],"V2 audit failure not withheld")
     require(dashboard["taiwan"]["quality_gate"] == readiness and
             dashboard["formal_model_status"] == readiness["status"], "formal gate mismatch")
     require(readiness["status"] == "PASS" or dashboard["taiwan"]["score"] is None,

@@ -42,11 +42,11 @@
     if(!data)return;
     const kind=el('risk-series').value;
     const selected=el('risk-date').value;
-    let rows=kind==='global_archive'?(globalArchive?.records||[]):kind==='global'?data.global_history:kind==='forward'?data.prospective_history:data.taiwan_history;
+    let rows=kind==='global_archive'?(globalArchive?.records||[]):kind==='global'?data.global_history:kind==='forward_v2'?data.warmstart_prospective_history:kind==='forward'?data.prospective_history:data.taiwan_history;
     const limit=el('risk-range').value;
     if(limit!=='all')rows=rows.slice(-Number(limit));
     el('risk-chart').innerHTML=chart(rows,kind.startsWith('global')?null:data.taiwan.research_threshold);
-    el('risk-chart-note').textContent=kind==='global_archive'?(globalArchive?'三年描述性重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效分數；按觀測日配對，可能包含後續修訂，非當時已知訊號。最高覆蓋率 90%（早期利率暖機期為 85%），不與實際留存紀錄混接。':'全球歷史資料無法取得，不能視為零風險。'):kind==='global'?'按實際執行時間留存；不將事後重建值混入。':kind==='forward'?'僅顯示已事前留存的研究預測；缺資料期間不補發。':'歷史重建使用凍結的全期間參考分布；不是無前視回測或前瞻績效。虛線為研究門檻 '+data.taiwan.research_threshold+'。';
+    el('risk-chart-note').textContent=kind==='global_archive'?(globalArchive?'三年描述性重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效分數；按觀測日配對，可能包含後續修訂，非當時已知訊號。最高覆蓋率 90%（早期利率暖機期為 85%），不與實際留存紀錄混接。':'全球歷史資料無法取得，不能視為零風險。'):kind==='global'?'按實際執行時間留存；不將事後重建值混入。':kind==='forward_v2'?'新版前瞻：只顯示下一交易日開盤前實際留存的預測，與歷史補暖分開；缺資料不補發。':kind==='forward'?'舊版首次觀測前瞻封存；不與新版混合統計。':'歷史重建使用凍結的全期間參考分布；不是無前視回測或前瞻績效。虛線為研究門檻 '+data.taiwan.research_threshold+'。';
     el('risk-date').innerHTML=rows.filter(r=>Number.isFinite(r.score)).slice().reverse().map(r=>'<option value="'+esc(r.date)+'">'+esc(r.date)+'</option>').join('');
     el('risk-date').disabled=!el('risk-date').options.length;
     if([...el('risk-date').options].some(option=>option.value===selected))el('risk-date').value=selected;
@@ -64,7 +64,7 @@
       const next=dashboard.value;
       if(next?.schema_version!==1||!Number.isFinite(Date.parse(next.generated_at))||
         !next.global||!next.taiwan||!Array.isArray(next.limitations)||
-        !validSeries(next.taiwan_history)||!validSeries(next.global_history)||!validSeries(next.prospective_history)||
+        !validSeries(next.taiwan_history)||!validSeries(next.global_history)||!validSeries(next.prospective_history)||!validSeries(next.warmstart_prospective_history)||
         !countsMatch(next.taiwan_history,next.historical_sessions,next.valid_historical_scores)){
         throw new Error('評分檔缺失或歷史日期、筆數、分數格式不一致');
       }
@@ -94,7 +94,11 @@
     el('global-score').textContent=num(validScore(g.score)?g.score:null);el('global-score-info').textContent='品質覆蓋 '+num(g.coverage*100)+'%｜最低 '+num(g.min_coverage*100)+'%';
     el('global-score-date').textContent='資料擷取：'+(g.as_of||'未知');
     el('taiwan-score').textContent=num(validScore(t?.score)?t.score:null);el('taiwan-score-info').textContent=t?'評分日 '+t.date+'｜訊號日 '+t.signal_date:'等待合格資料';
-    el('taiwan-score-date').textContent=!t?'':t.status==='prospective_research'?'已留存前瞻研究預測':'歷史重建分數 · 非今日訊號';
+    const localTime=value=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'}).format(new Date(value));
+    el('taiwan-score-date').textContent=!t?'':t.status==='prospective_research_warmstart'?'新版前瞻 · 實際留存 '+localTime(t.created_at_utc)+'｜下一交易日 '+t.next_session:t.status==='historical_warmstart_research'?'歷史補暖研究分數 · 非事前預測':t.status==='prospective_research'?'已留存舊版前瞻研究預測':'歷史重建分數 · 非今日訊號';
+    if(t?.status==='prospective_research_warmstart'||t?.status==='historical_warmstart_research'){
+      el('taiwan-score-info').textContent+='｜歷史暖機 '+t.warmup_sessions+'/23';
+    }
     const gate=data.taiwan.quality_gate;
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
     const current=gate?.evaluated_for_date===today;
@@ -117,12 +121,33 @@
     }
   }
   el('risk-series').onchange=renderHistory;el('risk-range').onchange=renderHistory;
-  async function forwardHealth(){try{
-    const h=await getRadarData('forward_health.json');
-    if(!Number.isFinite(Date.parse(h?.checked_at_utc))||![h.snapshots,h.predictions,h.outcomes].every(n=>Number.isInteger(n)&&n>=0))throw Error();
-    const labels={captured:'當日快照已保存',capture_incomplete:'當日擷取未完整',capture_due_no_current_attempt:'晚間應擷取但未見當日紀錄',outside_capture_window:'目前不在擷取時段'};
-    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
-    el('forward-health').textContent=h.taipei_date+'｜'+(h.taipei_date===today?(labels[h.status]||h.status):'上次檢查紀錄，今日狀態待更新')+'｜累積快照 '+h.snapshots+'、預測 '+h.predictions+'、結果 '+h.outcomes+'｜檢查時間 '+h.checked_at_utc;
-  }catch(e){el('forward-health').textContent='無法取得前瞻健康報告，不能視為正常執行。';}}
+  async function forwardHealth(){const block=el('forward-health'),details=el('warmstart-progress');try{
+    const h=await getRadarData('warmstart_forward_status.json');
+    if(h?.version!=='warmstart_v2'||!Number.isFinite(Date.parse(h.checked_at_utc))||h.research_use_requires_forward_validation!==false||
+        h.independent_validation_passed!==false||h.production_scoring_authorized!==false)throw Error('新版驗證報告格式錯誤');
+    if(h.status==='audit_failed')throw Error('新版證據稽核未通過，研究版其他資料仍可使用');
+    const hs=['5d','20d'];
+    if(![h.predictions,h.outcomes,h.daily_market_records,h.preopen_daily_market_records,h.recovered_daily_market_records].every(n=>Number.isInteger(n)&&n>=0)||
+        !hs.every(k=>Number.isInteger(h.horizons?.[k]?.nonoverlapping?.samples)&&h.horizons[k].all_overlapping.samples>=h.horizons[k].nonoverlapping.samples&&h.horizons[k].minimum_nonoverlapping===30)){
+      throw Error('成熟樣本統計格式錯誤');
+    }
+    const last=new Date(h.checked_at_utc);
+    const loc=value=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'}).format(new Date(value));
+    const stale=Date.now()-last.getTime()>30*3600000||
+        (h.inside_capture_window&&Date.now()>=Date.parse(h.capture_deadline_taipei)&&h.status!=='captured');
+    const labels={captured:'預測已留存',waiting_for_valid_inputs:'資料待齊，將重試',outside_capture_window:'非事前預測時段'};
+    block.textContent=(stale?'上次留存，待下一次排程核對｜':'')+'資料日 '+h.anchor_session+'｜'+(labels[h.status]||h.status)+'｜暖機 '+(h.warmup_complete?'已完成':'尚未完成')+'｜實際檢查 '+loc(h.checked_at_utc)+'（台北）';
+    block.classList.toggle('warn',stale||h.status!=='captured'||!h.daily_market_record_present);
+    const items=[
+      '每日市場資料：'+h.daily_market_records+' 筆（盤前留存 '+h.preopen_daily_market_records+'、歷史補齊 '+h.recovered_daily_market_records+'）；最新資料日 '+(h.daily_market_record_present?'已齊':'待補'),
+      '實際前瞻預測：'+h.predictions+' 筆；成熟結果 '+h.outcomes+' 筆（兩期間合計）',
+      h.latest_prediction_created_at_utc?'最近預測：'+h.latest_prediction_session+' 資料，'+loc(h.latest_prediction_created_at_utc)+' 實際留存':'尚無實際事前預測',
+      ...hs.map(k=>{const v=h.horizons[k];return k.replace('d',' 日')+'成熟樣本：'+v.nonoverlapping.samples+'／30 筆（互不重疊）；全部成熟 '+v.all_overlapping.samples+'、待成熟 '+v.pending+(v.first_possible_maturity_session?'，下次最早成熟 '+v.first_possible_maturity_session:'');}),
+      '研究版使用：不需等待成熟樣本。正式可靠性檢驗：尚未通過獨立驗證。',
+      ...(h.missed_sessions_after_first_prediction?.length?['未留存預測日期（不補發）：'+h.missed_sessions_after_first_prediction.join('、')]:[]),
+      ...Object.entries(h.errors||{}).map(([k,v])=>'資料待核對 '+k+'：'+v)
+    ];
+    details.replaceChildren(...items.map((value,i)=>{const p=document.createElement('p');p.className='small '+(value.startsWith('資料待核對')||value.startsWith('未留存')?'warn':'muted');p.textContent=value;return p;}));
+  }catch(e){block.textContent='無法確認新版前瞻蒐集狀態：'+(e.message||'報告無法讀取')+'。不代表零樣本或低風險。';block.classList.add('warn');details.replaceChildren();}}
   load();forwardHealth();setInterval(()=>{load();forwardHealth();},60000);
 })();
