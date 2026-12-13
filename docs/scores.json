@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-13T13:51:56.916158+00:00",
+  "generated_at": "2026-12-13T14:24:57.653909+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-13T13:51:54.759176+00:00"
+    "as_of": "2026-12-13T14:24:55.178855+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -120,74 +120,78 @@
     },
     "reason": "模型版本與證據授權；當日可追溯前瞻分數",
     "latest_research": {
-      "date": "2026-10-30",
-      "score": 81.1251,
-      "coverage": 1.0,
-      "signal_date": "2026-10-28",
+      "date": "2026-12-11",
+      "score": 84.38242,
+      "signal_date": "2026-12-09",
       "components": [
         {
           "metric": "foreign_tx_short_pressure",
           "label": "外資台指期淨空壓力",
-          "raw_value": 0.8015801844492482,
-          "signal": 92.12034383954155,
+          "raw_value": 0.8180063283171208,
+          "signal": 92.83667621776505,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 15.35339063992359
+          "contribution": 15.472779369627508
         },
         {
           "metric": "margin_deleveraging_20d",
           "label": "融資 20 日減槓桿",
-          "raw_value": -4.276565739264737,
-          "signal": 53.58166189111748,
+          "raw_value": 20.688554314940276,
+          "signal": 97.13467048710602,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 8.930276981852913
+          "contribution": 16.189111747851005
         },
         {
           "metric": "institutional_net_selling_5d",
           "label": "法人現貨 5 日淨賣超",
-          "raw_value": 158753594469,
-          "signal": 86.81948424068769,
+          "raw_value": 72093329619.0,
+          "signal": 70.48710601719198,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 14.469914040114615
+          "contribution": 11.74785100286533
         },
         {
           "metric": "twd_depreciation_20d",
           "label": "台幣 20 日貶值",
-          "raw_value": 2.402022756005051,
-          "signal": 95.12893982808023,
+          "raw_value": 1.0739490641300753,
+          "signal": 70.63037249283667,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 15.854823304680039
+          "contribution": 11.771728748806112
         },
         {
           "metric": "hy_oas_widening_20d",
           "label": "高收益債利差 20 日擴大",
-          "raw_value": 0.5,
-          "signal": 94.48698315467075,
+          "raw_value": 0.30000000000000027,
+          "signal": 86.52373660030628,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 15.74783052577846
+          "contribution": 14.420622766717713
         },
         {
           "metric": "prior_us_vix_level",
           "label": "VIX 水準",
-          "raw_value": 17.52,
-          "signal": 64.61318051575931,
+          "raw_value": 21.83,
+          "signal": 88.68194842406876,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 10.768863419293218
+          "contribution": 14.780324737344793
         }
       ],
-      "status": "historical_reconstruction"
+      "status": "prospective_research_warmstart",
+      "created_at_utc": "2026-12-13T14:24:51.466826+00:00",
+      "next_session": "2026-12-14",
+      "warmup_sessions": 23
     },
+    "warmstart_error": null,
+    "research_use_requires_forward_validation": false,
     "research_threshold": 63.91871,
     "research_min_factors": 5,
     "research_factor_count": 6

@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-13",
-    "checked_at": "2026-12-13T13:51:54.620276+00:00",
+    "checked_at": "2026-12-13T14:24:54.983816+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-11",
-      "checked_at": "2026-12-13T13:51:54.620276+00:00",
+      "checked_at": "2026-12-13T14:24:54.983816+00:00",
       "taiex_pct": -5.3130751654,
       "tse": {
         "up": 45,
@@ -154,13 +154,12 @@
     "tw_cash_inst": "2026-12-13T02:55:32.297280+00:00",
     "tw_futures": "2026-12-13T13:48:06.087199+00:00"
   },
-  "updated_utc": "2026-12-13T13:51:54.759176+00:00",
+  "updated_utc": "2026-12-13T14:24:55.178855+00:00",
   "request_stats": {
-    "requests": 8,
-    "success": 8,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -1675,7 +1674,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-13T13:51:53.214816+00:00"
+      "checked_at": "2026-12-13T13:51:53.214816+00:00",
+      "cache_status": "cached"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1763,7 +1763,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-13T13:51:53.214816+00:00"
+      "checked_at": "2026-12-13T13:51:53.214816+00:00",
+      "cache_status": "cached"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2141,7 +2142,7 @@
       "drawdown_pct": 15.73,
       "reference": "近一年最高收盤價",
       "spx": 7066.17,
-      "checked_at": "2026-12-13T13:51:53.214816+00:00"
+      "checked_at": "2026-12-13T14:24:54.560741+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -4166,7 +4167,7 @@
           "value": 33.037
         }
       ],
-      "checked_at": "2026-12-13T13:51:53.214816+00:00",
+      "checked_at": "2026-12-13T14:24:54.560741+00:00",
       "dxy": 105.51
     }
   },
