@@ -52,6 +52,15 @@ class QualityTests(unittest.TestCase):
         report = evaluate(snapshot, {}, TODAY)
         self.assertIn("official_yahoo_taiex_disagreement", report["metrics"]["taiex"]["errors"])
 
+    def test_stale_futures_is_not_a_verified_institutional_input(self):
+        snapshot = {"metrics": {"inst": {"status": "partial", "date": "2026-11-10",
+            "official_sources": {"futures": {"status": "ok", "date": "2026-11-10",
+                "unit": "口", "foreign_tx_net_oi": -50, "cache_status": "stale",
+                "last_error": "expected_TAIFEX_session_missing"}}}}}
+        report = evaluate(snapshot, {}, TODAY)
+        self.assertEqual(report["metrics"]["inst.futures"]["quality"], "blocked")
+        self.assertIn("stale_cache", report["metrics"]["inst.futures"]["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -152,7 +152,7 @@
   "source_checks": {
     "tw_margin": "2026-12-13T02:55:32.297280+00:00",
     "tw_cash_inst": "2026-12-13T02:55:32.297280+00:00",
-    "tw_futures": "2026-12-10T16:51:44.930331+00:00"
+    "tw_futures": "2026-12-13T13:48:06.087199+00:00"
   },
   "updated_utc": "2026-12-13T02:55:35.541491+00:00",
   "request_stats": {
@@ -2316,17 +2316,15 @@
         },
         "futures": {
           "status": "ok",
-          "date": "2026-12-10",
-          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F10&commodityId=TXF&queryType=1",
+          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F11&commodityId=TXF&queryType=1",
           "provider": "TAIFEX",
+          "date": "2026-12-11",
           "unit": "口",
-          "foreign_tx_net_oi": -100001,
+          "foreign_tx_net_oi": -96653,
           "contract": "臺股期貨",
           "trader": "外資及陸資",
-          "checked_at": "2026-12-10T16:51:44.930331+00:00",
-          "source_sha256": "c04ad387c6b31e414430305ef74e0ae30834c71515b599e92b669ec35f2d471f",
-          "cache_status": "stale",
-          "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+          "checked_at": "2026-12-13T13:48:06.087199+00:00",
+          "source_sha256": "70691ef693d5ee602d1719813939ebb0f70be5ffa0dd3aefebb89fac5e77cf08"
         }
       },
       "cash_categories": [
@@ -2356,10 +2354,10 @@
         }
       ],
       "cash_date": "2026-12-11",
-      "foreign_tx_net_oi": -100001,
-      "futures_date": "2026-12-10",
+      "foreign_tx_net_oi": -96653,
+      "futures_date": "2026-12-11",
       "futures_contract": "臺股期貨",
-      "date": "2026-12-10"
+      "date": "2026-12-11"
     },
     "taiex": {
       "name": "台股回撤與成交量",

@@ -118,6 +118,8 @@ def evaluate(snapshot, history, today=None):
         date = date_value(record.get("date"))
         if record.get("status") != "ok":
             errors.append("source_not_verified")
+        if record.get("cache_status") == "stale" or record.get("last_error"):
+            errors.append("stale_cache")
         if date is None:
             errors.append("missing_or_invalid_date")
         elif (today - date).days < 0:

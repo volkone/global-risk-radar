@@ -129,17 +129,32 @@ def official_rows(url):
     return rows
  raise ValueError("unexpected_official_schema")
 def official_daily_taiwan(day):
- url="https://www.taifex.com.tw/cht/3/futContractsDate?"+urllib.parse.urlencode(
+ url="https://www.taifex.com.tw/cht/3/futContractsDateExcel?"+urllib.parse.urlencode(
   {"queryDate":day.replace("-","/"),"commodityId":"TXF","queryType":"1"})
  report=extract_tx(fetch(url,timeout=12).encode("utf-8"),day,url)
  return {"status":"ok","source_url":url,"provider":"TAIFEX","date":day,"unit":"口",
          "foreign_tx_net_oi":report["value"],"contract":"臺股期貨","trader":"外資及陸資"}
+
+def expected_taifex_session(now):
+ # Keep the existing conservative 20:00 Taipei publication cutoff, but
+ # resolve the last due exchange session on weekends and before the cutoff.
+ local=now.astimezone(crash_watch.TAIPEI)
+ through=local.date() if local.hour>=20 else local.date()-datetime.timedelta(days=1)
+ days=crash_watch.sessions_through(through,1,crash_watch.calendar())
+ return days[-1] if days else None
+
+def current_taifex_record(record,expected,today):
+ date=record.get("date")
+ return (crash_watch.available(record) and record.get("provider")=="TAIFEX"
+         and record.get("unit")=="口" and type(record.get("foreign_tx_net_oi")) is int
+         and isinstance(date,str) and expected<=date<=today)
 
 def taiwan(metrics,old):
  previous=old.get("metrics",{})
  checks=old.setdefault("source_checks",{})
  local=NOW.astimezone(datetime.timezone(datetime.timedelta(hours=8)))
  day=local.date().isoformat()
+ expected_futures=expected_taifex_session(NOW)
  for kind,url in TW_ENDPOINTS.items():
   key="margin" if kind=="margin" else "inst"
   prev=previous.get(key,{})
@@ -216,16 +231,25 @@ def taiwan(metrics,old):
     record["last_error"]=type(exc).__name__+": "+str(exc)[:120]
     print("Taiwan",kind,"fallback",type(exc).__name__,flush=True)
   if not record and prev_record:record=dict(prev_record)
-  if (kind == "futures" and local.weekday()<5 and local.hour>=20
-      and (record.get("date")!=day or record.get("status")!="ok" or record.get("cache_status")=="stale")):
-   try:
-    same_day=official_daily_taiwan(day)
-    if same_day:
+  if kind=="futures" and expected_futures and not current_taifex_record(record,expected_futures,day):
+   # Never replace an already verified current-session record with the
+   # lagging open API or an unsuccessful recheck. Otherwise fetch exactly
+   # the most recent due session, not the current calendar date.
+   if current_taifex_record(prev_record,expected_futures,day):
+    record=dict(prev_record,cache_status="cached")
+    print("Taiwan",kind,"preserved verified session",record["date"],flush=True)
+   else:
+    try:
+     same_day=official_daily_taiwan(expected_futures)
+     if not current_taifex_record(same_day,expected_futures,day):
+      raise ValueError("dated_TAIFEX_session_not_verified")
      record=dict(same_day,checked_at=NOW.isoformat())
      checks["tw_"+kind]=NOW.isoformat()
-     print("Taiwan",kind,"verified dated endpoint",day,flush=True)
-   except Exception as exc:
-    print("Taiwan",kind,"dated endpoint unavailable",type(exc).__name__,flush=True)
+     print("Taiwan",kind,"verified dated endpoint",expected_futures,flush=True)
+    except Exception as exc:
+     if record.get("status") in ("ok","partial"):
+      record.update(cache_status="stale",last_error="expected_TAIFEX_session_missing: "+type(exc).__name__)
+     print("Taiwan",kind,"dated endpoint unavailable",expected_futures,type(exc).__name__,flush=True)
   if record:metrics[key].setdefault("official_sources",{})[kind]=record
   if kind=="margin" and record.get("status")=="ok" and record.get("unit")=="TWD":
    metrics["margin"].update({k:v for k,v in record.items() if k not in ("sample_fields","records")})
