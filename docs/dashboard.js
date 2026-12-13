@@ -18,6 +18,7 @@
     }));
   }
   function clearScores(){
+    el('taiwan-score').classList.remove('risk-number');
     data=null;
     for(const id of ['global-score','taiwan-score','formal-score'])el(id).textContent='—';
     for(const id of ['global-score-info','global-score-date','taiwan-score-info','taiwan-score-date',
@@ -64,9 +65,19 @@
       const next=dashboard.value;
       if(next?.schema_version!==1||!Number.isFinite(Date.parse(next.generated_at))||
         !next.global||!next.taiwan||!Array.isArray(next.limitations)||
-        !validSeries(next.taiwan_history)||!validSeries(next.global_history)||!validSeries(next.prospective_history)||!validSeries(next.warmstart_prospective_history)||
+        !validSeries(next.taiwan_history)||!validSeries(next.global_history)||!validSeries(next.prospective_history)||
         !countsMatch(next.taiwan_history,next.historical_sessions,next.valid_historical_scores)){
         throw new Error('評分檔缺失或歷史日期、筆數、分數格式不一致');
+      }
+      // New forward evidence may arrive a deployment later than the rest of
+      // the bundle. Quarantine only that optional series; never block the
+      // already verified historical research or the global dashboard.
+      const warmstartSeriesValid=validSeries(next.warmstart_prospective_history);
+      if(!warmstartSeriesValid){
+        next.warmstart_prospective_history=[];
+        if(['prospective_research_warmstart','historical_warmstart_research'].includes(next.taiwan.latest_research?.status)){
+          next.taiwan.latest_research=next.taiwan_history.filter(r=>validScore(r.score)).at(-1)||null;
+        }
       }
       const candidate=archive.value;
       globalArchive=candidate?.schema_version===1&&validSeries(candidate.records)&&
@@ -84,6 +95,7 @@
           (next.historical_sessions-next.valid_historical_scores)+' 筆無分數',
         globalArchive?'全球重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效':'全球重建檔無法讀取或與本次評分版本不一致',
         matchedCalibration?'台灣校準版本與有效筆數一致':'台灣校準報告缺失或與本次評分版本不一致',
+        warmstartSeriesValid?'新版前瞻序列格式一致':'新版前瞻序列尚未同步或無效；歷史研究獨立顯示',
         matchedPit?'PIT 內部重播：'+pit.value.checks+' 個位置，0 項不一致':'PIT 重播報告缺失、版本不一致或檢出差異',
         summary?'市場品質（'+quality.value.evaluated_at+' UTC）：'+summary.pass+' 通過、'+summary.caution+' 待查、'+summary.blocked+' 排除':'市場資料品質報告無法取得'
       ]);
@@ -96,8 +108,12 @@
     el('taiwan-score').textContent=num(validScore(t?.score)?t.score:null);el('taiwan-score-info').textContent=t?'評分日 '+t.date+'｜訊號日 '+t.signal_date:'等待合格資料';
     const localTime=value=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'}).format(new Date(value));
     el('taiwan-score-date').textContent=!t?'':t.status==='prospective_research_warmstart'?'新版前瞻 · 實際留存 '+localTime(t.created_at_utc)+'｜下一交易日 '+t.next_session:t.status==='historical_warmstart_research'?'歷史補暖研究分數 · 非事前預測':t.status==='prospective_research'?'已留存舊版前瞻研究預測':'歷史重建分數 · 非今日訊號';
-    if(t?.status==='prospective_research_warmstart'||t?.status==='historical_warmstart_research'){
+    const warmResearch=t?.status==='prospective_research_warmstart'||t?.status==='historical_warmstart_research';
+    const researchAlert=warmResearch&&validScore(t.score)&&t.score>=data.taiwan.research_threshold;
+    el('taiwan-score').classList.toggle('risk-number',!!researchAlert);
+    if(warmResearch){
       el('taiwan-score-info').textContent+='｜歷史暖機 '+t.warmup_sessions+'/23';
+      if(researchAlert)el('taiwan-score-date').textContent+='｜超過研究警戒門檻 '+num(data.taiwan.research_threshold)+'，非下跌機率';
     }
     const gate=data.taiwan.quality_gate;
     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());

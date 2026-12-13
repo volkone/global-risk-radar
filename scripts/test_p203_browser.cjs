@@ -230,12 +230,14 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       assert(await page.locator('#risk-date').isDisabled());
       assert((await page.locator('#risk-chart').textContent()).includes('尚無'));
     }
-    const warm=await read(page,'warmstart_forward_status.json');
+    const warm=site||fs.existsSync(path.join(DOCS,'warmstart_forward_status.json'))?await read(page,'warmstart_forward_status.json'):null;
     await page.waitForFunction(()=>document.getElementById('forward-health')?.textContent!=='讀取中…');
-    assert.equal(warm.research_use_requires_forward_validation,false);
-    assert.equal(warm.production_scoring_authorized,false);
-    assert.equal(warm.independent_validation_passed,false);
-    if(warm.status!=='audit_failed'){
+    if(warm){
+      assert.equal(warm.research_use_requires_forward_validation,false);
+      assert.equal(warm.production_scoring_authorized,false);
+      assert.equal(warm.independent_validation_passed,false);
+    }
+    if(warm&&warm.status!=='audit_failed'){
       assert.equal(dashboard.warmstart_prospective_history.length,warm.predictions);
       const progress=await page.locator('#warmstart-progress').innerText();
       for(const horizon of ['5d','20d']){
@@ -246,6 +248,10 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       if(dashboard.warmstart_prospective_history.length===1){
         assert((await page.locator('#risk-chart').textContent()).includes('1 筆已留存'));
       }
+    }
+    if(warm&&['prospective_research_warmstart','historical_warmstart_research'].includes(dashboard.taiwan.latest_research?.status)){
+      assert.equal(await page.locator('#taiwan-score').getAttribute('class').then(s=>(s||'').includes('risk-number')),
+        dashboard.taiwan.latest_research.score>=dashboard.taiwan.research_threshold);
     }
     await page.selectOption('#risk-series','taiwan');
     await page.setViewportSize({width:360,height:800});
@@ -280,6 +286,19 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     await testPage.waitForFunction(()=>!document.querySelector('#risk-series').disabled);
     await testPage.waitForFunction(()=>document.querySelectorAll('#cards .card').length>=4);
     assert.equal(await testPage.locator('#taiwan-crash-watch article').count(),watch ? 3 : 0);
+    // Simulate an old/partial deploy where the new forward-only sequence
+    // has not arrived yet. The historical research must remain usable.
+    const priorBundle=structuredClone(dashboard);
+    delete priorBundle.warmstart_prospective_history;
+    await testPage.route('**/risk_dashboard.json?*',route=>route.fulfill({status:200,json:priorBundle}));
+    await testPage.clock.fastForward(61000);
+    await testPage.waitForFunction(()=>document.getElementById('data-integrity')?.textContent.includes('新版前瞻序列尚未同步或無效'));
+    assert.equal(await testPage.locator('#risk-series').isDisabled(),false);
+    assert.equal(await testPage.locator('#global-score').textContent(),(dashboard.global.score?.toFixed(1)??'—'));
+    assert(await testPage.locator('#risk-chart svg').count());
+    await testPage.unroute('**/risk_dashboard.json?*');
+    await testPage.clock.fastForward(61000);
+    if(dashboard.warmstart_prospective_history)await testPage.waitForFunction(()=>document.getElementById('data-integrity')?.textContent.includes('新版前瞻序列格式一致'));
     assert.deepEqual(errors,[],'JS exceptions after recovery');
     console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,blocked:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
   }finally{if(browser)await browser.close();server?.kill('SIGTERM');}
