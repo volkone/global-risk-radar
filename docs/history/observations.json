@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T02:55:35.740365+00:00",
-  "record_count": 266,
+  "generated_at": "2026-12-13T13:51:54.955797+00:00",
+  "record_count": 267,
   "revision_count": 317,
   "observations": [
     {
@@ -30,6 +30,15 @@
       "value": -70753650336.0,
       "unit": "TWD",
       "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
+    },
+    {
+      "metric_id": "inst.futures",
+      "provider": "TAIFEX",
+      "scope": "",
+      "observation_date": "2026-12-11",
+      "value": -96653.0,
+      "unit": "口",
+      "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F11&commodityId=TXF&queryType=1"
     },
     {
       "metric_id": "maint",
