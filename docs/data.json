@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-14",
-    "checked_at": "2026-12-14T09:11:31.683978+00:00",
+    "checked_at": "2026-12-14T10:59:06.070952+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-14",
-      "checked_at": "2026-12-14T09:11:31.683978+00:00",
+      "checked_at": "2026-12-14T10:59:06.070952+00:00",
       "taiex_pct": 0.5806968416,
       "tse": {
         "up": 354,
@@ -146,7 +146,7 @@
     "tw_cash_inst": "2026-12-14T07:55:04.864094+00:00",
     "tw_futures": "2026-12-13T13:48:06.087199+00:00"
   },
-  "updated_utc": "2026-12-14T09:11:33.227845+00:00",
+  "updated_utc": "2026-12-14T10:59:07.283930+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2134,7 +2134,7 @@
       "drawdown_pct": 15.73,
       "reference": "近一年最高收盤價",
       "spx": 7066.17,
-      "checked_at": "2026-12-14T09:11:31.106018+00:00"
+      "checked_at": "2026-12-14T10:59:05.644410+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3793,7 +3793,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.08,
+      "value": 33.066,
       "date": "2026-12-14",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4156,11 +4156,11 @@
         },
         {
           "date": "2026-12-14",
-          "value": 33.08
+          "value": 33.066
         }
       ],
-      "checked_at": "2026-12-14T09:11:31.106018+00:00",
-      "dxy": 105.7
+      "checked_at": "2026-12-14T10:59:05.644410+00:00",
+      "dxy": 105.72
     }
   },
   "active_alerts": {
