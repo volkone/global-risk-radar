@@ -19,6 +19,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      pages_artifact_name: ${{ steps.pages_artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,8 +84,14 @@ jobs:
             exit 1
           fi
       - uses: actions/configure-pages@v5
+      # A rerun retains artifacts from previous attempts. Give each successful
+      # build its own Pages artifact and pass its exact name to deploy.
+      - name: Select Pages artifact for this build attempt
+        id: pages_artifact
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ steps.pages_artifact.outputs.name }}
           path: docs
   deploy:
     needs: build
@@ -96,9 +104,15 @@ jobs:
       pages: write
       id-token: write
     steps:
+      - name: Check exact build artifact name
+        env:
+          PAGES_ARTIFACT_NAME: ${{ needs.build.outputs.pages_artifact_name }}
+        run: test -n "$PAGES_ARTIFACT_NAME"
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact_name }}
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
       - uses: actions/setup-node@v4
