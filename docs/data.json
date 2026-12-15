@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-15",
-    "checked_at": "2026-12-15T10:05:20.518208+00:00",
+    "checked_at": "2026-12-15T11:38:34.881377+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-15",
-      "checked_at": "2026-12-15T10:05:20.518208+00:00",
+      "checked_at": "2026-12-15T11:38:34.881377+00:00",
       "taiex_pct": -2.5010957873,
       "tse": {
         "up": 199,
@@ -92,7 +92,6 @@
       "expected_date": "2026-12-15",
       "markets": {
         "tse": {
-          "stocks_with_close": 1076,
           "ma20": {
             "above": 217,
             "eligible": 1048,
@@ -103,6 +102,7 @@
             "eligible": 1012,
             "pct": 8.3004
           },
+          "stocks_with_close": 1076,
           "ma20_change_5d_pp": -10.43,
           "ma60_change_5d_pp": -1.28,
           "date": "2026-12-15",
@@ -110,36 +110,34 @@
           "status": "ok"
         },
         "otc": {
+          "stocks_with_close": 869,
           "ma20": {
-            "above": 232,
-            "eligible": 739,
-            "pct": 31.3938
+            "above": 210,
+            "eligible": 743,
+            "pct": 28.2638
           },
           "ma60": {
-            "above": 86,
-            "eligible": 670,
-            "pct": 12.8358
+            "above": 78,
+            "eligible": 671,
+            "pct": 11.6244
           },
-          "stocks_with_close": 869,
-          "ma20_change_5d_pp": 8.01,
-          "ma60_change_5d_pp": 1.43,
-          "date": "2026-12-14",
-          "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F12%2F14&id=&response=json",
-          "status": "stale"
+          "ma20_change_5d_pp": -7.89,
+          "ma60_change_5d_pp": -2.66,
+          "date": "2026-12-15",
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F12%2F15&id=&response=json",
+          "status": "ok"
         }
       }
     },
     "request_stats": {
-      "requests": 6,
-      "success": 5,
-      "failure": 1,
+      "requests": 2,
+      "success": 2,
+      "failure": 0,
       "by_host": {
-        "www.twse.com.tw": 4,
-        "www.tpex.org.tw": 2
+        "www.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
       },
-      "errors": [
-        "www.tpex.org.tw:TimeoutError"
-      ],
+      "errors": [],
       "skipped": [],
       "limit": 24
     }
@@ -149,14 +147,12 @@
     "tw_cash_inst": "2026-12-15T10:05:16.966634+00:00",
     "tw_futures": "2026-12-14T14:11:33.524120+00:00"
   },
-  "updated_utc": "2026-12-15T10:05:39.789344+00:00",
+  "updated_utc": "2026-12-15T11:38:42.811549+00:00",
   "request_stats": {
-    "requests": 11,
-    "success": 11,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 3,
-      "www.twse.com.tw": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -548,7 +544,8 @@
       ],
       "provider": "FRED official API",
       "checked_at": "2026-12-15T10:05:16.966634+00:00",
-      "change20bp": 57.0
+      "change20bp": 57.0,
+      "cache_status": "cached"
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -924,7 +921,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-15T10:05:16.966634+00:00"
+      "checked_at": "2026-12-15T10:05:16.966634+00:00",
+      "cache_status": "cached"
     },
     "vix": {
       "name": "VIX",
@@ -1300,7 +1298,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-15T10:05:16.966634+00:00"
+      "checked_at": "2026-12-15T10:05:16.966634+00:00",
+      "cache_status": "cached"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2132,7 +2131,7 @@
       "drawdown_pct": 16.89,
       "reference": "近一年最高收盤價",
       "spx": 6984.58,
-      "checked_at": "2026-12-15T10:05:16.966634+00:00"
+      "checked_at": "2026-12-15T11:38:34.291851+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3790,7 +3789,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.102,
+      "value": 33.095,
       "date": "2026-12-15",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4153,11 +4152,11 @@
         },
         {
           "date": "2026-12-15",
-          "value": 33.102
+          "value": 33.095
         }
       ],
-      "checked_at": "2026-12-15T10:05:16.966634+00:00",
-      "dxy": 105.96
+      "checked_at": "2026-12-15T11:38:34.291851+00:00",
+      "dxy": 106.0
     }
   },
   "active_alerts": {
