@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-15T11:38:45.630234+00:00",
+  "generated_at": "2026-12-15T15:08:08.070215+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 34.2,
+    "score": 33.1,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
@@ -52,10 +52,10 @@
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 35.0,
+        "signal": 16.67,
         "eligible": true,
         "reason": null,
-        "contribution": 1.9444444444444444
+        "contribution": 0.9261111111111112
       },
       {
         "metric": "breadth",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-15T11:38:42.811549+00:00"
+    "as_of": "2026-12-15T15:08:05.568112+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -120,74 +120,74 @@
     },
     "reason": "模型版本與證據授權；當日可追溯前瞻分數",
     "latest_research": {
-      "date": "2026-12-14",
-      "score": 86.94801,
-      "signal_date": "2026-12-10",
+      "date": "2026-12-15",
+      "score": 87.46257,
+      "signal_date": "2026-12-11",
       "components": [
         {
           "metric": "foreign_tx_short_pressure",
           "label": "外資台指期淨空壓力",
-          "raw_value": 0.8369755354497443,
+          "raw_value": 0.8035065550465961,
+          "signal": 92.26361031518624,
+          "eligible": true,
+          "reason": null,
+          "effective_weight": 0.16666666666666666,
+          "contribution": 15.377268385864374
+        },
+        {
+          "metric": "margin_deleveraging_20d",
+          "label": "融資 20 日減槓桿",
+          "raw_value": 21.016597874817265,
+          "signal": 97.13467048710602,
+          "eligible": true,
+          "reason": null,
+          "effective_weight": 0.16666666666666666,
+          "contribution": 16.189111747851005
+        },
+        {
+          "metric": "institutional_net_selling_5d",
+          "label": "法人現貨 5 日淨賣超",
+          "raw_value": 161865617277.0,
+          "signal": 87.39255014326648,
+          "eligible": true,
+          "reason": null,
+          "effective_weight": 0.16666666666666666,
+          "contribution": 14.565425023877745
+        },
+        {
+          "metric": "twd_depreciation_20d",
+          "label": "台幣 20 日貶值",
+          "raw_value": 0.5175038051750347,
+          "signal": 56.87679083094556,
+          "eligible": true,
+          "reason": null,
+          "effective_weight": 0.16666666666666666,
+          "contribution": 9.479465138490927
+        },
+        {
+          "metric": "hy_oas_widening_20d",
+          "label": "高收益債利差 20 日擴大",
+          "raw_value": 0.5599999999999996,
+          "signal": 95.40581929555896,
+          "eligible": true,
+          "reason": null,
+          "effective_weight": 0.16666666666666666,
+          "contribution": 15.90096988259316
+        },
+        {
+          "metric": "prior_us_vix_level",
+          "label": "VIX 水準",
+          "raw_value": 26.23,
           "signal": 95.70200573065902,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
           "contribution": 15.950334288443171
-        },
-        {
-          "metric": "margin_deleveraging_20d",
-          "label": "融資 20 日減槓桿",
-          "raw_value": 18.758380166566457,
-          "signal": 96.99140401146131,
-          "eligible": true,
-          "reason": null,
-          "effective_weight": 0.16666666666666666,
-          "contribution": 16.165234001910218
-        },
-        {
-          "metric": "institutional_net_selling_5d",
-          "label": "法人現貨 5 日淨賣超",
-          "raw_value": 129846353045.0,
-          "signal": 82.6647564469914,
-          "eligible": true,
-          "reason": null,
-          "effective_weight": 0.16666666666666666,
-          "contribution": 13.7774594078319
-        },
-        {
-          "metric": "twd_depreciation_20d",
-          "label": "台幣 20 日貶值",
-          "raw_value": 1.0739490641300753,
-          "signal": 70.63037249283667,
-          "eligible": true,
-          "reason": null,
-          "effective_weight": 0.16666666666666666,
-          "contribution": 11.771728748806112
-        },
-        {
-          "metric": "hy_oas_widening_20d",
-          "label": "高收益債利差 20 日擴大",
-          "raw_value": 0.3500000000000001,
-          "signal": 89.739663093415,
-          "eligible": true,
-          "reason": null,
-          "effective_weight": 0.16666666666666666,
-          "contribution": 14.956610515569167
-        },
-        {
-          "metric": "prior_us_vix_level",
-          "label": "VIX 水準",
-          "raw_value": 20.73,
-          "signal": 85.95988538681948,
-          "eligible": true,
-          "reason": null,
-          "effective_weight": 0.16666666666666666,
-          "contribution": 14.326647564469914
         }
       ],
       "status": "prospective_research_warmstart",
-      "created_at_utc": "2026-12-14T14:11:29.075735+00:00",
-      "next_session": "2026-12-15",
+      "created_at_utc": "2026-12-15T15:07:31.748925+00:00",
+      "next_session": "2026-12-16",
       "warmup_sessions": 23
     },
     "warmstart_error": null,
