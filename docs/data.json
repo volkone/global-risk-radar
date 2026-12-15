@@ -1,8 +1,8 @@
 {
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-14",
-    "checked_at": "2026-12-14T14:13:43.622497+00:00",
+    "date": "2026-12-15",
+    "checked_at": "2026-12-15T05:09:03.022143+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -32,35 +32,42 @@
       }
     },
     "market": {
-      "mode": "close",
-      "date": "2026-12-14",
-      "checked_at": "2026-12-14T14:13:43.622497+00:00",
-      "taiex_pct": 0.5806968416,
+      "quote_at": "2026-12-15T13:08:00+08:00",
+      "taiex_pct": -2.5774970786,
+      "tpex_pct": -2.602968848,
+      "relative_pp": -0.025471769400000177,
+      "gap_pct": -1.2617420737,
+      "mode": "intraday",
+      "date": "2026-12-15",
       "tse": {
-        "up": 354,
-        "down": 656,
-        "flat": 70,
+        "up": 169,
+        "down": 850,
+        "flat": 55,
         "limit_down": 2,
-        "compared": 1080,
-        "down_pct": 60.74,
+        "compared": 1074,
+        "down_pct": 79.14,
         "limit_down_pct": 0.19,
-        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261214&type=MS&response=json"
+        "members": 1092,
+        "returned": 1090,
+        "coverage_pct": 98.35,
+        "limit_coverage_pct": 100.0
       },
       "otc": {
-        "up": 280,
-        "down": 512,
-        "flat": 77,
-        "limit_down": 5,
-        "compared": 869,
-        "down_pct": 58.92,
-        "limit_down_pct": 0.58,
-        "index_pct": -1.2796697626,
-        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F12%2F14&response=json"
+        "up": 175,
+        "down": 628,
+        "flat": 51,
+        "limit_down": 8,
+        "compared": 854,
+        "down_pct": 73.54,
+        "limit_down_pct": 0.94,
+        "members": 900,
+        "returned": 898,
+        "coverage_pct": 94.89,
+        "limit_coverage_pct": 100.0
       },
-      "tpex_pct": -1.2796697626,
-      "relative_pp": -1.8603666042,
-      "gap_pct": 1.3787271771,
-      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json"
+      "captured_at": "2026-12-15T05:09:23.488397+00:00",
+      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
+      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
     "leverage": {
       "date": "2026-12-14",
@@ -140,10 +147,14 @@
       }
     },
     "request_stats": {
-      "requests": 0,
-      "success": 0,
+      "requests": 17,
+      "success": 17,
       "failure": 0,
-      "by_host": {},
+      "by_host": {
+        "mis.twse.com.tw": 15,
+        "openapi.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
+      },
       "errors": [],
       "skipped": [],
       "limit": 24
@@ -154,7 +165,7 @@
     "tw_cash_inst": "2026-12-14T07:55:04.864094+00:00",
     "tw_futures": "2026-12-14T14:11:33.524120+00:00"
   },
-  "updated_utc": "2026-12-14T14:13:43.874415+00:00",
+  "updated_utc": "2026-12-15T05:09:23.727061+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -1769,15 +1780,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 26312.85,
-      "date": "2026-12-11",
+      "value": 25951.631,
+      "date": "2026-12-14",
       "unit": "points",
       "source_url": "https://finance.yahoo.com/quote/%5ENDX/",
       "history": [
-        {
-          "date": "2026-08-06",
-          "value": 29373.33
-        },
         {
           "date": "2026-08-07",
           "value": 29722.301
@@ -2133,12 +2140,16 @@
         {
           "date": "2026-12-11",
           "value": 26312.85
+        },
+        {
+          "date": "2026-12-14",
+          "value": 25951.631
         }
       ],
-      "drawdown_pct": 15.73,
+      "drawdown_pct": 16.89,
       "reference": "近一年最高收盤價",
-      "spx": 7066.17,
-      "checked_at": "2026-12-14T14:13:43.029366+00:00"
+      "spx": 6984.58,
+      "checked_at": "2026-12-15T05:09:02.535314+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -2147,8 +2158,8 @@
       "frequency": "daily",
       "status": "partial",
       "reason": "只有半導體相對強弱，市場廣度未取得",
-      "value": 0.3484,
-      "date": "2026-12-11",
+      "value": 0.3424,
+      "date": "2026-12-14",
       "unit": "SOX/NDX",
       "source_url": "https://finance.yahoo.com/quote/%5ESOX/"
     },
@@ -3796,15 +3807,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.022,
-      "date": "2026-12-14",
+      "value": 33.118,
+      "date": "2026-12-15",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-10",
-          "value": 32.227
-        },
         {
           "date": "2026-08-11",
           "value": 32.209
@@ -4159,11 +4166,15 @@
         },
         {
           "date": "2026-12-14",
-          "value": 33.022
+          "value": 33.044
+        },
+        {
+          "date": "2026-12-15",
+          "value": 33.118
         }
       ],
-      "checked_at": "2026-12-14T14:13:43.029366+00:00",
-      "dxy": 105.77
+      "checked_at": "2026-12-15T05:09:02.535314+00:00",
+      "dxy": 105.92
     }
   },
   "active_alerts": {
@@ -4174,7 +4185,7 @@
     },
     "ndx10": {
       "severity": "warning",
-      "message": "Nasdaq 100 近一年高點回撤 ≥10%：15.73%",
+      "message": "Nasdaq 100 近一年高點回撤 ≥10%：16.89%",
       "first_seen": "2026-11-13T16:07:46.932933+00:00"
     },
     "tw5": {
