@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-17",
-    "checked_at": "2026-12-16T17:05:12.274631+00:00",
+    "checked_at": "2026-12-16T21:04:21.766033+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-16",
-      "checked_at": "2026-12-16T17:05:12.274631+00:00",
+      "checked_at": "2026-12-16T21:04:21.766033+00:00",
       "taiex_pct": 2.1174968963,
       "tse": {
         "up": 715,
@@ -87,11 +87,11 @@
       "expected_date": "2026-12-16",
       "status": "ok",
       "source_url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html",
-      "maintenance_pct": 165.0,
-      "margin_call_twd": 9404000,
       "disposal_accounts": 15,
       "disposal_twd": 6484700,
       "low_maintenance_accounts": 251,
+      "maintenance_pct": 165.0,
+      "margin_call_twd": 9404000,
       "observed_at": "2026-12-16T17:05:13.747577+00:00",
       "disposal_date": "2026-12-17",
       "sessions": 93,
@@ -140,12 +140,10 @@
       }
     },
     "request_stats": {
-      "requests": 3,
-      "success": 3,
+      "requests": 0,
+      "success": 0,
       "failure": 0,
-      "by_host": {
-        "www.twse.com.tw": 3
-      },
+      "by_host": {},
       "errors": [],
       "skipped": [],
       "limit": 24
@@ -156,14 +154,12 @@
     "tw_cash_inst": "2026-12-16T09:21:09.873618+00:00",
     "tw_futures": "2026-12-16T12:26:26.269234+00:00"
   },
-  "updated_utc": "2026-12-16T17:05:13.919005+00:00",
+  "updated_utc": "2026-12-16T21:04:21.984952+00:00",
   "request_stats": {
-    "requests": 9,
-    "success": 9,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 2,
-      "www.twse.com.tw": 1,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -1674,7 +1670,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-16T17:05:09.628446+00:00"
+      "checked_at": "2026-12-16T17:05:09.628446+00:00",
+      "cache_status": "cached"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1762,7 +1759,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-16T17:05:09.628446+00:00"
+      "checked_at": "2026-12-16T17:05:09.628446+00:00",
+      "cache_status": "cached"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2140,7 +2138,7 @@
       "drawdown_pct": 17.6,
       "reference": "近一年最高收盤價",
       "spx": 6893.46,
-      "checked_at": "2026-12-16T17:05:09.628446+00:00"
+      "checked_at": "2026-12-16T21:04:20.147011+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3793,7 +3791,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.098,
+      "value": 33.104,
       "date": "2026-12-16",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4156,11 +4154,11 @@
         },
         {
           "date": "2026-12-16",
-          "value": 33.098
+          "value": 33.104
         }
       ],
-      "checked_at": "2026-12-16T17:05:09.628446+00:00",
-      "dxy": 106.57
+      "checked_at": "2026-12-16T21:04:20.147011+00:00",
+      "dxy": 106.59
     }
   },
   "active_alerts": {
