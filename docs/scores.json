@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-16T12:26:29.832396+00:00",
+  "generated_at": "2026-12-16T17:05:16.079133+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 34.4,
+    "score": 34.7,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
@@ -36,26 +36,26 @@
       {
         "metric": "indices",
         "weight": 20,
-        "signal": 56.3,
+        "signal": 58.67,
         "eligible": true,
         "reason": null,
-        "contribution": 12.511111111111111
+        "contribution": 13.037777777777778
       },
       {
         "metric": "nfci",
         "weight": 10,
-        "signal": 14.58,
+        "signal": 14.09,
         "eligible": true,
         "reason": null,
-        "contribution": 1.62
+        "contribution": 1.5655555555555556
       },
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 16.67,
+        "signal": 13.33,
         "eligible": true,
         "reason": null,
-        "contribution": 0.9261111111111112
+        "contribution": 0.7405555555555556
       },
       {
         "metric": "breadth",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-16T12:26:27.700964+00:00"
+    "as_of": "2026-12-16T17:05:13.919005+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
@@ -78,7 +78,7 @@
     "as_of": null,
     "quality_gate": {
       "status": "BLOCKED",
-      "evaluated_for_date": "2026-12-16",
+      "evaluated_for_date": "2026-12-17",
       "checks": [
         {
           "id": "publication",
@@ -108,7 +108,7 @@
           "id": "current_forecast",
           "label": "當日可追溯前瞻分數",
           "passed": false,
-          "evidence": "storage/prospective/forecasts/2026-12-16.json"
+          "evidence": "storage/prospective/forecasts/2026-12-17.json"
         }
       ],
       "blockers": [
