@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-16",
-    "checked_at": "2026-12-15T17:03:00.143480+00:00",
+    "checked_at": "2026-12-16T01:12:43.275746+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -32,35 +32,8 @@
       }
     },
     "market": {
-      "mode": "close",
-      "date": "2026-12-15",
-      "checked_at": "2026-12-15T17:03:00.143480+00:00",
-      "taiex_pct": -2.5010957873,
-      "tse": {
-        "up": 199,
-        "down": 797,
-        "flat": 76,
-        "limit_down": 3,
-        "compared": 1072,
-        "down_pct": 74.35,
-        "limit_down_pct": 0.28,
-        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261215&type=MS&response=json"
-      },
-      "otc": {
-        "up": 207,
-        "down": 602,
-        "flat": 60,
-        "limit_down": 8,
-        "compared": 869,
-        "down_pct": 69.28,
-        "limit_down_pct": 0.92,
-        "index_pct": -2.1639138616,
-        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F12%2F15&response=json"
-      },
-      "tpex_pct": -2.1639138616,
-      "relative_pp": 0.33718192569999994,
-      "gap_pct": -1.2617420737,
-      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json"
+      "mode": "unavailable",
+      "date": "2026-12-16"
     },
     "leverage": {
       "date": "2026-12-15",
@@ -140,11 +113,15 @@
       }
     },
     "request_stats": {
-      "requests": 0,
+      "requests": 1,
       "success": 0,
-      "failure": 0,
-      "by_host": {},
-      "errors": [],
+      "failure": 1,
+      "by_host": {
+        "mis.twse.com.tw": 1
+      },
+      "errors": [
+        "mis.twse.com.tw:TimeoutError"
+      ],
       "skipped": [],
       "limit": 24
     }
@@ -154,7 +131,7 @@
     "tw_cash_inst": "2026-12-15T10:05:16.966634+00:00",
     "tw_futures": "2026-12-15T15:07:55.771947+00:00"
   },
-  "updated_utc": "2026-12-15T17:03:00.341938+00:00",
+  "updated_utc": "2026-12-16T01:12:53.307376+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -1769,15 +1746,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 25951.631,
-      "date": "2026-12-14",
+      "value": 25728.479,
+      "date": "2026-12-15",
       "unit": "points",
       "source_url": "https://finance.yahoo.com/quote/%5ENDX/",
       "history": [
-        {
-          "date": "2026-08-07",
-          "value": 29722.301
-        },
         {
           "date": "2026-08-10",
           "value": 29621.801
@@ -2133,12 +2106,16 @@
         {
           "date": "2026-12-14",
           "value": 25951.631
+        },
+        {
+          "date": "2026-12-15",
+          "value": 25728.479
         }
       ],
-      "drawdown_pct": 16.89,
+      "drawdown_pct": 17.6,
       "reference": "近一年最高收盤價",
-      "spx": 6984.58,
-      "checked_at": "2026-12-15T17:02:59.052881+00:00"
+      "spx": 6893.46,
+      "checked_at": "2026-12-16T01:12:42.363119+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -2147,8 +2124,8 @@
       "frequency": "daily",
       "status": "partial",
       "reason": "只有半導體相對強弱，市場廣度未取得",
-      "value": 0.3424,
-      "date": "2026-12-14",
+      "value": 0.3436,
+      "date": "2026-12-15",
       "unit": "SOX/NDX",
       "source_url": "https://finance.yahoo.com/quote/%5ESOX/"
     },
@@ -3791,15 +3768,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.089,
-      "date": "2026-12-15",
+      "value": 33.099,
+      "date": "2026-12-16",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-11",
-          "value": 32.209
-        },
         {
           "date": "2026-08-12",
           "value": 32.202
@@ -4154,17 +4127,21 @@
         },
         {
           "date": "2026-12-15",
-          "value": 33.089
+          "value": 33.055
+        },
+        {
+          "date": "2026-12-16",
+          "value": 33.099
         }
       ],
-      "checked_at": "2026-12-15T17:02:59.052881+00:00",
-      "dxy": 105.83
+      "checked_at": "2026-12-16T01:12:42.363119+00:00",
+      "dxy": 105.81
     }
   },
   "active_alerts": {
     "ndx10": {
       "severity": "warning",
-      "message": "Nasdaq 100 近一年高點回撤 ≥10%：16.89%",
+      "message": "Nasdaq 100 近一年高點回撤 ≥10%：17.6%",
       "first_seen": "2026-11-13T16:07:46.932933+00:00"
     },
     "tw5": {

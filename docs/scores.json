@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-15T17:03:02.854733+00:00",
+  "generated_at": "2026-12-16T01:12:55.102372+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
     "status": "provisional",
-    "score": 33.1,
+    "score": 33.7,
     "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
@@ -36,10 +36,10 @@
       {
         "metric": "indices",
         "weight": 20,
-        "signal": 56.3,
+        "signal": 58.67,
         "eligible": true,
         "reason": null,
-        "contribution": 12.511111111111111
+        "contribution": 13.037777777777778
       },
       {
         "metric": "nfci",
@@ -67,7 +67,7 @@
       }
     ],
     "model_id": "global_rate_v2",
-    "as_of": "2026-12-15T17:03:00.341938+00:00"
+    "as_of": "2026-12-16T01:12:53.307376+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
