@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-16",
-    "checked_at": "2026-12-16T10:17:36.147364+00:00",
+    "checked_at": "2026-12-16T12:26:26.995982+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-16",
-      "checked_at": "2026-12-16T10:17:36.147364+00:00",
+      "checked_at": "2026-12-16T12:26:26.995982+00:00",
       "taiex_pct": 2.1174968963,
       "tse": {
         "up": 715,
@@ -110,7 +110,6 @@
           "status": "ok"
         },
         "otc": {
-          "stocks_with_close": 874,
           "ma20": {
             "above": 278,
             "eligible": 745,
@@ -121,6 +120,7 @@
             "eligible": 671,
             "pct": 13.4128
           },
+          "stocks_with_close": 874,
           "ma20_change_5d_pp": -0.88,
           "ma60_change_5d_pp": -1.11,
           "date": "2026-12-16",
@@ -130,12 +130,11 @@
       }
     },
     "request_stats": {
-      "requests": 2,
-      "success": 2,
+      "requests": 1,
+      "success": 1,
       "failure": 0,
       "by_host": {
-        "www.twse.com.tw": 1,
-        "www.tpex.org.tw": 1
+        "www.twse.com.tw": 1
       },
       "errors": [],
       "skipped": [],
@@ -145,15 +144,15 @@
   "source_checks": {
     "tw_margin": "2026-12-15T15:07:55.771947+00:00",
     "tw_cash_inst": "2026-12-16T09:21:09.873618+00:00",
-    "tw_futures": "2026-12-15T15:07:55.771947+00:00"
+    "tw_futures": "2026-12-16T12:26:26.269234+00:00"
   },
-  "updated_utc": "2026-12-16T10:17:49.943011+00:00",
+  "updated_utc": "2026-12-16T12:26:27.700964+00:00",
   "request_stats": {
-    "requests": 9,
-    "success": 9,
+    "requests": 7,
+    "success": 7,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 3,
+      "www.taifex.com.tw": 1,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -545,7 +544,8 @@
       ],
       "provider": "FRED official API",
       "checked_at": "2026-12-16T10:17:34.556231+00:00",
-      "change20bp": 51.0
+      "change20bp": 51.0,
+      "cache_status": "cached"
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -921,7 +921,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-16T10:17:34.556231+00:00"
+      "checked_at": "2026-12-16T10:17:34.556231+00:00",
+      "cache_status": "cached"
     },
     "vix": {
       "name": "VIX",
@@ -1297,7 +1298,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-16T10:17:34.556231+00:00"
+      "checked_at": "2026-12-16T10:17:34.556231+00:00",
+      "cache_status": "cached"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2129,7 +2131,7 @@
       "drawdown_pct": 16.89,
       "reference": "近一年最高收盤價",
       "spx": 6984.58,
-      "checked_at": "2026-12-16T10:17:34.556231+00:00"
+      "checked_at": "2026-12-16T12:26:26.269234+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -2299,14 +2301,14 @@
         },
         "futures": {
           "status": "ok",
-          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F15&commodityId=TXF&queryType=1",
+          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F16&commodityId=TXF&queryType=1",
           "provider": "TAIFEX",
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "unit": "口",
-          "foreign_tx_net_oi": -93429,
+          "foreign_tx_net_oi": -99571,
           "contract": "臺股期貨",
           "trader": "外資及陸資",
-          "checked_at": "2026-12-15T15:07:55.771947+00:00"
+          "checked_at": "2026-12-16T12:26:26.269234+00:00"
         }
       },
       "cash_categories": [
@@ -2336,10 +2338,10 @@
         }
       ],
       "cash_date": "2026-12-16",
-      "foreign_tx_net_oi": -93429,
-      "futures_date": "2026-12-15",
+      "foreign_tx_net_oi": -99571,
+      "futures_date": "2026-12-16",
       "futures_contract": "臺股期貨",
-      "date": "2026-12-15"
+      "date": "2026-12-16"
     },
     "taiex": {
       "name": "台股回撤與成交量",
@@ -3787,7 +3789,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.08,
+      "value": 33.077,
       "date": "2026-12-16",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4150,11 +4152,11 @@
         },
         {
           "date": "2026-12-16",
-          "value": 33.08
+          "value": 33.077
         }
       ],
-      "checked_at": "2026-12-16T10:17:34.556231+00:00",
-      "dxy": 106.2
+      "checked_at": "2026-12-16T12:26:26.269234+00:00",
+      "dxy": 106.35
     }
   },
   "active_alerts": {
