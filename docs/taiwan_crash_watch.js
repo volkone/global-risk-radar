@@ -72,33 +72,71 @@
     return wrap;
   }
 
-  function premarket(snapshot, today, clock) {
-    const signal = snapshot?.premarket;
-    const current = signal?.date === today;
-    const dateLabel = current ? '今日' : '上次';
+  // Standalone data can be newer than the full market snapshot. Check its
+  // actual target and timestamp; a stale/failed report is never a clear signal.
+  function validPremarket(report, now) {
+    if(report?.schema_version!==1||report.capture_version!=='premarket_capture_v2'||report.state==='audit_failed')return null;
+    const r=report.latest;
+    const observed=Date.parse(r?.captured_at), deadline=Date.parse(r?.capture_deadline_taipei), opened=Date.parse(r?.target_open_taipei);
+    if(r?.capture_version!=='premarket_capture_v2'||r.rule_version!=='taiwan-selloff-v1'||
+        !['alert','clear'].includes(r.status)||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||
+        !Number.isFinite(observed)||observed>now||!Number.isFinite(deadline)||!Number.isFinite(opened)||
+        observed>=deadline||deadline>opened||!String(r.target_open_taipei).startsWith(r.date+'T09:00:00+08:00')||
+        ![r.taiwan?.prior_day_pct,r.taiwan?.drawdown_20_pct,r.sox?.value,r.tsm?.value].every(Number.isFinite)){
+      return null;
+    }
+    return r;
+  }
+
+  function premarket(snapshot, today, clock, report, now) {
+    const independent=validPremarket(report,now);
+    let signal=snapshot?.premarket;
+    if(report?.state==='audit_failed'&&signal?.capture_version==='premarket_capture_v2')signal=null;
+    if(independent&&(!signal||independent.date>=signal.date))signal=independent;
+    const current=signal?.date===today, upcoming=signal?.date>today;
+    const dateLabel=current?'今日':upcoming?'下一交易日 '+signal.date+'（提前留存）':'上次';
     const status = {
       alert: dateLabel + '盤前符合警戒條件',
       clear: dateLabel + '盤前未達警戒條件',
       unavailable: dateLabel + '盤前資料不足'
     }[signal?.status];
     let label = status ?? '尚無盤前紀錄';
-    if (!current && snapshot?.date === today) {
-      if (snapshot.trading_day === false) label = '今日休市' + (status ? ' · ' + status : '');
-      else if (snapshot.trading_day === null) label = '今日交易日待確認';
-      else if (clock >= '09:00') label = '今日未留存盤前紀錄';
-      else label = '等候今日盤前資料';
+    const trading=report?.today===today?report.today_trading_day:snapshot?.date===today?snapshot.trading_day:null;
+    if(!current&&!upcoming){
+      if(trading===false)label='今日休市'+(status?' · '+status:'');
+      else if(trading===true&&clock>='09:00')label='今日未留存盤前紀錄';
+      else if(trading===true)label='等候今日盤前資料';
     }
-    const node = card('盤前急跌警戒', label, current && signal?.status === 'alert' ? 'warn' : '');
+    const activeWarning=(current||upcoming)&&signal?.status==='alert';
+    const level=activeWarning?'premarket-triggered':
+      (trading===true&&!current&&clock>='09:00'&&!upcoming?'warn':'');
+    const node = card('盤前急跌警戒',label,level);
     if (signal) {
+      const reading=(value, threshold)=>activeWarning&&Number.isFinite(value)&&value<=threshold
+        ? el('strong',signed(value),'premarket-triggered') : signed(value);
       node.append(facts([
-        ['台股前一日漲跌', signed(signal.taiwan?.prior_day_pct)],
-        ['台股近 20 個交易日回撤', signed(signal.taiwan?.drawdown_20_pct)],
-        ['隔夜費半', signed(signal.sox?.value)],
-        ['隔夜台積電 ADR', signed(signal.tsm?.value)]
-      ]), el('p', `台股資料日 ${signal.taiwan?.date || '—'} · 美股資料日（美東） ${signal.us_date || '—'} · 擷取 ${stamp(signal.captured_at)}`, 'small muted'));
+        ['台股前一日漲跌', reading(signal.taiwan?.prior_day_pct,-3)],
+        ['台股近 20 個交易日回撤', reading(signal.taiwan?.drawdown_20_pct,-8)],
+        ['隔夜費半', reading(signal.sox?.value,-2)],
+        ['隔夜台積電 ADR', reading(signal.tsm?.value,-2)]
+      ]), el('p', `台股資料日 ${signal.taiwan?.date || '—'} · 美股資料日（美東） ${signal.us_date || '—'} · 實際擷取 ${stamp(signal.captured_at)}`, 'small muted'));
       if (signal.missing?.length) node.append(el('p', '待取得 · ' + signal.missing.join('、'), 'small warn'));
     }
+    if(activeWarning)node.append(el('p','研究警戒：台股與美股相關風險同時升高。開盤後宜核對缺口、下跌家數與信用交易壓力；警戒不代表必然大跌。','small premarket-triggered'));
+    if(report?.capture_version==='premarket_capture_v2'){
+      const stateLabels={waiting_completed_sources:'等待指定美股交易日完成收盤及台股收盤資料',capture_incomplete:'資料未齊，合格時段重試',
+        captured:'已留存合格盤前紀錄',capture_deadline_passed:'已超過擷取截止，不事後補發',audit_failed:'盤前證據待核對'};
+      node.append(el('p','獨立排程：'+(stateLabels[report.state]||'待確認')+
+        (report.target_session?'｜目標 '+report.target_session:'')+
+        (report.earliest_eligible_at_taipei?'｜最早 '+stamp(report.earliest_eligible_at_taipei):'')+
+        (report.capture_deadline_taipei?'｜截止 '+stamp(report.capture_deadline_taipei):''),
+        'small '+(report.state==='capture_incomplete'||report.state==='audit_failed'?'warn':'muted')));
+      if(report.missed_sessions_since_activation?.length)node.append(el('p','新版漏抓日期（不補發）：'+report.missed_sessions_since_activation.join('、'),'small warn'));
+      if(report.errors?.length)node.append(el('p','待核對：'+report.errors.join('；'),'small warn'));
+      node.append(link('盤前留存與排程報告','taiwan_premarket_status.json'));
+    }
     node.append(el('p', '台股前一日跌達 3% 或近 20 日回撤達 8%，且隔夜費半與台積電 ADR 均跌達 2%，即符合研究警戒。', 'small muted'));
+    node.dataset.premarketDate=signal?.date||'';
     return node;
   }
 
@@ -305,7 +343,7 @@
     }
   }
 
-  window.renderTaiwanCrashWatch = snapshot => {
+  window.renderTaiwanCrashWatch = (snapshot, premarketReport = null) => {
     const now = new Date();
     const [today, clock] = formatter.format(now).split(' ');
     const view = root.querySelector('.crash-cards');
@@ -315,7 +353,7 @@
       view.replaceChildren(el('p', '警戒快照暫時不可用，請稍後重新整理。', 'small warn'));
       return;
     }
-    view.replaceChildren(premarket(snapshot, today, clock), marketBreadth(snapshot, today, clock, now),
+    view.replaceChildren(premarket(snapshot, today, clock, premarketReport, now), marketBreadth(snapshot, today, clock, now),
       afterClose(snapshot));
     const stats = snapshot.request_stats;
     checked.textContent = '擷取時間（台北） ' + stamp(snapshot.checked_at)

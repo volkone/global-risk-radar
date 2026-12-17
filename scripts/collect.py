@@ -5,6 +5,7 @@ from collect_taifex_three_year import extract as extract_tx
 import taiwan_crash_watch as crash_watch
 import taiwan_credit
 import taiwan_market_breadth
+import premarket_capture
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"docs"/"data.json"
 NOW=datetime.datetime.now(datetime.timezone.utc)
@@ -367,8 +368,17 @@ def main():
  watch_stats=request_stats()
  def fetch_watch(source):
   return fetch(source,stats=watch_stats,limit=WATCH_MAX_REQUESTS)
- watch=crash_watch.snapshot(metrics,old.get("taiwan_crash_watch",{}),closes,fetch_watch,
-                            datetime.datetime.now(datetime.timezone.utc),days)
+ previous_watch=old.get("taiwan_crash_watch",{})
+ try:
+  premarket_record=premarket_capture.latest_record(ROOT,days,datetime.datetime.now(datetime.timezone.utc))
+ except (OSError,ValueError,KeyError,TypeError,RuntimeError) as exc:
+  print("Premarket ledger withheld:",type(exc).__name__,str(exc)[:150],flush=True)
+  premarket_record=None
+  if previous_watch.get("premarket",{}).get("capture_version")==premarket_capture.VERSION:
+   previous_watch={k:v for k,v in previous_watch.items() if k!="premarket"}
+ watch=crash_watch.snapshot(metrics,previous_watch,closes,fetch_watch,
+                            datetime.datetime.now(datetime.timezone.utc),days,
+                            premarket_record=premarket_record)
  through=watch.get("leverage",{}).get("date")
  watch["credit"]=taiwan_credit.refresh(metrics["maint"],fetch_watch,through,days)
  watch["trend_breadth"]=taiwan_market_breadth.refresh(fetch_watch,through,days)

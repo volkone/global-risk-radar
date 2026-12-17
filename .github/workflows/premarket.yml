@@ -1,0 +1,82 @@
+name: Capture and publish premarket risk warning
+on:
+  workflow_dispatch:
+  # Initial installation and later changes to this standalone collector
+  # exercise the same workflow. Bot snapshot commits never trigger it.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/premarket.yml'
+      - 'scripts/premarket_capture.py'
+      - 'scripts/check_premarket_publication.py'
+      - 'scripts/persist_premarket.sh'
+  schedule:
+    # Taipei 05:23, 06:31, 07:53 on Mon–Fri. The standalone capture
+    # also runs as the first step in existing hourly / forward jobs.
+    - cron: '23 21 * * 0-4'
+    - cron: '31 22 * * 0-4'
+    - cron: '53 23 * * 0-4'
+# Serialize with existing dashboard deployments and immutable ledger writers.
+# Any replacement by a queued radar/forward job still runs premarket first.
+concurrency:
+  group: global-risk-radar
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.publish.outputs.needed }}
+      artifact: ${{ steps.artifact.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect only the dated pre-open warning
+        continue-on-error: true
+        run: python -u scripts/premarket_capture.py
+      - name: Persist immutable evidence before publishing
+        id: persist
+        run: bash scripts/persist_premarket.sh
+      - name: Check if the public warning needs publication
+        id: publish
+        env:
+          PREMARKET_CHANGED: ${{ steps.persist.outputs.changed }}
+        run: python scripts/check_premarket_publication.py
+      # Even when a radar/forward job already committed today's warning,
+      # repair a delayed public deployment without recollecting its inputs.
+      - name: Select Pages artifact
+        if: steps.publish.outputs.needed == 'true'
+        id: artifact
+        run: echo "name=premarket-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/configure-pages@v5
+        if: steps.publish.outputs.needed == 'true'
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.publish.outputs.needed == 'true'
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: docs
+  deploy:
+    needs: capture
+    if: needs.capture.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy the latest website with the independent warning record
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.capture.outputs.artifact }}

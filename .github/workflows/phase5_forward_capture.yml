@@ -25,6 +25,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # Run before the slower full collector / forward ledger.
+      - name: Capture eligible premarket warning first
+        continue-on-error: true
+        run: python -u scripts/premarket_capture.py
+      - name: Persist premarket evidence immediately
+        run: bash scripts/persist_premarket.sh
       - name: Verify original frozen model and v2 capture regression tests
         run: |
           python scripts/phase5_forward_capture.py --mode selftest

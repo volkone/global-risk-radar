@@ -1,0 +1,17 @@
+{
+  "version": "premarket_capture_v2",
+  "configured_at_utc": "2026-12-17T13:48:38.683172+00:00",
+  "first_expected_session": "2026-12-18",
+  "rule_version": "taiwan-selloff-v1",
+  "rule": {
+    "prior_day_pct": -3,
+    "drawdown_20_pct": -8,
+    "sox_pct": -2,
+    "tsm_pct": -2
+  },
+  "historical_validation_clock_taipei": "08:30",
+  "live_capture": "After the final required US session 16:15 ET and prior Taiwan official close; before 08:57 Taipei for target session, commit before 09:00.",
+  "warmup": "20 official Taiwan daily closes, no current-day price and no retrospective signals",
+  "scope": "Scheduling and actual-time premarket collection only; original selloff conditions, other scores, forward cohorts and research-only status unchanged.",
+  "requests_per_run_max": 6
+}

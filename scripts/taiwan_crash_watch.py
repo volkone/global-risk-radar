@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TAIPEI, NEW_YORK = ZoneInfo("Asia/Taipei"), ZoneInfo("America/New_York")
 ONE_DAY = timedelta(days=1)
 OPEN, CLOSE = time(9), time(13, 30)
-PREMARKET_START, CLOSE_REPORT = time(7, 30), time(14, 15)
+CLOSE_REPORT = time(14, 15)
 CUTOFF = time(8, 30)  # Historical decision clock, in Taipei.
 QUOTE_MAX_AGE = timedelta(minutes=30)
 SAMPLE_MIN_PCT = 85
@@ -35,7 +35,7 @@ MEMBERS = {
     "tse": ("https://openapi.twse.com.tw/v1/opendata/t187ap03_L", "公司代號", "出表日期"),
     "otc": ("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O", "SecuritiesCompanyCode", "Date"),
 }
-# Published regular full-day US exchange holidays. Conservative 16:00 ET is used
+# Published regular full-day US exchange holidays. Conservative 16:15 ET is used
 # for the completion clock, including early-close sessions.
 US_HOLIDAYS = {
     2026: "01-01 01-19 02-16 04-03 05-25 06-19 07-03 09-07 11-26 12-25",
@@ -531,7 +531,7 @@ def leverage(metrics, dates, fetch, previous):
     return result
 
 
-def snapshot(metrics, previous, closes, fetch, now, days, *, utcnow=None):
+def snapshot(metrics, previous, closes, fetch, now, days, *, utcnow=None, premarket_record=None):
     utcnow = utcnow or (lambda: datetime.now(timezone.utc))
     local = now.astimezone(TAIPEI)
     day, clock = local.date(), local.time()
@@ -539,12 +539,11 @@ def snapshot(metrics, previous, closes, fetch, now, days, *, utcnow=None):
     trading = days.get(day)
     result = {"schema_version": 1, "date": today, "checked_at": now.isoformat(),
               "trading_day": trading, "rule_version": RULE_VERSION, "rule": RULE}
+    # The standalone, verified pre-open ledger is collected and committed
+    # BEFORE this slower pipeline. Never issue or replace a signal here.
     old_pre = previous.get("premarket", {})
-    if trading and PREMARKET_START <= clock < OPEN:
-        if old_pre.get("date") == today and old_pre.get("status") in ("alert", "clear"):
-            result["premarket"] = old_pre
-        else:
-            result["premarket"] = premarket(now, days, closes, fetch, utcnow)
+    if premarket_record and premarket_record.get("date","") >= old_pre.get("date",""):
+        result["premarket"] = premarket_record
     elif old_pre:
         result["premarket"] = old_pre
 

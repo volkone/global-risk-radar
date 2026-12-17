@@ -71,6 +71,17 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     } else {
       assert((await crash.locator('.crash-cards').textContent()).includes('暫時不可用'));
     }
+    const premarketReport=site||fs.existsSync(path.join(DOCS,'taiwan_premarket_status.json'))
+      ? await read(page,'taiwan_premarket_status.json'):null;
+    if(premarketReport&&watch){
+      assert.equal(premarketReport.capture_version,'premarket_capture_v2');
+      await crash.getByRole('link',{name:'盤前留存與排程報告'}).waitFor({timeout:15000});
+      assert((await crash.locator('article').first().innerText()).includes('獨立排程'));
+      if(premarketReport.latest && premarketReport.state!=='audit_failed'){
+        assert.equal(await crash.locator('article').first().getAttribute('data-premarket-date'),
+          premarketReport.latest.date);
+      }
+    }
     if (site || watch?.credit) {
       const credit = crash.locator('.credit-pressure');
       const creditText = await credit.innerText();
@@ -299,7 +310,37 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     await testPage.unroute('**/risk_dashboard.json?*');
     await testPage.clock.fastForward(61000);
     if(dashboard.warmstart_prospective_history)await testPage.waitForFunction(()=>document.getElementById('data-integrity')?.textContent.includes('新版前瞻序列格式一致'));
+    // Independent premarket publication must win over the older data.json
+    // signal, show triggered readings in red, and reject a future timestamp.
+    // These are browser-only fixtures and are never persisted observations.
+    if(watch){
+      await testPage.clock.setFixedTime(new Date('2026-12-18T07:54:00+08:00'));
+      const legacy={...watch,date:'2026-12-17',premarket:{
+        status:'clear',date:'2026-12-09',captured_at:'2026-12-09T07:31:00+08:00'}};
+      const record={capture_version:'premarket_capture_v2',rule_version:'taiwan-selloff-v1',
+        status:'alert',date:'2026-12-18',captured_at:'2026-12-18T05:24:00+08:00',
+        target_open_taipei:'2026-12-18T09:00:00+08:00',capture_deadline_taipei:'2026-12-18T08:57:00+08:00',
+        taiwan:{date:'2026-12-17',prior_day_pct:-4,drawdown_20_pct:-7},us_date:'2026-12-17',
+        sox:{value:-3},tsm:{value:-3}};
+      const probe={schema_version:1,capture_version:'premarket_capture_v2',state:'captured',
+        target_session:'2026-12-18',today:'2026-12-18',today_trading_day:true,
+        earliest_eligible_at_taipei:'2026-12-18T05:15:00+08:00',
+        capture_deadline_taipei:record.capture_deadline_taipei,latest:record};
+      await testPage.evaluate(({legacy,probe})=>window.renderTaiwanCrashWatch(legacy,probe),{legacy,probe});
+      const pm=testPage.locator('#taiwan-crash-watch article').first();
+      assert.equal(await pm.getAttribute('data-premarket-date'),'2026-12-18');
+      assert((await pm.innerText()).includes('今日盤前符合警戒條件'));
+      assert((await pm.innerText()).includes('實際擷取 2026-12-18 05:24'));
+      assert.equal(await pm.locator('strong.premarket-triggered').count(),3);
+      assert.equal(await pm.locator('strong.premarket-triggered').first().evaluate(e=>getComputedStyle(e).color),'rgb(255, 153, 157)');
+      assert((await pm.innerText()).includes('警戒不代表必然大跌'));
+      const bad={...probe,latest:{...record,captured_at:'2026-12-18T09:01:00+08:00'}};
+      await testPage.evaluate(({legacy,bad})=>window.renderTaiwanCrashWatch(legacy,bad),{legacy,bad});
+      assert.equal(await pm.getAttribute('data-premarket-date'),'2026-12-09');
+      assert((await pm.innerText()).includes('等候今日盤前資料'));
+      assert.equal(await pm.locator('strong.premarket-triggered').count(),0);
+    }
     assert.deepEqual(errors,[],'JS exceptions after recovery');
-    console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,blocked:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
+    console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,blocked:true,premarket_independent:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
   }finally{if(browser)await browser.close();server?.kill('SIGTERM');}
 })().catch(e=>{console.error(e);process.exitCode=1;});
