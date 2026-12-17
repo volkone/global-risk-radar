@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-17",
-    "checked_at": "2026-12-17T02:25:59.952292+00:00",
+    "checked_at": "2026-12-17T03:30:40.913805+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -32,37 +32,8 @@
       }
     },
     "market": {
-      "quote_at": "2026-12-17T10:24:00+08:00",
-      "taiex_pct": 3.1707088166,
-      "tpex_pct": 3.4579953252,
-      "relative_pp": 0.28728650860000027,
-      "gap_pct": 1.6853502853,
-      "mode": "intraday",
-      "date": "2026-12-17",
-      "tse": {
-        "members": 1092,
-        "returned": 0,
-        "coverage_pct": 0.0,
-        "limit_coverage_pct": 0,
-        "down_pct": null,
-        "limit_down_pct": null
-      },
-      "otc": {
-        "up": 115,
-        "down": 14,
-        "flat": 9,
-        "limit_down": 0,
-        "compared": 138,
-        "down_pct": null,
-        "limit_down_pct": null,
-        "members": 900,
-        "returned": 150,
-        "coverage_pct": 15.33,
-        "limit_coverage_pct": 100.0
-      },
-      "captured_at": "2026-12-17T02:27:04.717626+00:00",
-      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
-      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
+      "mode": "unavailable",
+      "date": "2026-12-17"
     },
     "leverage": {
       "date": "2026-12-16",
@@ -142,28 +113,14 @@
       }
     },
     "request_stats": {
-      "requests": 17,
-      "success": 4,
-      "failure": 13,
+      "requests": 1,
+      "success": 0,
+      "failure": 1,
       "by_host": {
-        "mis.twse.com.tw": 15,
-        "openapi.twse.com.tw": 1,
-        "www.tpex.org.tw": 1
+        "mis.twse.com.tw": 1
       },
       "errors": [
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError"
+        "mis.twse.com.tw:URLError"
       ],
       "skipped": [],
       "limit": 24
@@ -174,7 +131,7 @@
     "tw_cash_inst": "2026-12-16T09:21:09.873618+00:00",
     "tw_futures": "2026-12-16T12:26:26.269234+00:00"
   },
-  "updated_utc": "2026-12-17T02:27:04.913160+00:00",
+  "updated_utc": "2026-12-17T03:30:42.689606+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2158,7 +2115,7 @@
       "drawdown_pct": 15.92,
       "reference": "近一年最高收盤價",
       "spx": 6974.08,
-      "checked_at": "2026-12-17T02:25:59.132022+00:00"
+      "checked_at": "2026-12-17T03:30:40.440755+00:00"
     },
     "breadth": {
       "name": "市場廣度與半導體相對強弱",
@@ -3816,7 +3773,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.06,
+      "value": 33.062,
       "date": "2026-12-17",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4179,11 +4136,11 @@
         },
         {
           "date": "2026-12-17",
-          "value": 33.06
+          "value": 33.062
         }
       ],
-      "checked_at": "2026-12-17T02:25:59.132022+00:00",
-      "dxy": 106.46
+      "checked_at": "2026-12-17T03:30:40.440755+00:00",
+      "dxy": 106.49
     }
   },
   "active_alerts": {
