@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-18",
-    "checked_at": "2026-12-17T17:56:07.734498+00:00",
+    "checked_at": "2026-12-17T19:14:04.425288+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -34,7 +34,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-17",
-      "checked_at": "2026-12-17T17:56:07.734498+00:00",
+      "checked_at": "2026-12-17T19:14:04.425288+00:00",
       "taiex_pct": 3.7994093286,
       "tse": {
         "up": 841,
@@ -154,13 +154,12 @@
     "tw_cash_inst": "2026-12-17T09:51:06.167079+00:00",
     "tw_futures": "2026-12-17T13:28:41.390233+00:00"
   },
-  "updated_utc": "2026-12-17T17:56:07.984775+00:00",
+  "updated_utc": "2026-12-17T19:14:04.615750+00:00",
   "request_stats": {
-    "requests": 8,
-    "success": 8,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -1675,7 +1674,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-17T17:56:06.632233+00:00"
+      "checked_at": "2026-12-17T17:56:06.632233+00:00",
+      "cache_status": "cached"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1763,7 +1763,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-17T17:56:06.632233+00:00"
+      "checked_at": "2026-12-17T17:56:06.632233+00:00",
+      "cache_status": "cached"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2141,7 +2142,7 @@
       "drawdown_pct": 15.92,
       "reference": "近一年最高收盤價",
       "spx": 6974.08,
-      "checked_at": "2026-12-17T17:56:06.632233+00:00"
+      "checked_at": "2026-12-17T19:14:03.960426+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2160,7 +2161,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-17T17:56:07.733961+00:00",
+      "checked_at": "2026-12-17T19:14:04.424833+00:00",
       "value": 29.22,
       "date": "2026-12-16",
       "market_breadth": {
@@ -3870,7 +3871,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.101,
+      "value": 33.106,
       "date": "2026-12-17",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4233,11 +4234,11 @@
         },
         {
           "date": "2026-12-17",
-          "value": 33.101
+          "value": 33.106
         }
       ],
-      "checked_at": "2026-12-17T17:56:06.632233+00:00",
-      "dxy": 106.17
+      "checked_at": "2026-12-17T19:14:03.960426+00:00",
+      "dxy": 106.15
     }
   },
   "active_alerts": {
