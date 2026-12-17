@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T14:01:05.838054+00:00",
-  "record_count": 307,
-  "revision_count": 341,
+  "generated_at": "2026-12-17T14:35:17.940132+00:00",
+  "record_count": 308,
+  "revision_count": 342,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-17",
-      "value": 33.107,
+      "value": 33.112,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
@@ -57,6 +57,15 @@
       "value": 38267.23,
       "unit": "points",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
+    {
+      "metric_id": "breadth",
+      "provider": "DeanFi / Yahoo Finance（非官方）",
+      "scope": "S&P 500 成分證券",
+      "observation_date": "2026-12-16",
+      "value": 29.22,
+      "unit": "%",
+      "source_url": "https://github.com/DeanFinancials/deanfi-data"
     },
     {
       "metric_id": "fx",
