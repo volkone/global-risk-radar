@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-18",
-    "checked_at": "2026-12-17T21:14:06.133261+00:00",
+    "checked_at": "2026-12-17T23:53:41.786272+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -12,29 +12,195 @@
       "tsm_pct": -2
     },
     "premarket": {
-      "date": "2026-12-09",
-      "captured_at": "2026-12-08T23:31:02.601581+00:00",
-      "status": "clear",
-      "taiwan": {
-        "date": "2026-12-08",
-        "prior_day_pct": 0.2328070466,
-        "drawdown_20_pct": -11.9310439104
-      },
-      "us_date": "2026-12-08",
+      "capture_deadline_taipei": "2026-12-18T08:57:00+08:00",
+      "capture_version": "premarket_capture_v2",
+      "captured_at": "2026-12-17T23:53:20.176349+00:00",
+      "date": "2026-12-18",
+      "earliest_eligible_at_taipei": "2026-12-18T05:15:00+08:00",
+      "github_run_id": "50187229920",
+      "not_a_trading_instruction": true,
       "rule_version": "taiwan-selloff-v1",
       "sox": {
-        "value": -0.645321816,
-        "source_url": "https://query2.finance.yahoo.com/v8/finance/chart/%5ESOX?range=1mo&interval=1d"
+        "close": 10180.0341796875,
+        "date": "2026-12-17",
+        "known_at_utc": "2026-12-17T23:53:20.076268+00:00",
+        "previous_close": 9369.9296875,
+        "previous_date": "2026-12-16",
+        "provider": "Yahoo Finance 非官方",
+        "response_sha256": "326f9fba6622f339ff503ff8768d94baeea88b340814afa99004bb3cba51bbd4",
+        "source_url": "https://query2.finance.yahoo.com/v8/finance/chart/%5ESOX?range=1mo&interval=1d",
+        "symbol": "^SOX",
+        "value": 8.645790515
       },
+      "started_at_utc": "2026-12-17T23:53:19.914914+00:00",
+      "status": "clear",
+      "taiwan": {
+        "date": "2026-12-17",
+        "drawdown_20_pct": -8.9809288518,
+        "prior_day_pct": 3.7994093286
+      },
+      "taiwan_close_inputs": [
+        {
+          "date": "2026-11-20",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 36033.29
+        },
+        {
+          "date": "2026-11-23",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 36811.89
+        },
+        {
+          "date": "2026-11-24",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 40122.35
+        },
+        {
+          "date": "2026-11-25",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 38195.43
+        },
+        {
+          "date": "2026-11-26",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 39151.81
+        },
+        {
+          "date": "2026-11-27",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 39308.08
+        },
+        {
+          "date": "2026-11-30",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261101",
+          "value": 41119.55
+        },
+        {
+          "date": "2026-12-01",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 41540.04
+        },
+        {
+          "date": "2026-12-02",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 41252.01
+        },
+        {
+          "date": "2026-12-03",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 42043.09
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 40963.46
+        },
+        {
+          "date": "2026-12-07",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 38886.28
+        },
+        {
+          "date": "2026-12-08",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 38976.81
+        },
+        {
+          "date": "2026-12-09",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 38633.29
+        },
+        {
+          "date": "2026-12-10",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 38880.12
+        },
+        {
+          "date": "2026-12-11",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 36814.39
+        },
+        {
+          "date": "2026-12-14",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 37028.17
+        },
+        {
+          "date": "2026-12-15",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 36102.06
+        },
+        {
+          "date": "2026-12-16",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 36866.52
+        },
+        {
+          "date": "2026-12-17",
+          "kind": "validated_official_history",
+          "known_at_utc": "2026-12-17T21:14:06.390948+00:00",
+          "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201",
+          "value": 38267.23
+        }
+      ],
+      "taiwan_inputs_sha256": "e3fe37a24f91c3be4a3821c914bb3821e34521f2f27a0046f500f8522a526dda",
+      "target_open_taipei": "2026-12-18T09:00:00+08:00",
       "tsm": {
-        "value": -0.9272222,
-        "source_url": "https://query2.finance.yahoo.com/v8/finance/chart/TSM?range=1mo&interval=1d"
-      }
+        "close": 357.07000732421875,
+        "date": "2026-12-17",
+        "known_at_utc": "2026-12-17T23:53:20.176158+00:00",
+        "previous_close": 333.3999938964844,
+        "previous_date": "2026-12-16",
+        "provider": "Yahoo Finance 非官方",
+        "response_sha256": "01cf3b13e3dfc62e02189c0af115f4f4929d50f9b0214ae6bc1dfbc794764a18",
+        "source_url": "https://query2.finance.yahoo.com/v8/finance/chart/TSM?range=1mo&interval=1d",
+        "symbol": "TSM",
+        "value": 7.0995842415
+      },
+      "us_date": "2026-12-17"
     },
     "market": {
       "mode": "close",
       "date": "2026-12-17",
-      "checked_at": "2026-12-17T21:14:06.133261+00:00",
+      "checked_at": "2026-12-17T23:53:41.786272+00:00",
       "taiex_pct": 3.7994093286,
       "tse": {
         "up": 841,
@@ -154,7 +320,7 @@
     "tw_cash_inst": "2026-12-17T09:51:06.167079+00:00",
     "tw_futures": "2026-12-17T13:28:41.390233+00:00"
   },
-  "updated_utc": "2026-12-17T21:14:06.390948+00:00",
+  "updated_utc": "2026-12-17T23:53:41.918593+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -1773,15 +1939,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 26252.68,
-      "date": "2026-12-16",
+      "value": 27406.295,
+      "date": "2026-12-17",
       "unit": "points",
       "source_url": "https://finance.yahoo.com/quote/%5ENDX/",
       "history": [
-        {
-          "date": "2026-08-11",
-          "value": 29525.48
-        },
         {
           "date": "2026-08-12",
           "value": 29742.6
@@ -2137,12 +2299,16 @@
         {
           "date": "2026-12-16",
           "value": 26252.68
+        },
+        {
+          "date": "2026-12-17",
+          "value": 27406.295
         }
       ],
-      "drawdown_pct": 15.92,
+      "drawdown_pct": 12.23,
       "reference": "近一年最高收盤價",
-      "spx": 6974.08,
-      "checked_at": "2026-12-17T21:14:05.234195+00:00"
+      "spx": 7196.6,
+      "checked_at": "2026-12-17T23:53:41.054610+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2157,62 +2323,62 @@
       "breadth_version": "sp500_breadth_v1",
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
-      "expected_us_session": "2026-12-16",
-      "capture_status": "cached",
-      "requests": 0,
+      "expected_us_session": "2026-12-17",
+      "capture_status": "captured",
+      "requests": 2,
       "request_limit": 2,
-      "checked_at": "2026-12-17T21:14:06.132669+00:00",
-      "value": 29.22,
-      "date": "2026-12-16",
+      "checked_at": "2026-12-17T23:53:41.784336+00:00",
+      "value": 36.45,
+      "date": "2026-12-17",
       "market_breadth": {
         "version": "sp500_breadth_v1",
         "measure": "sp500_above_sma50",
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "scope": "S&P 500 成分證券",
         "provider": "DeanFi / Yahoo Finance（非官方）",
         "source_official": false,
-        "captured_at_utc": "2026-12-17T14:14:43.249329+00:00",
+        "captured_at_utc": "2026-12-17T23:53:41.784325+00:00",
         "members_reported": 503,
-        "stocks_with_latest_close": 503,
+        "stocks_with_latest_close": 502,
         "ma20": {
-          "above": 112,
-          "total": 503,
-          "pct": 22.27
+          "above": 168,
+          "total": 502,
+          "pct": 33.47
         },
         "ma50": {
-          "above": 147,
-          "total": 503,
-          "pct": 29.22
+          "above": 183,
+          "total": 502,
+          "pct": 36.45
         },
         "ma200": {
-          "above": 226,
-          "total": 503,
-          "pct": 44.93
+          "above": 251,
+          "total": 502,
+          "pct": 50.0
         },
         "advance_decline": {
-          "advances": 304,
-          "declines": 198,
+          "advances": 413,
+          "declines": 88,
           "unchanged": 1,
-          "excluded_count": 0
+          "excluded_count": 1
         },
-        "risk_signal": 70.78,
+        "risk_signal": 63.55,
         "ma50_previous_5d": {
-          "date": "2026-12-09",
-          "pct": 58.65
+          "date": "2026-12-10",
+          "pct": 42.83
         },
-        "ma50_change_5d_pp": -29.43,
+        "ma50_change_5d_pp": -6.38,
         "sources": {
           "daily": {
             "url": "https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/advance-decline/daily_breadth.json",
-            "response_sha256": "13e8c2c194faad64401a07e6a9fe7fb88cf5b2b05e489d34a7d56dfbf3d287b5",
-            "retrieved_at_utc": "2026-12-17T14:13:43.095475+00:00",
-            "generated_at_utc": "2026-12-17T14:03:29.031898+00:00"
+            "response_sha256": "b6f8c9c679b69637fe76a11f90a052af0a02cb4c58cf7d9b235dda52f165dd39",
+            "retrieved_at_utc": "2026-12-17T23:53:41.712543+00:00",
+            "generated_at_utc": "2026-12-17T22:06:35.477555+00:00"
           },
           "history": {
             "url": "https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/advance-decline/ma_percentage_historical.json",
-            "response_sha256": "74011042cf998daddf08e807283b45e8281ce9249fbcc6022fb1d91324368f89",
-            "retrieved_at_utc": "2026-12-17T14:14:43.249329+00:00",
-            "generated_at_utc": "2026-12-17T14:03:37.059017+00:00"
+            "response_sha256": "0ac3ca7205dafbd4604d41ff635c24bde9c461d4b919e7fa40ca3c27bd72eada",
+            "retrieved_at_utc": "2026-12-17T23:53:41.784325+00:00",
+            "generated_at_utc": "2026-12-17T22:06:46.397748+00:00"
           }
         },
         "source_limitations": "Same-vendor consistency, not independent security-level certification; denominator uses members with latest close (individual SMA eligibility not exposed)."
@@ -2221,13 +2387,16 @@
         {
           "date": "2026-12-16",
           "value": 29.22
+        },
+        {
+          "date": "2026-12-17",
+          "value": 36.45
         }
       ],
-      "cache_status": "cached",
       "sox_ndx": {
         "status": "ok",
-        "value": 0.3569,
-        "date": "2026-12-16",
+        "value": 0.3714,
+        "date": "2026-12-17",
         "unit": "SOX/NDX",
         "source_url": "https://finance.yahoo.com/quote/%5ESOX/"
       }
@@ -3871,7 +4040,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.125,
+      "value": 33.098,
       "date": "2026-12-17",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4234,11 +4403,11 @@
         },
         {
           "date": "2026-12-17",
-          "value": 33.125
+          "value": 33.098
         }
       ],
-      "checked_at": "2026-12-17T21:14:05.234195+00:00",
-      "dxy": 106.05
+      "checked_at": "2026-12-17T23:53:41.054610+00:00",
+      "dxy": 106.03
     }
   },
   "active_alerts": {
@@ -4249,7 +4418,7 @@
     },
     "ndx10": {
       "severity": "warning",
-      "message": "Nasdaq 100 近一年高點回撤 ≥10%：15.92%",
+      "message": "Nasdaq 100 近一年高點回撤 ≥10%：12.23%",
       "first_seen": "2026-11-13T16:07:46.932933+00:00"
     },
     "tw5": {
