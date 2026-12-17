@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-17T16:36:14.967717+00:00",
+  "generated_at": "2026-12-17T17:56:11.383305+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
@@ -57,11 +57,11 @@
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 13.33,
+        "signal": 15.0,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-14",
-        "contribution": 0.6665000000000001
+        "observed_date": "2026-12-15",
+        "contribution": 0.75
       },
       {
         "metric": "breadth",
@@ -77,7 +77,7 @@
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-17T16:36:12.730824+00:00"
+    "as_of": "2026-12-17T17:56:07.984775+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
