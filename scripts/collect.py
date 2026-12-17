@@ -6,12 +6,13 @@ import taiwan_crash_watch as crash_watch
 import taiwan_credit
 import taiwan_market_breadth
 import premarket_capture
+import us_market_breadth
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"docs"/"data.json"
 NOW=datetime.datetime.now(datetime.timezone.utc)
 CATALOG=[
 ("hy","美國高收益債利差","信用","FRED","daily"),("ig","美國投資等級債利差","信用","FRED","daily"),("vix","VIX","信用","FRED","daily"),("us10y","美國10年期公債殖利率","信用","FRED","daily"),("nfci","芝加哥金融情勢指數","信用","FRED","weekly"),
-("indices","S&P 500 / Nasdaq 100","美股","Yahoo Finance 非官方","daily"),("breadth","市場廣度與半導體相對強弱","美股","待授權","daily"),("prime","高盛 Prime Book AI 資金流","美股","高盛授權報告","weekly"),("supply","美股回購與IPO供給","美股","SEC/交易所","monthly"),
+("indices","S&P 500 / Nasdaq 100","美股","Yahoo Finance 非官方","daily"),("breadth","美股市場廣度｜S&P 500 站上50日線","美股","DeanFi / Yahoo Finance 非官方","daily"),("prime","高盛 Prime Book AI 資金流","美股","高盛授權報告","weekly"),("supply","美股回購與IPO供給","美股","SEC/交易所","monthly"),
 ("capex","AI 巨頭資本支出指引","AI","公司季報","quarterly"),("fcf","AI 巨頭自由現金流","AI","公司季報","quarterly"),("eps","Nasdaq 100 EPS 預估修正","AI","需授權一致預估","weekly"),("airev","AI晶片與雲端營收","AI","公司財報","quarterly"),
 ("margin","台股融資餘額","台股","TWSE/TPEx","daily"),("maint","全市場整戶擔保維持率","台股","TWSE 臺股儀表板","daily"),("inst","三大法人及期貨部位","台股","TWSE/TAIFEX","daily"),("taiex","台股回撤與成交量","台股","TWSE","daily"),("fx","美元兌新台幣與美元指數","匯率","Yahoo Finance 非官方","daily")]
 FRED={"hy":"BAMLH0A0HYM2","ig":"BAMLC0A0CM","vix":"VIXCLS","us10y":"DGS10","nfci":"NFCI"}
@@ -329,9 +330,21 @@ def main():
   metrics["fx"].update(entry(prices["twd"],"https://finance.yahoo.com/quote/TWD=X/","TWD per USD"))
   metrics["fx"]["checked_at"]=NOW.isoformat()
   if "dxy" in prices:metrics["fx"]["dxy"]=round(prices["dxy"][-1][1],2)
+ # Actual market breadth is a separately quality-gated S&P 500 share of
+ # members above SMA50. The previous SOX/NDX ratio remains supplementary.
+ # Two bounded requests only when the expected US session is not retained.
+ metrics["breadth"].update(us_market_breadth.refresh(ROOT))
  if "sox" in prices and "ndx" in prices and prices["sox"][-1][0]==prices["ndx"][-1][0]:
-  metrics["breadth"].update({"status":"partial","value":round(prices["sox"][-1][1]/prices["ndx"][-1][1],4),"date":prices["sox"][-1][0],"unit":"SOX/NDX","reason":"只有半導體相對強弱，市場廣度未取得","source_url":"https://finance.yahoo.com/quote/%5ESOX/"})
- for key in ("indices","fx","breadth"):
+  metrics["breadth"]["sox_ndx"]={"status":"ok","value":round(prices["sox"][-1][1]/prices["ndx"][-1][1],4),
+      "date":prices["sox"][-1][0],"unit":"SOX/NDX","source_url":"https://finance.yahoo.com/quote/%5ESOX/"}
+ else:
+  previous_breadth=old.get("metrics",{}).get("breadth",{})
+  ratio=previous_breadth.get("sox_ndx")
+  if not ratio and previous_breadth.get("unit")=="SOX/NDX":
+   ratio={k:previous_breadth.get(k) for k in ("value","date","unit","source_url")}
+  if ratio and ratio.get("value") is not None:
+   metrics["breadth"]["sox_ndx"]=dict(ratio,status="unavailable",cache_status="stale")
+ for key in ("indices","fx"):
   if metrics[key]["status"]=="unavailable" and cached(metrics,old,key):metrics[key]["cache_status"]="stale"
  alerts={}
  for prefix,k in [("hy","hy"),("vix","vix"),("ndx","indices"),("tw","taiex")]:

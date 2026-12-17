@@ -29,7 +29,7 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
   const flag = (id, date, reading, condition, note) => {
     signals.set(id, {date, reading, condition, note});
   };
-  const {hy, ig, vix, indices, taiex, margin, maint, inst, fx} = metrics;
+  const {hy, ig, vix, indices, taiex, margin, maint, inst, fx, breadth: usBreadth} = metrics;
   const taiwanCredit = snapshot.taiwan_crash_watch?.credit;
   const creditReady = valueAvailable(maint, 'maint') && taiwanCredit?.status === 'ok' &&
     maint.date === taiwanCredit.date;
@@ -92,6 +92,25 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
     flag('indices-drawdown', indices.date, 'Nasdaq 100 近一年高點回撤 ' + num(indices.drawdown_pct) + '%',
       '達 ' + (indices.drawdown_pct >= 20 ? 20 : 10) + '%',
       volatility + '觀察費半能否跟上後續反彈，同時留意 VIX 是否低於 25。');
+  }
+  const ub=usBreadth?.market_breadth;
+  const ubOk=valueAvailable(usBreadth,'breadth')&&usBreadth.breadth_measure==='sp500_above_sma50'&&
+    ub?.date===usBreadth.date&&usBreadth.expected_us_session===ub.date&&ub.ma50?.pct===usBreadth.value;
+  if(ubOk){
+    for(const [w,threshold] of [[20,30],[50,30],[200,40]]){
+      const v=ub['ma'+w]?.pct;
+      if(Number.isFinite(v)&&v<=threshold){
+        const key=w===50?'breadth-value':'breadth-ma'+w;
+        flag(key,ub.date,'S&P 500 站上 '+w+' 日線 '+num(v)+'%', '少於或等於 '+threshold+'%',
+          '多數成分證券的趨勢仍偏弱。觀察參與率能否連續回升及與指數走勢是否背離；低廣度也可能出現在超賣期，不代表必然繼續下跌。');
+      }
+    }
+    if(Number.isFinite(ub.ma50_change_5d_pp)&&ub.ma50_change_5d_pp<=-10){
+      flag('breadth-change5',ub.date,'S&P 500 站上 50 日線 5 日 '+signed(ub.ma50_change_5d_pp)+' 個百分點',
+        '五個交易日下降至少 10 個百分點',
+        '市場參與率快速收縮。核對中短期廣度能否止跌及信用、波動指標是否同步惡化。');
+    }
+    if(usBreadth.value<=30)summary+=' 美股 50 日線參與率已達研究警戒，宜觀察廣度能否改善。';
   }
   const watch = snapshot.taiwan_crash_watch;
   const market = watch?.market;
@@ -190,6 +209,7 @@ window.renderMarketAnalysis = function (snapshot, quality, ranking) {
     ['股市回撤與波動', [
       ndxOk ? dated(indices, 'Nasdaq 100 近一年高點回撤 ' + num(indices.drawdown_pct) + '%') : 'Nasdaq 100 回撤待核對',
       vixOk ? dated(vix, 'VIX ' + num(vix.value)) : 'VIX 待核對',
+      ubOk ? dated(usBreadth,'S&P 500 站上 50 日線 '+num(usBreadth.value)+'%') : '美股市場廣度待核對',
       availableOfficial ? '台股官方收盤 ' + num(taiex.official_close) + ' 點（' + taiex.official_close_date + '）' : '台股官方收盤待取得',
       taiexOk ? dated(taiex, '台股近一年高點回撤 ' + num(taiex.drawdown_pct) + '%') :
         (taiex?.date && !twSameDay ? '行情來源 ' + taiex.date + ' 與官方收盤日不同，台股回撤待核對' : '台股回撤待品質核對')

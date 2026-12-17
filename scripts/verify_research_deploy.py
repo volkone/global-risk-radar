@@ -77,7 +77,76 @@ def main():
     require(len(archive_rows) == global_archive["sessions"] and
             verify_series(archive_rows, "Global reconstruction") == global_archive["valid_scores"],
             "global reconstruction count mismatch")
-    verify_series(dashboard["global_history"], "Archived global snapshots")
+    from scores import GLOBAL_MODEL_ID, GROUPS
+    from us_market_breadth import validate_metric as validate_us_breadth, timestamp, load_records
+    from us_breadth_history import load_archive, HISTORY
+    from global_history import at_or_before
+    archive=load_archive(ROOT)
+    require(archive is not None and global_archive["model_id"]==GLOBAL_MODEL_ID+"_descriptive",
+            "historical market breadth archive/model missing")
+    require(global_archive["input_sha256"][str(HISTORY)]==hashlib.sha256((ROOT/HISTORY).read_bytes()).hexdigest(),
+            "historical breadth archive digest mismatch")
+    if global_archive.get("pre_window_fred_warmup"):
+        from global_score_warmup import ARCHIVE as WARMUP, validate as validate_warmup
+        base_fred=json.loads((ROOT/"storage/historical_fred_factors.json").read_bytes())["series"]
+        raw_warmup=(ROOT/WARMUP).read_bytes()
+        warmup=validate_warmup(json.loads(raw_warmup),base_fred)
+        require(global_archive["input_sha256"][str(WARMUP)]==hashlib.sha256(raw_warmup).hexdigest() and
+                global_archive["pre_window_fred_warmup"]=={k:len(v["history"]) for k,v in warmup["series"].items()},
+                "global pre-window warmup provenance mismatch")
+    review=read("us_breadth_source_review")
+    require(review["archive_rows_sha256"]==archive["rows_sha256"] and
+            review["archive_response_sha256"]==archive["response_sha256"],
+            "historical breadth source review mismatch")
+    by={r["date"]:r["value"] for r in archive["rows"]}
+    require(all(by.get(r["date"])==r["historical_pct"] for r in review["comparison_records"]),
+            "historical source overlap evidence mismatch")
+    index=json.loads((ROOT/"storage/historical_nasdaq100.json").read_bytes())["history"]
+    n_breadth=0
+    n_full=0
+    def check_global(r):
+        cs=r["components"]
+        require({c["metric"]:c["weight"] for c in cs}==GROUPS["global"] and
+                len(cs)==len(GROUPS["global"]),"global factor weights changed")
+        used=sum(c["weight"] for c in cs if c["eligible"])
+        require(r["coverage"]==round(used/100,4),"global coverage differs from eligible weights")
+        b=next(c for c in cs if c["metric"]=="breadth")
+        if b["eligible"]:
+            require(b["signal"]==round(100-b["raw_value"],2) and b["measure"]=="sp500_above_sma50",
+                    "market breadth formula/measure mismatch")
+        else:
+            require(b["signal"] is None,"blocked breadth became a zero-risk signal")
+        return b
+    for r in archive_rows:
+        b=check_global(r)
+        current=at_or_before(index,r["date"],7)
+        expected=by.get(current["date"]) if current else None
+        require(b["eligible"]==(expected is not None),"historical breadth missing/extra dated match")
+        if b["eligible"]:
+            require(b["raw_value"]==expected and b["observed_date"]==current["date"],
+                    "historical breadth observed date/value mismatch")
+            n_breadth+=1
+        n_full+=int(r["coverage"]==1 and r["score"] is not None)
+    require(n_breadth==global_archive["breadth_eligible_sessions"]==review["matched_panel_sessions"] and
+            n_full==global_archive["full_coverage_scores"],"historical breadth coverage summary mismatch")
+    g=dashboard["global"]
+    require(g["model_id"]==GLOBAL_MODEL_ID,"new global model version mismatch")
+    b=check_global(g)
+    qualified=quality["metrics"].get("breadth",{}).get("quality")=="pass"
+    require(b["eligible"]==qualified,"live breadth eligibility disagrees with quality")
+    if qualified:
+        current=validate_us_breadth(snapshot["metrics"]["breadth"],timestamp(snapshot["updated_utc"]))
+        retained=load_records(ROOT,timestamp(snapshot["updated_utc"]))
+        require(retained.get(current["date"])==current and b["raw_value"]==current["ma50"]["pct"],
+                "live market breadth not tied to accepted retained observation")
+    verify_series(dashboard["global_history"], "v3 actual global snapshots")
+    require(all(r["model_id"]==GLOBAL_MODEL_ID for r in dashboard["global_history"]),
+            "mixed global model versions")
+    verify_series(dashboard["global_legacy_history"], "v2 archived global snapshots")
+    require(all(r["model_id"]=="global_rate_v2" for r in dashboard["global_legacy_history"]),
+            "legacy global snapshots overwritten or mixed")
+    print("US_BREADTH_BUNDLE", "coverage",g["coverage"],"eligible",b["eligible"],
+          "historical",n_breadth,"full",n_full)
     verify_series(dashboard["prospective_history"], "Legacy prospective predictions")
     warm_rows=dashboard["warmstart_prospective_history"]
     verify_series(warm_rows, "V2 prospective predictions")

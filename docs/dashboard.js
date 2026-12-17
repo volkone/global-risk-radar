@@ -2,7 +2,7 @@
 (() => {
   const el=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num=v=>Number.isFinite(v)?v.toFixed(1):'—';
-  const names={hy:'高收益債利差',ig:'投資級債利差',vix:'VIX',indices:'Nasdaq 100 回撤',nfci:'金融情勢',us10y:'美國十年債',breadth:'市場廣度'};
+  const names={hy:'高收益債利差',ig:'投資級債利差',vix:'VIX',indices:'Nasdaq 100 回撤',nfci:'金融情勢',us10y:'美國十年債',breadth:'S&P 500 站上50日線'};
   let data,globalArchive=null,loading=false;
   const hashKey='storage/phase4_publication_aware_panel.json';
   const validScore=value=>Number.isFinite(value)&&value>=0&&value<=100;
@@ -27,7 +27,7 @@
     el('risk-gate').textContent='正式模型狀態無法確認';
     el('risk-count').textContent='評分資料不可用';
   }
-  function factors(list){return '<table><thead><tr><th>風險因子</th><th>強度 / 100</th><th>貢獻分數</th><th>有效權重</th></tr></thead><tbody>'+list.map(c=>'<tr><td>'+esc(c.label||names[c.metric]||c.metric)+(c.eligible?'':'<div class="muted small">'+esc(c.reason==='signal_not_yet_calibrated'?'尚未校準':c.reason==='quality_gate_not_passed'?'品質門檻未通過':c.reason)+'</div>')+'</td><td>'+num(c.signal)+'</td><td>'+num(c.contribution)+'</td><td>'+(c.eligible?num(c.effective_weight!=null?c.effective_weight*100:c.weight/data.global.coverage)+'%':'—')+'</td></tr>').join('')+'</tbody></table>';}
+  function factors(list){return '<table><thead><tr><th>風險因子</th><th>強度 / 100</th><th>貢獻分數</th><th>有效權重</th></tr></thead><tbody>'+list.map(c=>'<tr><td>'+esc(c.label||names[c.metric]||c.metric)+(c.metric==='breadth'&&c.eligible&&Number.isFinite(c.raw_value)?'<div class="muted small">'+esc(c.raw_value.toFixed(2)+'%｜'+(c.observed_date||'')+'｜'+(c.source||''))+'</div>':'')+(c.eligible?'':'<div class="muted small">'+esc(c.reason==='signal_not_yet_calibrated'?'尚未校準':c.reason==='quality_gate_not_passed'?'品質門檻未通過':c.reason)+'</div>')+'</td><td>'+num(c.signal)+'</td><td>'+num(c.contribution)+'</td><td>'+(c.eligible?num(c.effective_weight!=null?c.effective_weight*100:c.weight/data.global.coverage)+'%':'—')+'</td></tr>').join('')+'</tbody></table>';}
   function chart(rows,threshold){
     const points=rows.filter(r=>Number.isFinite(r.score));
     if(!points.length)return '<p class="muted">此期間尚無符合品質條件的分數，缺值不以零分替代。</p>';
@@ -43,11 +43,13 @@
     if(!data)return;
     const kind=el('risk-series').value;
     const selected=el('risk-date').value;
-    let rows=kind==='global_archive'?(globalArchive?.records||[]):kind==='global'?data.global_history:kind==='forward_v2'?data.warmstart_prospective_history:kind==='forward'?data.prospective_history:data.taiwan_history;
+    let rows=kind==='global_archive'?(globalArchive?.records||[]):kind==='global'?data.global_history:kind==='global_legacy'?data.global_legacy_history:kind==='forward_v2'?data.warmstart_prospective_history:kind==='forward'?data.prospective_history:data.taiwan_history;
     const limit=el('risk-range').value;
     if(limit!=='all')rows=rows.slice(-Number(limit));
     el('risk-chart').innerHTML=chart(rows,kind.startsWith('global')?null:data.taiwan.research_threshold);
-    el('risk-chart-note').textContent=kind==='global_archive'?(globalArchive?'三年描述性重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效分數；按觀測日配對，可能包含後續修訂，非當時已知訊號。最高覆蓋率 90%（早期利率暖機期為 85%），不與實際留存紀錄混接。':'全球歷史資料無法取得，不能視為零風險。'):kind==='global'?'按實際執行時間留存；不將事後重建值混入。':kind==='forward_v2'?'新版前瞻：只顯示下一交易日開盤前實際留存的預測，與歷史補暖分開；缺資料不補發。':kind==='forward'?'舊版首次觀測前瞻封存；不與新版混合統計。':'歷史重建使用凍結的全期間參考分布；不是無前視回測或前瞻績效。虛線為研究門檻 '+data.taiwan.research_threshold+'。';
+    el('risk-chart-note').textContent=kind==='global_archive'?(globalArchive?'三年描述性重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效分數；'+
+      (Number.isInteger(globalArchive.breadth_eligible_sessions)?'市場廣度 '+globalArchive.breadth_eligible_sessions+' / '+globalArchive.sessions+'，100% 覆蓋 '+globalArchive.full_coverage_scores+' 筆；':'舊版重建，尚未補入廣度；')+
+      '按觀測日配對，可能包含後續修訂，非當時已知訊號。歷史與每日來源分開，不與實際留存紀錄混接。':'全球歷史資料無法取得，不能視為零風險。'):kind==='global'?'按實際執行時間留存；v3 的市場廣度與既有風險因子同時計分，不將舊版或事後重建混入。':kind==='global_legacy'?'全球 v2 舊版實際留存，市場廣度未納入；與 v3 分開。':kind==='forward_v2'?'新版前瞻：只顯示下一交易日開盤前實際留存的預測，與歷史補暖分開；缺資料不補發。':kind==='forward'?'舊版首次觀測前瞻封存；不與新版混合統計。':'歷史重建使用凍結的全期間參考分布；不是無前視回測或前瞻績效。虛線為研究門檻 '+data.taiwan.research_threshold+'。';
     el('risk-date').innerHTML=rows.filter(r=>Number.isFinite(r.score)).slice().reverse().map(r=>'<option value="'+esc(r.date)+'">'+esc(r.date)+'</option>').join('');
     el('risk-date').disabled=!el('risk-date').options.length;
     if([...el('risk-date').options].some(option=>option.value===selected))el('risk-date').value=selected;
@@ -79,8 +81,15 @@
           next.taiwan.latest_research=next.taiwan_history.filter(r=>validScore(r.score)).at(-1)||null;
         }
       }
+      const legacyGlobalValid=validSeries(next.global_legacy_history);
+      if(!legacyGlobalValid)next.global_legacy_history=[];
+      const legacyOption=el('risk-series').querySelector('option[value="global_legacy"]');
+      if(legacyOption)legacyOption.disabled=!legacyGlobalValid||!next.global_legacy_history.length;
+      if(!legacyGlobalValid&&el('risk-series').value==='global_legacy')el('risk-series').value='global';
+      const liveOption=el('risk-series').querySelector('option[value="global"]');
+      if(liveOption)liveOption.textContent=next.global.model_id==='global_breadth_v3'?'全球 · v3 已留存分數':'全球 · 舊版已留存（待 v3 更新）';
       const candidate=archive.value;
-      globalArchive=candidate?.schema_version===1&&validSeries(candidate.records)&&
+      globalArchive=candidate?.schema_version===1&&candidate.model_id===next.global.model_id+'_descriptive'&&validSeries(candidate.records)&&
         countsMatch(candidate.records,candidate.sessions,candidate.valid_scores)&&
         candidate.input_sha256?.[hashKey]===next.source_panel_sha256?candidate:null;
       const matchedCalibration=calibration.value?.source_panel_sha256===next.source_panel_sha256&&
@@ -93,7 +102,8 @@
         '評分產出時間（UTC）：'+next.generated_at,
         '台灣重建：'+next.valid_historical_scores+' / '+next.historical_sessions+' 筆有效，'+
           (next.historical_sessions-next.valid_historical_scores)+' 筆無分數',
-        globalArchive?'全球重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效':'全球重建檔無法讀取或與本次評分版本不一致',
+        globalArchive?'全球重建：'+globalArchive.valid_scores+' / '+globalArchive.sessions+' 筆有效'+
+          (Number.isInteger(globalArchive.breadth_eligible_sessions)?'；廣度 '+globalArchive.breadth_eligible_sessions+' / '+globalArchive.sessions+'；100% 完整 '+globalArchive.full_coverage_scores+' 筆':''):'全球重建檔無法讀取或與本次評分版本不一致',
         matchedCalibration?'台灣校準版本與有效筆數一致':'台灣校準報告缺失或與本次評分版本不一致',
         warmstartSeriesValid?'新版前瞻序列格式一致':'新版前瞻序列尚未同步或無效；歷史研究獨立顯示',
         matchedPit?'PIT 內部重播：'+pit.value.checks+' 個位置，0 項不一致':'PIT 重播報告缺失、版本不一致或檢出差異',
@@ -103,7 +113,7 @@
       el('risk-series').disabled=false;
       el('risk-range').disabled=false;
     const g=data.global,t=data.taiwan.latest_research;
-    el('global-score').textContent=num(validScore(g.score)?g.score:null);el('global-score-info').textContent='品質覆蓋 '+num(g.coverage*100)+'%｜最低 '+num(g.min_coverage*100)+'%';
+    el('global-score').textContent=num(validScore(g.score)?g.score:null);el('global-score-info').textContent='品質覆蓋 '+num(g.coverage*100)+'%｜最低 '+num(g.min_coverage*100)+'%'+(g.model_id==='global_breadth_v3'?'｜v3 '+g.components.filter(c=>c.eligible).length+'/7 因子':'｜舊版');
     el('global-score-date').textContent='資料擷取：'+(g.as_of||'未知');
     el('taiwan-score').textContent=num(validScore(t?.score)?t.score:null);el('taiwan-score-info').textContent=t?'評分日 '+t.date+'｜訊號日 '+t.signal_date:'等待合格資料';
     const localTime=value=>new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'}).format(new Date(value));

@@ -8,7 +8,9 @@ import os
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from scores import score_group
+from scores import score_group, GLOBAL_MODEL_ID
+from us_breadth_history import load_archive, HISTORY
+from global_score_warmup import ensure as ensure_warmup, merge as merge_warmup, ARCHIVE as WARMUP
 ROOT=Path(__file__).resolve().parents[1]
 ARCHIVE=ROOT/'storage/historical_nasdaq100.json'
 OUT=ROOT/'docs/global_history.json'
@@ -51,8 +53,9 @@ def at_or_before(points,date,max_age):
     p=points[i]
     return p if (dt.date.fromisoformat(date)-dt.date.fromisoformat(p['date'])).days<=max_age else None
 
-def reconstruct(sessions,factors,index):
+def reconstruct(sessions,factors,index,breadth=None):
     records=[]
+    breadth_rows={p["date"]:p for p in (breadth or [])}
     for date in sessions:
         metrics={};quality={'metrics':{}}
         for key in ('hy','ig','vix','nfci'):
@@ -70,6 +73,14 @@ def reconstruct(sessions,factors,index):
         if current and window and index[0]['date']<=lower:
             high=max(window);metrics['indices']={'drawdown_pct':round(100*(high-current['value'])/high,2),'date':current['date']}
             quality['metrics']['indices']={'quality':'pass'}
+        # Match the last US index observation date exactly. No carry across
+        # a missing trading day; weekends/US holidays naturally use the
+        # prior US observation in this descriptive (not PIT) reconstruction.
+        b=breadth_rows.get(current['date']) if current else None
+        if b is not None and current['date']<=date:
+            metrics['breadth']={'value':b['value'],'date':b['date'],'unit':'%',
+                                'breadth_measure':'sp500_above_sma50','provider':'Third Moment Analytics / TradingView（歷史）'}
+            quality['metrics']['breadth']={'quality':'pass'}
         row=score_group('global',metrics,quality)
         used=sum(c['weight'] for c in row['components'] if c['eligible'])
         for c in row['components']:
@@ -83,16 +94,29 @@ def main():
     collect()
     paths=['storage/historical_fred_factors.json','storage/historical_nasdaq100.json','storage/phase4_publication_aware_panel.json']
     blobs=[(ROOT/p).read_bytes() for p in paths];factors,index,panel=map(json.loads,blobs)
-    records=reconstruct([r['date'] for r in panel['rows']],factors['series'],index['history'])
-    report={'schema_version':1,'model_id':'global_rate_v2_descriptive',
+    archive=load_archive(ROOT)
+    if archive:
+        paths.append(str(HISTORY));blobs.append((ROOT/HISTORY).read_bytes())
+    warmup=ensure_warmup(factors['series'],ROOT)
+    if warmup:
+        paths.append(str(WARMUP));blobs.append((ROOT/WARMUP).read_bytes())
+    records=reconstruct([r['date'] for r in panel['rows']],merge_warmup(factors['series'],warmup),index['history'],
+                        archive['rows'] if archive else None)
+    report={'schema_version':1,'model_id':GLOBAL_MODEL_ID+'_descriptive',
             'generated_at_utc':dt.datetime.now(dt.timezone.utc).isoformat(),
             'window':[records[0]['date'],records[-1]['date']],
             'sessions':len(records),'valid_scores':sum(r['score'] is not None for r in records),
+            'full_coverage_scores':sum(r['coverage']==1 and r['score'] is not None for r in records),
+            'breadth_eligible_sessions':sum(any(c['metric']=='breadth' and c['eligible'] for c in r['components']) for r in records),
+            'maximum_coverage':max((r['coverage'] for r in records),default=0),
+            'breadth_archive_id':archive['archive_id'] if archive else None,
+            'pre_window_fred_warmup':{k:len(v['history']) for k,v in warmup['series'].items()} if warmup else None,
             'input_sha256':{p:hashlib.sha256(b).hexdigest() for p,b in zip(paths,blobs)},
             'records':records,'point_in_time_certified':False,'formal_model_validated':False,
             'limitations':['Descriptive observation-date reconstruction, not an issued historical forecast or PIT backtest.',
                 'Historical FRED values may include later revisions. NASDAQ100 is sourced from Nasdaq via FRED; live prototype uses Yahoo Nasdaq 100.',
-                'Global v2 retains weights and adds US10Y 20-session upward-rate-change percentile versus 60 prior changes. Breadth (10%) remains excluded; maximum coverage 90%. This research assumption is not a validated crash predictor.',
+                'Global v3 retains all v2 weights and uses 100 minus the S&P 500 above-SMA50 percentage for the existing 10% breadth weight. Historical source Third Moment (publisher-reported date-specific membership); live source DeanFi/Yahoo. They remain separate. Coverage is 100% only when all seven inputs qualify.',
+                'Historical breadth is a descriptive vendor archive, not independently certified constituent-by-constituent or exact-release-time history. Any unavailable pre-window FRED warmup observations remain missing.',
                 'One warm-up year of index closes is used only for the rolling high. Missing/stale factors retain null scores.']}
     OUT.write_text(json.dumps(report,ensure_ascii=False,separators=(',',':'))+'\n')
     print('GLOBAL_HISTORY',len(records),'sessions',report['valid_scores'],'valid scores; descriptive only')

@@ -15,11 +15,11 @@ OUTPUT = ROOT / "docs" / "quality.json"
 VERSION = 1
 # Calendar-day freshness limits include weekends/holidays; conservative for weekly NFCI.
 AGE_LIMITS = {"nfci": 14, "hy": 7, "ig": 7, "us10y": 7, "vix": 7,
-              "indices": 5, "taiex": 5, "margin": 5, "fx": 5}
+              "indices": 5, "breadth": 7, "taiex": 5, "margin": 5, "fx": 5}
 RANGES = {"hy": (0, 30), "ig": (0, 20), "us10y": (-5, 30),
           "vix": (0, 150), "indices": (100, 100000),
           "taiex": (100, 100000), "margin": (1e9, 1e14), "maint": (0.01, 1000),
-          "fx": (10, 100), "nfci": (-10, 10)}
+          "fx": (10, 100), "nfci": (-10, 10), "breadth": (0, 100)}
 TOLERANCES = {"taiex.tw_price": 0.005}  # relative fraction; 0.5%
 
 
@@ -72,6 +72,14 @@ def evaluate(snapshot, history, today=None):
             errors.append("outside_plausibility_range")
         if not isinstance(unit, str) or not unit:
             errors.append("missing_unit")
+        if key == "breadth":
+            # Require the actual dated SMA50 observation, not the old
+            # SOX/NDX proxy. A stale or incomplete source removes its weight.
+            try:
+                from us_market_breadth import validate_metric, timestamp
+                validate_metric(metric, timestamp(snapshot["updated_utc"]))
+            except (ImportError, KeyError, TypeError, ValueError, AttributeError, OverflowError, RuntimeError):
+                errors.append("breadth_source_scope_or_completed_session_unverified")
         if key == "margin" and (unit != "TWD" or record.get("scope") != "TWSE上市市場"):
             errors.append("margin_unit_or_scope_unverified")
         if key == "maint" and (unit != "%" or record.get("provider") != "TWSE"

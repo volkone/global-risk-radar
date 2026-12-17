@@ -6,7 +6,7 @@ index=(D/'index.html').read_text(encoding='utf-8')
 research=(D/'p203_research.js').read_text(encoding='utf-8')
 legacy=(D/'dashboard.js').read_text(encoding='utf-8')
 assert index.count('id="p203-research"')==1
-assert index.count('<script src="dashboard.js"></script>')==1
+assert len(re.findall(r'<script src="dashboard\.js(?:\?[^"]*)?"></script>',index))==1
 assert index.count('<script src="p203_research.js"></script>')==1
 assert index.index('dashboard.js')<index.index('p203_research.js')
 for id in ('global-score','taiwan-score','formal-score','risk-chart','risk-factors','risk-date','risk-series','risk-range','gate-checks','forward-health'):

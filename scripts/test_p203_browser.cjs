@@ -125,6 +125,43 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     }
     const marketQuality = await read(page,'quality.json');
     const ranking = await read(page,'foreign_cash_ranking.json');
+    const usPanel=page.locator('#us-breadth-content');
+    const breadthMetric=snapshot.metrics.breadth;
+    if(breadthMetric?.breadth_version==='sp500_breadth_v1'){
+      const qualified=marketQuality.metrics.breadth?.quality==='pass'&&
+        marketQuality.snapshot_updated_at===snapshot.updated_utc;
+      const current=breadthMetric.market_breadth;
+      if(qualified){
+        await page.waitForFunction(()=>document.querySelector('#us-breadth-content')?.dataset.status==='qualified');
+        assert((await usPanel.innerText()).includes(current.date));
+        assert((await usPanel.innerText()).includes('納入全球評分 10%'));
+        const fifty=usPanel.locator('[data-risk-number="breadth-value"]');
+        assert.equal(await fifty.textContent(),current.ma50.pct.toLocaleString('zh-TW',
+          {minimumFractionDigits:2,maximumFractionDigits:2})+'%');
+        assert((await usPanel.innerText()).includes(current.ma50.above+'／'+current.ma50.total));
+        if(current.ma50.pct<=30){
+          assert.equal(await fifty.evaluate(e=>getComputedStyle(e).color),'rgb(255, 153, 157)');
+          assert.equal(await fifty.getAttribute('aria-describedby'),'market-risk-breadth-value');
+          assert((await market.locator('#market-risk-breadth-value').textContent()).includes('不代表必然繼續下跌'));
+        }
+        if(current.ma50_change_5d_pp<=-10)
+          assert.equal(await usPanel.locator('[data-risk-number="breadth-change5"]').evaluate(e=>getComputedStyle(e).color),'rgb(255, 153, 157)');
+        // A data-quality failure must remove red readings and the claimed
+        // factor eligibility; never mistake the retained old value for current.
+        await page.evaluate(({snapshot, ranking})=>{
+          window.renderUSMarketBreadth(snapshot,null);
+          window.renderMarketAnalysis(snapshot,null,ranking);
+        },{snapshot,ranking});
+        assert((await usPanel.textContent()).includes('本輪不納入評分'));
+        assert.equal(await usPanel.locator('.risk-number').count(),0);
+        await page.evaluate(({snapshot,quality,ranking})=>{
+          window.renderUSMarketBreadth(snapshot,quality);
+          window.renderMarketAnalysis(snapshot,quality,ranking);
+        },{snapshot,quality:marketQuality,ranking});
+      }else{
+        assert.notEqual(await usPanel.getAttribute('data-status'),'qualified');
+      }
+    }
     const officialTw = snapshot.metrics.taiex.official_sources?.tw_price;
     const datedOfficial = officialTw?.status === 'ok' && officialTw.date === snapshot.metrics.taiex.date &&
       marketQuality.metrics.taiex.quality === 'pass' &&
@@ -232,6 +269,26 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     assert(counts.includes(dashboard.valid_historical_scores+' / '+dashboard.historical_sessions));
     assert(counts.includes(archive.valid_scores+' / '+archive.sessions));
     assert.equal(await page.locator('#global-score').textContent(),(dashboard.global.score?.toFixed(1)??'—'));
+    if(dashboard.global.model_id==='global_breadth_v3'){
+      const g=dashboard.global;
+      assert.equal(g.coverage,g.components.filter(c=>c.eligible).reduce((n,c)=>n+c.weight,0)/100);
+      const b=g.components.find(c=>c.metric==='breadth');
+      assert.equal(b.weight,10);
+      assert.equal(b.eligible,marketQuality.metrics.breadth?.quality==='pass');
+      if(b.eligible){
+        assert.equal(b.raw_value,breadthMetric.value);
+        assert.equal(b.signal,Math.round((100-b.raw_value)*100)/100);
+      }
+      assert.equal(archive.model_id,'global_breadth_v3_descriptive');
+      assert.equal(archive.breadth_eligible_sessions,archive.records.filter(r=>r.components.some(c=>c.metric==='breadth'&&c.eligible)).length);
+      assert.equal(archive.full_coverage_scores,archive.records.filter(r=>r.coverage===1&&Number.isFinite(r.score)).length);
+      assert(dashboard.global_history.every(r=>r.model_id==='global_breadth_v3'));
+      assert(dashboard.global_legacy_history.every(r=>r.model_id==='global_rate_v2'));
+      if(dashboard.global_legacy_history.length){
+        await page.selectOption('#risk-series','global_legacy');
+        assert((await page.locator('#risk-chart-note').textContent()).includes('與 v3 分開'));
+      }
+    }
     assert.equal(await page.locator('#taiwan-score').textContent(),(dashboard.taiwan.latest_research?.score?.toFixed(1)??'—'));
     if(readiness.status==='BLOCKED')assert.equal(await page.locator('#formal-score').textContent(),'尚未符合條件');
     await page.selectOption('#risk-series','global_archive');
@@ -341,6 +398,6 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       assert.equal(await pm.locator('strong.premarket-triggered').count(),0);
     }
     assert.deepEqual(errors,[],'JS exceptions after recovery');
-    console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,blocked:true,premarket_independent:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
+    console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,blocked:true,premarket_independent:true,us_breadth_checks:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
   }finally{if(browser)await browser.close();server?.kill('SIGTERM');}
 })().catch(e=>{console.error(e);process.exitCode=1;});

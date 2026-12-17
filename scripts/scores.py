@@ -25,6 +25,7 @@ GROUPS = {
     },
 }
 MIN_COVERAGE = 0.85
+GLOBAL_MODEL_ID = "global_breadth_v3"
 
 
 def clamp(value):
@@ -63,6 +64,14 @@ def signal(key, metrics):
     metric = metrics.get(key.split(".")[0], {})
     if key == "us10y":
         return rate_change_signal(metric)
+    if key == "breadth":
+        # Lower broad participation means greater research risk. Avoid
+        # fitting a cutoff on recent stress events or scoring SOX/NDX.
+        value=metric.get("value")
+        if (metric.get("breadth_measure")!="sp500_above_sma50" or metric.get("unit")!="%"
+                or type(value) not in (int,float) or not math.isfinite(value) or not 0<=value<=100):
+            return None
+        return 100-value
     if key == "hy":
         return scale(metric["value"], 2, 8)
     if key == "ig":
@@ -100,8 +109,14 @@ def score_group(name, metrics, quality):
         if value is not None:
             used += weight
             weighted += value * weight
-        components.append({"metric": key, "weight": weight, "signal": round(value, 2) if value is not None else None,
-                           "eligible": value is not None, "reason": reason})
+        component={"metric": key, "weight": weight, "signal": round(value, 2) if value is not None else None,
+                   "eligible": value is not None, "reason": reason,
+                   "observed_date":metrics.get(key.split(".")[0],{}).get("date")}
+        if key=="breadth":
+            m=metrics.get("breadth",{})
+            component.update({"raw_value":m.get("value") if value is not None else None,
+                              "source":m.get("provider"),"measure":m.get("breadth_measure")})
+        components.append(component)
     coverage = used / total_weight
     # Do not renormalize a sparse basket into a misleading authoritative score.
     eligible = coverage >= MIN_COVERAGE

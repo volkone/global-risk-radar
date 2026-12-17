@@ -12,6 +12,7 @@ from phase5_forward_capture import verify_frozen
 from phase5_forward_ledger import KEYS, frozen_distributions, verified_snapshot, score as frozen_score
 from backtest_phase2_research import prepare, percentile, numeric
 from history import ROOT, DATABASE
+from scores import GLOBAL_MODEL_ID
 
 PANEL = ROOT / 'storage/phase4_publication_aware_panel.json'
 OUT = ROOT / 'docs/risk_dashboard.json'
@@ -186,7 +187,7 @@ def integrate(report, data):
     report['schema_version'] = 3
     report['model_status'] = 'separate_global_prototype_and_evidence_gated_taiwan'
     report['disclaimer'] = 'Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.'
-    report['global']['model_id'] = 'global_rate_v2'
+    report['global']['model_id'] = GLOBAL_MODEL_ID
     report['global']['as_of'] = data.get('updated_utc')
     used = sum(c['weight'] for c in report['global']['components'] if c['eligible'])
     for c in report['global']['components']:
@@ -199,16 +200,19 @@ def integrate(report, data):
                        [(digest,r['date'],json.dumps(r,ensure_ascii=False,allow_nan=False)) for r in panel['rows']])
         db.execute('CREATE TABLE IF NOT EXISTS dashboard_score_snapshots (observed_at TEXT, model TEXT, payload TEXT NOT NULL, PRIMARY KEY(observed_at,model))')
         db.execute('INSERT OR IGNORE INTO dashboard_score_snapshots VALUES(?,?,?)',
-                   (stamp,'global_rate_v2',json.dumps(report['global'],ensure_ascii=False,allow_nan=False)))
+                   (stamp,GLOBAL_MODEL_ID,json.dumps(report['global'],ensure_ascii=False,allow_nan=False)))
         global_history = [dict(date=s, **json.loads(payload)) for s,payload in db.execute(
+            "SELECT observed_at,payload FROM dashboard_score_snapshots WHERE model=? ORDER BY observed_at",(GLOBAL_MODEL_ID,))]
+        global_legacy_history = [dict(date=s, **json.loads(payload)) for s,payload in db.execute(
             "SELECT observed_at,payload FROM dashboard_score_snapshots WHERE model='global_rate_v2' ORDER BY observed_at")]
     payload = {'schema_version':1,'generated_at':report['generated_at'],
                'formal_model_status':gate['status'],'source_panel_sha256':digest,
                'historical_sessions':len(history), 'valid_historical_scores':sum(r['score'] is not None for r in history),
                'global':report['global'],'taiwan':report['taiwan'],
-               'taiwan_history':history,'global_history':global_history,'prospective_history':forecasts,
+               'taiwan_history':history,'global_history':global_history,'global_legacy_history':global_legacy_history,'prospective_history':forecasts,
                'warmstart_prospective_history':warmstart_forecasts,
                'limitations':['台灣歷史曲線使用全期間凍結分布重建，並非當時發出的預測，不能作為無前視回測績效。',
+                              '全球 v3 以 S&P 500 站上 50 日線比例補入原有 10% 權重；全球 v2 留存獨立封存。兩種版本不混接。',
                               '全球逐次留存與三年描述性重建分開顯示；重建曲線不是事前預測或 PIT 回測。',
                               '研究分數不是下跌機率；全球原型與台灣六因子模型不宜直接比較高低。',
                               '歷史補暖與事前留存的新版前瞻預測分開；研究使用不須等待前瞻樣本成熟。',
