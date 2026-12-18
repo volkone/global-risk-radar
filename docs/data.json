@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-18",
-    "checked_at": "2026-12-17T23:53:41.786272+00:00",
+    "checked_at": "2026-12-18T00:39:27.050875+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -200,7 +200,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-17",
-      "checked_at": "2026-12-17T23:53:41.786272+00:00",
+      "checked_at": "2026-12-18T00:39:27.050875+00:00",
       "taiex_pct": 3.7994093286,
       "tse": {
         "up": 841,
@@ -320,7 +320,7 @@
     "tw_cash_inst": "2026-12-17T09:51:06.167079+00:00",
     "tw_futures": "2026-12-17T13:28:41.390233+00:00"
   },
-  "updated_utc": "2026-12-17T23:53:41.918593+00:00",
+  "updated_utc": "2026-12-18T00:39:27.221939+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2308,7 +2308,7 @@
       "drawdown_pct": 12.23,
       "reference": "近一年最高收盤價",
       "spx": 7196.6,
-      "checked_at": "2026-12-17T23:53:41.054610+00:00"
+      "checked_at": "2026-12-18T00:39:26.638220+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2324,10 +2324,10 @@
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
       "expected_us_session": "2026-12-17",
-      "capture_status": "captured",
-      "requests": 2,
+      "capture_status": "cached",
+      "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-17T23:53:41.784336+00:00",
+      "checked_at": "2026-12-18T00:39:27.050064+00:00",
       "value": 36.45,
       "date": "2026-12-17",
       "market_breadth": {
@@ -2393,6 +2393,7 @@
           "value": 36.45
         }
       ],
+      "cache_status": "cached",
       "sox_ndx": {
         "status": "ok",
         "value": 0.3714,
@@ -4040,15 +4041,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.098,
-      "date": "2026-12-17",
+      "value": 33.053,
+      "date": "2026-12-18",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-13",
-          "value": 32.124
-        },
         {
           "date": "2026-08-16",
           "value": 31.99
@@ -4403,10 +4400,14 @@
         },
         {
           "date": "2026-12-17",
-          "value": 33.098
+          "value": 33.067
+        },
+        {
+          "date": "2026-12-18",
+          "value": 33.053
         }
       ],
-      "checked_at": "2026-12-17T23:53:41.054610+00:00",
+      "checked_at": "2026-12-18T00:39:26.638220+00:00",
       "dxy": 106.03
     }
   },
