@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-18T13:54:06.367004+00:00",
-  "snapshot_updated_at": "2026-12-18T13:54:06.072211+00:00",
-  "history_generated_at": "2026-12-18T13:54:06.125975+00:00",
+  "evaluated_at": "2026-12-18T17:43:47.298849+00:00",
+  "snapshot_updated_at": "2026-12-18T17:43:47.162182+00:00",
+  "history_generated_at": "2026-12-18T17:43:47.203954+00:00",
   "summary": {
     "pass": 13,
     "caution": 0,
