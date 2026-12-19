@@ -1,8 +1,8 @@
 {
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-19",
-    "checked_at": "2026-12-19T14:11:25.987669+00:00",
+    "date": "2026-12-20",
+    "checked_at": "2026-12-19T18:26:26.645708+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -200,7 +200,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-18",
-      "checked_at": "2026-12-19T14:11:25.987669+00:00",
+      "checked_at": "2026-12-19T18:26:26.645708+00:00",
       "taiex_pct": 0.4446363115,
       "tse": {
         "up": 600,
@@ -320,14 +320,12 @@
     "tw_cash_inst": "2026-12-19T14:11:22.237776+00:00",
     "tw_futures": "2026-12-18T13:53:37.288124+00:00"
   },
-  "updated_utc": "2026-12-19T14:11:26.152248+00:00",
+  "updated_utc": "2026-12-19T18:26:26.881296+00:00",
   "request_stats": {
-    "requests": 12,
-    "success": 12,
+    "requests": 7,
+    "success": 7,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 3,
-      "www.twse.com.tw": 2,
       "openapi.taifex.com.tw": 1,
       "query1.finance.yahoo.com": 6
     },
@@ -720,7 +718,8 @@
       ],
       "provider": "FRED official API",
       "checked_at": "2026-12-19T14:11:22.237776+00:00",
-      "change20bp": 19.0
+      "change20bp": 19.0,
+      "cache_status": "cached"
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -1096,7 +1095,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-19T14:11:22.237776+00:00"
+      "checked_at": "2026-12-19T14:11:22.237776+00:00",
+      "cache_status": "cached"
     },
     "vix": {
       "name": "VIX",
@@ -1472,7 +1472,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-19T14:11:22.237776+00:00"
+      "checked_at": "2026-12-19T14:11:22.237776+00:00",
+      "cache_status": "cached"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2312,7 +2313,7 @@
       "drawdown_pct": 10.88,
       "reference": "近一年最高收盤價",
       "spx": 7301.33,
-      "checked_at": "2026-12-19T14:11:22.237776+00:00"
+      "checked_at": "2026-12-19T18:26:24.696357+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2331,7 +2332,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-19T14:11:25.986747+00:00",
+      "checked_at": "2026-12-19T18:26:26.644429+00:00",
       "value": 43.14,
       "date": "2026-12-18",
       "market_breadth": {
@@ -4425,7 +4426,7 @@
           "value": 33.071
         }
       ],
-      "checked_at": "2026-12-19T14:11:22.237776+00:00",
+      "checked_at": "2026-12-19T18:26:24.696357+00:00",
       "dxy": 106.29
     }
   },
