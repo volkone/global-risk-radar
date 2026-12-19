@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T07:55:38.195639+00:00",
-  "record_count": 324,
+  "generated_at": "2026-12-19T14:11:26.193358+00:00",
+  "record_count": 327,
   "revision_count": 355,
   "observations": [
     {
@@ -104,6 +104,24 @@
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
     {
+      "metric_id": "hy",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-17",
+      "value": 3.71,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "metric_id": "ig",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-17",
+      "value": 0.99,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
+    },
+    {
       "metric_id": "indices",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
@@ -156,6 +174,15 @@
       "value": 38267.23,
       "unit": "points",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
+    {
+      "metric_id": "vix",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-17",
+      "value": 20.38,
+      "unit": "index",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
       "metric_id": "breadth",

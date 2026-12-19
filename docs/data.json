@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-19",
-    "checked_at": "2026-12-19T07:55:37.991727+00:00",
+    "checked_at": "2026-12-19T14:11:25.987669+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -200,7 +200,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-18",
-      "checked_at": "2026-12-19T07:55:37.991727+00:00",
+      "checked_at": "2026-12-19T14:11:25.987669+00:00",
       "taiex_pct": 0.4446363115,
       "tse": {
         "up": 600,
@@ -316,16 +316,19 @@
     }
   },
   "source_checks": {
-    "tw_margin": "2026-12-18T13:53:37.288124+00:00",
-    "tw_cash_inst": "2026-12-18T13:53:37.288124+00:00",
+    "tw_margin": "2026-12-19T14:11:22.237776+00:00",
+    "tw_cash_inst": "2026-12-19T14:11:22.237776+00:00",
     "tw_futures": "2026-12-18T13:53:37.288124+00:00"
   },
-  "updated_utc": "2026-12-19T07:55:38.157308+00:00",
+  "updated_utc": "2026-12-19T14:11:26.152248+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 12,
+    "success": 12,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 3,
+      "www.twse.com.tw": 2,
+      "openapi.taifex.com.tw": 1,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -349,15 +352,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 3.89,
-      "date": "2026-12-16",
+      "value": 3.71,
+      "date": "2026-12-17",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "history": [
-        {
-          "date": "2026-08-13",
-          "value": 2.71
-        },
         {
           "date": "2026-08-14",
           "value": 2.67
@@ -713,12 +712,15 @@
         {
           "date": "2026-12-16",
           "value": 3.89
+        },
+        {
+          "date": "2026-12-17",
+          "value": 3.71
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-18T13:53:37.288124+00:00",
-      "change20bp": 42.0,
-      "cache_status": "cached"
+      "checked_at": "2026-12-19T14:11:22.237776+00:00",
+      "change20bp": 19.0
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -727,15 +729,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 1.03,
-      "date": "2026-12-16",
+      "value": 0.99,
+      "date": "2026-12-17",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
       "history": [
-        {
-          "date": "2026-08-13",
-          "value": 0.79
-        },
         {
           "date": "2026-08-14",
           "value": 0.8
@@ -1091,11 +1089,14 @@
         {
           "date": "2026-12-16",
           "value": 1.03
+        },
+        {
+          "date": "2026-12-17",
+          "value": 0.99
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-18T13:53:37.288124+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-19T14:11:22.237776+00:00"
     },
     "vix": {
       "name": "VIX",
@@ -1104,15 +1105,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 23.77,
-      "date": "2026-12-16",
+      "value": 20.38,
+      "date": "2026-12-17",
       "unit": "index",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
       "history": [
-        {
-          "date": "2026-08-13",
-          "value": 14.63
-        },
         {
           "date": "2026-08-14",
           "value": 14.25
@@ -1468,11 +1465,14 @@
         {
           "date": "2026-12-16",
           "value": 23.77
+        },
+        {
+          "date": "2026-12-17",
+          "value": 20.38
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-18T13:53:37.288124+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-19T14:11:22.237776+00:00"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2312,7 +2312,7 @@
       "drawdown_pct": 10.88,
       "reference": "近一年最高收盤價",
       "spx": 7301.33,
-      "checked_at": "2026-12-19T07:55:37.489769+00:00"
+      "checked_at": "2026-12-19T14:11:22.237776+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2331,7 +2331,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-19T07:55:37.990882+00:00",
+      "checked_at": "2026-12-19T14:11:25.986747+00:00",
       "value": 43.14,
       "date": "2026-12-18",
       "market_breadth": {
@@ -2467,7 +2467,7 @@
       "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳",
       "official_sources": {
         "margin": {
-          "checked_at": "2026-12-18T13:53:37.288124+00:00",
+          "checked_at": "2026-12-19T14:11:22.237776+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
           "records": 3,
           "sample_fields": [
@@ -2489,7 +2489,7 @@
           "amount_thousands": 421964389
         }
       },
-      "checked_at": "2026-12-18T13:53:37.288124+00:00",
+      "checked_at": "2026-12-19T14:11:22.237776+00:00",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
       "date": "2026-12-18",
       "value": 421964389000,
@@ -2523,7 +2523,7 @@
       "reason": "法人現貨金額與期貨口數分別顯示",
       "official_sources": {
         "cash_inst": {
-          "checked_at": "2026-12-18T13:53:37.288124+00:00",
+          "checked_at": "2026-12-19T14:11:22.237776+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
           "records": 6,
           "sample_fields": [
@@ -2573,7 +2573,8 @@
           "foreign_tx_net_oi": -104631,
           "contract": "臺股期貨",
           "trader": "外資及陸資",
-          "checked_at": "2026-12-18T13:53:37.288124+00:00"
+          "checked_at": "2026-12-18T13:53:37.288124+00:00",
+          "cache_status": "cached"
         }
       },
       "cash_categories": [
@@ -4424,7 +4425,7 @@
           "value": 33.071
         }
       ],
-      "checked_at": "2026-12-19T07:55:37.489769+00:00",
+      "checked_at": "2026-12-19T14:11:22.237776+00:00",
       "dxy": 106.29
     }
   },
