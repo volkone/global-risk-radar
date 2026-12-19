@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-19",
-    "checked_at": "2026-12-19T02:11:58.665201+00:00",
+    "checked_at": "2026-12-19T07:55:37.991727+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -200,7 +200,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-18",
-      "checked_at": "2026-12-19T02:11:58.665201+00:00",
+      "checked_at": "2026-12-19T07:55:37.991727+00:00",
       "taiex_pct": 0.4446363115,
       "tse": {
         "up": 600,
@@ -320,7 +320,7 @@
     "tw_cash_inst": "2026-12-18T13:53:37.288124+00:00",
     "tw_futures": "2026-12-18T13:53:37.288124+00:00"
   },
-  "updated_utc": "2026-12-19T02:11:58.880564+00:00",
+  "updated_utc": "2026-12-19T07:55:38.157308+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -1943,7 +1943,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 27826.762,
+      "value": 27826.76,
       "date": "2026-12-18",
       "unit": "points",
       "source_url": "https://finance.yahoo.com/quote/%5ENDX/",
@@ -2306,13 +2306,13 @@
         },
         {
           "date": "2026-12-18",
-          "value": 27826.762
+          "value": 27826.76
         }
       ],
       "drawdown_pct": 10.88,
       "reference": "近一年最高收盤價",
       "spx": 7301.33,
-      "checked_at": "2026-12-19T02:11:57.695894+00:00"
+      "checked_at": "2026-12-19T07:55:37.489769+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2331,7 +2331,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-19T02:11:58.663897+00:00",
+      "checked_at": "2026-12-19T07:55:37.990882+00:00",
       "value": 43.14,
       "date": "2026-12-18",
       "market_breadth": {
@@ -4044,7 +4044,12 @@
         }
       },
       "drawdown_pct": 22.85,
-      "reference": "證交所近一年最高收盤價"
+      "reference": "證交所近一年最高收盤價",
+      "yahoo_comparison": {
+        "date": "2026-12-18",
+        "value": 38437.37890625,
+        "status": "ok"
+      }
     },
     "fx": {
       "name": "美元兌新台幣與美元指數",
@@ -4419,8 +4424,8 @@
           "value": 33.071
         }
       ],
-      "checked_at": "2026-12-19T02:11:57.695894+00:00",
-      "dxy": 106.44
+      "checked_at": "2026-12-19T07:55:37.489769+00:00",
+      "dxy": 106.29
     }
   },
   "active_alerts": {

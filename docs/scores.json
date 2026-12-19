@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-19T02:12:01.796492+00:00",
+  "generated_at": "2026-12-19T07:55:40.319720+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.",
   "global": {
@@ -77,7 +77,7 @@
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-19T02:11:58.880564+00:00"
+    "as_of": "2026-12-19T07:55:38.157308+00:00"
   },
   "taiwan": {
     "status": "formal_model_blocked",
