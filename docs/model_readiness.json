@@ -1,7 +1,7 @@
 {
-  "status": "BLOCKED",
+  "status": "PASS",
   "evaluated_for_date": "2026-12-20",
-  "evaluated_at_utc": "2026-12-20T09:42:46.998597+00:00",
+  "evaluated_at_utc": "2026-12-20T13:18:50.680304+00:00",
   "checks": [
     {
       "id": "publication",
@@ -24,9 +24,19 @@
     {
       "id": "authorization",
       "label": "模型版本與證據授權",
-      "passed": false,
+      "passed": true,
       "evidence": "docs/production_model_authorization.json",
-      "detail": "尚無符合 V2 版本、凍結協議與歷史證據雜湊的正式授權。"
+      "authorization_scope": "historical_validation_risk_display_only",
+      "authorization_id": "global-risk-radar-warmstart-v2-historical-display-2026-12-20",
+      "authorization_sha256": "1420e79f4520cfb8f71e53bd3de10d5ccc8dded113718dd4959e71793ff051f6",
+      "authorized_at_utc": "2026-12-20T13:16:50.173436+00:00",
+      "validation_basis": "historical_expanding_window",
+      "independent_validation_passed": false,
+      "source_release_minute_certified": false,
+      "full_model_backtest_authorized": false,
+      "live_trading_authorized": false,
+      "threshold_changes_authorized": false,
+      "detail": "正式 V2 評分展示已依歷史驗證範圍授權；版本、實作及證據雜湊相符。不代表獨立前瞻驗證完成，也不授權交易。"
     },
     {
       "id": "current_forecast",
@@ -57,11 +67,15 @@
       "independent_validation_passed": false
     }
   ],
-  "blockers": [
-    "模型版本與證據授權"
-  ],
+  "blockers": [],
   "source_panel_sha256": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
   "frozen_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
   "forecast_version": "warmstart_v2",
-  "warmstart_protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f"
+  "warmstart_protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
+  "production_scoring_authorized": true,
+  "authorization_scope": "historical_validation_risk_display_only",
+  "authorization_sha256": "1420e79f4520cfb8f71e53bd3de10d5ccc8dded113718dd4959e71793ff051f6",
+  "validation_basis": "historical_expanding_window",
+  "independent_validation_passed": false,
+  "live_trading_authorized": false
 }
