@@ -24,6 +24,12 @@ jobs:
           python-version: '3.11'
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
+      # Source commits may precede the next generated Pages snapshot.
+      # Rebuild only from retained data; no external collector or schedule.
+      - name: Rebuild and validate the local V2 gate publication bundle
+        run: |
+          python scripts/scores.py
+          python scripts/verify_research_deploy.py
       - name: Browser smoke test and JSON consistency
         run: node scripts/test_p203_browser.cjs
       - uses: actions/upload-artifact@v4
