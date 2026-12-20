@@ -100,7 +100,10 @@ def main():
             'Keep numeric version evidence aligned with the frozen PIT panel and archived vintages',
             'Complete independent forward validation and bind the resulting evidence to formal authorization',
             'Keep existing forward capture schedule and immutable forecasts; do not backfill retrospective predictions'],
-        'formal_backtest_authorized':False,'production_scoring_authorized':False,'live_trading_authorized':False}
+        'formal_backtest_authorized':False,
+        'production_scoring_authorized':ready.get('production_scoring_authorized') is True,
+        'authorization_scope':ready.get('authorization_scope'),
+        'independent_validation_passed':False,'live_trading_authorized':False}
     out=D/'p2_04_evidence_audit.json'
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'status':report['status'],'publication':publication['status'],'fred':fred['status'],'taifex':tx['status'],'gate':ready['status'],'forward':v2.get('status'),'forward_version':v2.get('version')},ensure_ascii=False))

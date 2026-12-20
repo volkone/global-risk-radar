@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "authorization_id": "global-risk-radar-warmstart-v2-historical-display-2026-12-20",
+  "authorized_at_utc": "2026-12-20T13:16:50.173436+00:00",
+  "authorization_source": "Project owner explicitly instructed execution of item 2 (正式模型版本與證據授權) after approving the scoped historical-evidence route. This is internal project authorization, not third-party certification.",
+  "source_baseline_commit": "57e92d82f0746c329ee042d6d7d409f3f4b33167",
+  "production_scoring_authorized": true,
+  "authorization_scope": "historical_validation_risk_display_only",
+  "validation_basis": "historical_expanding_window",
+  "independent_validation_passed": false,
+  "source_release_minute_certified": false,
+  "full_model_backtest_authorized": false,
+  "live_trading_authorized": false,
+  "threshold_changes_authorized": false,
+  "forecast_version": "warmstart_v2",
+  "source_panel_sha256": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
+  "frozen_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
+  "warmstart_protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
+  "implementation_sha256": {
+    "scripts/model_gate.py": "7923dc146636232713f3e4a275dd2081c6358635e7f1a9bd541fec49f87e4b3a",
+    "scripts/v2_forecast_gate.py": "846043bd28600e591630a2635859488a9e4a4fa03c838be8e8c3bdfa3afda18c",
+    "scripts/warmstart_forward.py": "cbe67d03f2da1aad0c7acabf95de72346d3c849c3b74d4423b71b8bb9c84681d",
+    "scripts/phase5_forward_capture.py": "1c5b2a2fb80a5a07ae6c53cee63e2cd8e5f4c8f72bac51d5a2aa1eb3e236d6ff",
+    "scripts/phase5_forward_ledger.py": "12d8ffc88a409db1994e414d91e705f94c79bc7618031f8966d2ad3024af09d7",
+    "scripts/dashboard_scores.py": "6ebe57084a8b1a1d6a4155267dc6f71556e4401d0580d04804fbefee1b06a8f1",
+    "scripts/taiwan_crash_watch.py": "b7c6d55c9f02b323b244db9f7cc5d2d911d5f537a03d6db6c8193dff997eb493",
+    "scripts/build_official_calendar.py": "4c8062f3e64778c7f4ef70e82e86227a2efedf93d9bbf24a8b62807027d5cce5",
+    "scripts/validate_historical_model.py": "db2442a3768ddcce8cf55da1572f38c35579475ec01d230590c85458eed22e78"
+  },
+  "evidence_sha256": {
+    "docs/pit_publication_evidence_scope.json": "c4c33ad93371513edce02c295a8e12767fd167276f91c08079c1d31b050bf77e",
+    "docs/alfred_vintage_interval_verification.json": "3de108bcc460c80be455ba468286f943f40475bdb0d6e0389a0d8c80ad2813b4",
+    "docs/taifex_prebacktest_gate.json": "382c87f3b701f4e79e5ee1388fec8220749fa4bac85ecdda8fe522a0ea6b8be4",
+    "docs/historical_model_validation.json": "42bd48460c77f9a7a5f6d8a50a4305b371853be7e12e09726b1da5759975d75b"
+  },
+  "frozen_artifact_sha256": {
+    "storage/phase4_publication_aware_panel.json": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
+    "storage/phase3_fred_pit_vintages.json": "7cb9c5dd9595d51f79cad339127432cea9d59fcdcf9bc873995f55c2c576337d",
+    "scripts/backtest_phase2_research.py": "20e8736b9793b4e0b7c0610ce777217d2c16ffb27823bd392ee323556a1dca4a",
+    "scripts/audit_phase3_robustness.py": "fc6a5cfa01e1a144648e99ec83ab03cecd8ba368b92bbe1ecf24a2c840822e0d",
+    "scripts/audit_phase4_publication_timing.py": "898bd6f5bd7110b450cf5fa112651bacf9552a092b5efad9eead1c91276fc98e"
+  },
+  "approved_excluded_txf_dates": [
+    "2023-11-13"
+  ],
+  "historical_evidence": {
+    "historical_sessions_in_validation": 717,
+    "frozen_reference_panel_sessions": 718,
+    "official_txf_records_in_scope": 717,
+    "public_notice_months_verified": 36,
+    "public_notice_count": 2725,
+    "alfred_panel_values_verified": 4218,
+    "excluded_unused_alfred_versions": [
+      {
+        "factor": "hy",
+        "observation_date": "2023-11-13",
+        "bootstrap_effective_date": "2024-01-15",
+        "saved_value": 4.03
+      },
+      {
+        "factor": "ig",
+        "observation_date": "2023-11-13",
+        "bootstrap_effective_date": "2024-01-15",
+        "saved_value": 1.25
+      }
+    ],
+    "pit_replay_positions": 4308,
+    "pit_replay_mismatches_after_exclusion": 0,
+    "historical_report_recomputed_byte_identical": true,
+    "acceptance_rule": "30 mature historical windows per horizon and alert precision above the historical event base rate in each horizon.",
+    "horizons": {
+      "5d": {
+        "all_historical_windows": {
+          "n": 528,
+          "alert_n": 185,
+          "event_n": 90,
+          "alert_event_n": 46,
+          "precision": 0.2486,
+          "base_rate": 0.1705,
+          "precision_minus_base": 0.0782
+        },
+        "nonoverlapping_historical_windows": {
+          "n": 88,
+          "alert_n": 28,
+          "event_n": 14,
+          "alert_event_n": 9,
+          "precision": 0.3214,
+          "base_rate": 0.1591,
+          "precision_minus_base": 0.1623
+        }
+      },
+      "20d": {
+        "all_historical_windows": {
+          "n": 513,
+          "alert_n": 180,
+          "event_n": 109,
+          "alert_event_n": 67,
+          "precision": 0.3722,
+          "base_rate": 0.2125,
+          "precision_minus_base": 0.1597
+        },
+        "nonoverlapping_historical_windows": {
+          "n": 25,
+          "alert_n": 9,
+          "event_n": 5,
+          "alert_event_n": 3,
+          "precision": 0.3333,
+          "base_rate": 0.2,
+          "precision_minus_base": 0.1333
+        }
+      }
+    },
+    "limitations": "Historical dates were previously examined. Forward windows may overlap; disjoint results and horizon-length block bootstrap are shown alongside the point estimates. This is retrospective evidence."
+  },
+  "frozen_scoring_rules": {
+    "factor_weights": "Fixed equal weights across available factors, minimum 5 of 6",
+    "lookback_sessions": 20,
+    "lag_sessions": 2,
+    "minimum_factors": 5,
+    "threshold": 63.91871,
+    "warning_events_pct_by_horizon": {
+      "5": -3.0,
+      "20": -5.0
+    }
+  },
+  "approval_checkpoint_not_a_permanent_forecast": {
+    "evaluated_at_utc": "2026-12-20T13:16:50.173436+00:00",
+    "forecast_session": "2026-12-18",
+    "target_session": "2026-12-21",
+    "forecast_sha256": "e503415ac3ffefdbe804181a5c708ea0c7f682c6f5cc7eb68c1ad1113da4e1f2",
+    "inputs_sha256": "bcd8b9dc418e7aed8f39b9c1ab49842ec6ed20f870195af0525c3b66e5650434",
+    "current_v2_score": 85.84467,
+    "forecast_created_at_utc": "2026-12-18T13:53:31.431989+00:00",
+    "valid_until_taipei": "2026-12-21T14:15:00+08:00",
+    "v2_predictions": 6,
+    "matured_nonoverlapping_at_approval": {
+      "20d": 0,
+      "5d": 1
+    },
+    "required_for_independent_review_per_horizon": 30
+  },
+  "scope_and_limits": [
+    "Authorizes only the display of the evidence-gated Taiwan V2 risk score in the existing radar, when all five runtime checks pass.",
+    "Does not convert historical reconstruction or previously issued records into formally authorized forecasts retroactively. A real, timely V2 forecast with its own input evidence is required on every display.",
+    "Historic evidence uses the agreed numeric vintage/date scope, excluding 2023-11-13 from official TXF certification and historical rolling validation and two unused ALFRED bootstrap entries. The original frozen reference panel and research cohort remain intact.",
+    "The expanding historical folds used earlier features and fold-specific calibration. Historical periods have been previously examined; overlapping windows and 25 nonoverlapping 20-day cases are not independent prospective confirmation.",
+    "The 5-day and 20-day independent prospective review remains pending, separately counted with a floor of 30 mature nonoverlapping samples per horizon. No historical sample is counted as independently issued.",
+    "No release-minute certification, independent performance guarantee, full executable trading backtest, threshold/weight change, automatic execution, or trading authorization. The score is not a probability of a decline.",
+    "A changed core implementation, bound historical evidence, model protocol or panel requires new scope verification/authorization. An expired, missing, or unaudited V2 forecast withholds the formal score regardless of authorization.",
+    "The authorization is prospective from authorized_at_utc and revocable by removing or invalidating the manifest. The frozen research declarations and immutable forecasts/outcomes are not changed."
+  ]
+}

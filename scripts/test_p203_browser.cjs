@@ -292,6 +292,24 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     assert.equal(await page.locator('#taiwan-score').textContent(),(dashboard.taiwan.latest_research?.score?.toFixed(1)??'—'));
     if(readiness.status==='BLOCKED')assert.equal(await page.locator('#formal-score').textContent(),'尚未符合條件');
     const v2Proof=readiness.checks.find(c=>c.id==='current_forecast');
+    const authProof=readiness.checks.find(c=>c.id==='authorization');
+    const scope='historical_validation_risk_display_only';
+    assert.equal(readiness.production_scoring_authorized,authProof.passed);
+    assert.equal(readiness.independent_validation_passed,false);
+    assert.equal(readiness.live_trading_authorized,false);
+    assert.equal(dashboard.taiwan.formal_scoring_authorized,authProof.passed);
+    assert.equal(dashboard.taiwan.independent_validation_passed,false);
+    assert.equal(dashboard.taiwan.live_trading_authorized,false);
+    if(authProof.passed){
+      const raw=site?await (await page.request.get(new URL('production_model_authorization.json',site).href)).body():
+        fs.readFileSync(path.join(DOCS,'production_model_authorization.json'));
+      const manifest=JSON.parse(raw);
+      assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),authProof.authorization_sha256);
+      assert.equal(manifest.authorization_scope,scope);
+      assert.equal(manifest.independent_validation_passed,false);
+      assert.equal(manifest.live_trading_authorized,false);
+      assert.equal(await page.locator('#gate-checks a[href="production_model_authorization.json"]').count(),1);
+    }
     const v2Check=page.locator('#gate-checks [data-check-id="current_forecast"]');
     assert.equal(v2Proof.forecast_version,'warmstart_v2');
     assert.equal(dashboard.taiwan.quality_gate.warmstart_protocol_sha256,readiness.warmstart_protocol_sha256);
@@ -307,6 +325,14 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       if(Date.now()<Date.parse(v2Proof.valid_until_taipei)){
         const value=await v2Check.innerText();
         assert(value.includes('通過')&&value.includes(v2Row.date)&&value.includes(v2Row.next_session)&&value.includes('實際留存'));
+        if(readiness.status==='PASS'){
+          assert(authProof.passed);
+          assert.equal(await page.locator('#formal-score').textContent(),v2Row.score.toFixed(1));
+          assert((await page.locator('#risk-gate').textContent()).includes('PASS（歷史驗證授權）'));
+          assert((await page.locator('#formal-reason').textContent()).includes('獨立前瞻驗證未完成'));
+          assert.equal((await page.locator('#formal-score').getAttribute('class')||'').includes('risk-number'),
+            v2Row.score>=dashboard.taiwan.research_threshold);
+        }
       }else assert((await v2Check.innerText()).includes('待更新'));
     }else assert((await v2Check.innerText()).includes('待完成'));
     await page.selectOption('#risk-series','global_archive');
@@ -395,11 +421,32 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       g.status='PASS';g.blockers=[];
       g.evaluated_at_utc=new Date(issued+1000).toISOString();
       g.checks.forEach(c=>c.passed=true);
+      const authHash='a'.repeat(64), basis='historical_expanding_window';
+      Object.assign(g,{production_scoring_authorized:true,authorization_scope:scope,
+        authorization_sha256:authHash,validation_basis:basis,independent_validation_passed:false,
+        live_trading_authorized:false});
+      Object.assign(g.checks.find(c=>c.id==='authorization'),{authorization_scope:scope,
+        authorization_sha256:authHash,authorized_at_utc:new Date(issued+500).toISOString(),
+        validation_basis:basis,independent_validation_passed:false,source_release_minute_certified:false,
+        full_model_backtest_authorized:false,live_trading_authorized:false,threshold_changes_authorized:false});
       hypothetical.formal_model_status='PASS';
-      Object.assign(hypothetical.taiwan,{status:'validated',formal_model_validated:true,
+      Object.assign(hypothetical.taiwan,{status:'authorized_scoped_historical',formal_model_validated:true,
         score:v2Row.score,as_of:v2Row.date,reason:'',formal_target_session:v2Row.next_session,
-        formal_forecast_sha256:v2Row.forecast_sha256,components:v2Row.components});
+        formal_forecast_sha256:v2Row.forecast_sha256,components:v2Row.components,
+        formal_scoring_authorized:true,formal_scoring_scope:scope,formal_authorization_sha256:authHash,
+        formal_validation_basis:basis,independent_validation_passed:false,live_trading_authorized:false});
       await testPage.clock.setFixedTime(new Date(issued+2000));
+      await testPage.route('**/risk_dashboard.json?*',route=>route.fulfill({status:200,json:hypothetical}));
+      await testPage.clock.fastForward(61000);
+      await testPage.waitForFunction(score=>document.getElementById('formal-score').textContent===score,v2Row.score.toFixed(1));
+      const overbroad=structuredClone(hypothetical);
+      overbroad.taiwan.formal_scoring_scope='unrestricted';
+      await testPage.unroute('**/risk_dashboard.json?*');
+      await testPage.route('**/risk_dashboard.json?*',route=>route.fulfill({status:200,json:overbroad}));
+      await testPage.clock.fastForward(61000);
+      await testPage.waitForFunction(()=>document.querySelector('#gate-checks [data-check-id="authorization"]')?.textContent.includes('範圍不符'));
+      assert.equal(await testPage.locator('#formal-score').textContent(),'尚未符合條件');
+      await testPage.unroute('**/risk_dashboard.json?*');
       await testPage.route('**/risk_dashboard.json?*',route=>route.fulfill({status:200,json:hypothetical}));
       await testPage.clock.fastForward(61000);
       await testPage.waitForFunction(score=>document.getElementById('formal-score').textContent===score,v2Row.score.toFixed(1));
@@ -451,6 +498,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       assert.equal(await pm.locator('strong.premarket-triggered').count(),0);
     }
     assert.deepEqual(errors,[],'JS exceptions after recovery');
-    console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,blocked:true,premarket_independent:true,us_breadth_checks:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
+    console.log(JSON.stringify({status:'PASS',research_json_checks:true,legacy_dashboard:true,controls:true,
+      formal_gate:readiness.status,scoped_authorization:authProof.passed,formal_restrictions_verified:true,
+      premarket_independent:true,us_breadth_checks:true,js_errors:errors,failed_requests:failed,screenshot:'p203_browser_acceptance.png'}));
   }finally{if(browser)await browser.close();server?.kill('SIGTERM');}
 })().catch(e=>{console.error(e);process.exitCode=1;});

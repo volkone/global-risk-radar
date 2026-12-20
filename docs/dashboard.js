@@ -19,12 +19,14 @@
   }
   function clearScores(){
     el('taiwan-score').classList.remove('risk-number');
+    el('formal-score').classList.remove('risk-number');
     data=null;
     for(const id of ['global-score','taiwan-score','formal-score'])el(id).textContent='—';
     for(const id of ['global-score-info','global-score-date','taiwan-score-info','taiwan-score-date',
       'formal-reason','gate-checks','risk-chart','risk-chart-note','risk-factors','risk-limitations','risk-date'])el(id).replaceChildren();
     for(const id of ['risk-series','risk-range','risk-date'])el(id).disabled=true;
     el('risk-gate').textContent='正式模型狀態無法確認';
+    el('risk-gate').classList.add('warn');
     el('risk-count').textContent='評分資料不可用';
   }
   function factors(list){return '<table><thead><tr><th>風險因子</th><th>強度 / 100</th><th>貢獻分數</th><th>有效權重</th></tr></thead><tbody>'+list.map(c=>'<tr><td>'+esc(c.label||names[c.metric]||c.metric)+(c.metric==='breadth'&&c.eligible&&Number.isFinite(c.raw_value)?'<div class="muted small">'+esc(c.raw_value.toFixed(2)+'%｜'+(c.observed_date||'')+'｜'+(c.source||''))+'</div>':'')+(c.eligible?'':'<div class="muted small">'+esc(c.reason==='signal_not_yet_calibrated'?'尚未校準':c.reason==='quality_gate_not_passed'?'品質門檻未通過':c.reason)+'</div>')+'</td><td>'+num(c.signal)+'</td><td>'+num(c.contribution)+'</td><td>'+(c.eligible?num(c.effective_weight!=null?c.effective_weight*100:c.weight/data.global.coverage)+'%':'—')+'</td></tr>').join('')+'</tbody></table>';}
@@ -127,6 +129,7 @@
     }
     const gate=data.taiwan.quality_gate;
     const proof=gate?.checks?.find(c=>c.id==='current_forecast');
+    const auth=gate?.checks?.find(c=>c.id==='authorization');
     const now=Date.now(), published=Date.parse(gate?.evaluated_at_utc);
     const issued=Date.parse(proof?.created_at_utc), deadline=Date.parse(proof?.capture_deadline_taipei),
       expiry=Date.parse(proof?.valid_until_taipei);
@@ -146,27 +149,48 @@
     // until the next official close-report cutoff; never roll dates forward.
     const current=!!row&&issued<deadline&&issued<=published&&published<=now&&now<expiry&&deadline<expiry;
     const ids=['publication','calendar','validation','authorization','current_forecast'];
-    const formal=current&&data.formal_model_status==='PASS'&&gate.status==='PASS'&&gate.checks?.length===ids.length&&
+    const scope='historical_validation_risk_display_only';
+    const authorized=auth?.passed===true&&auth.authorization_scope===scope&&
+      gate.production_scoring_authorized===true&&gate.authorization_scope===scope&&
+      gate.validation_basis==='historical_expanding_window'&&auth.validation_basis===gate.validation_basis&&
+      sha256(auth.authorization_sha256)&&gate.authorization_sha256===auth.authorization_sha256&&
+      data.taiwan.formal_scoring_authorized===true&&data.taiwan.formal_scoring_scope===scope&&
+      data.taiwan.formal_authorization_sha256===auth.authorization_sha256&&
+      data.taiwan.formal_validation_basis===gate.validation_basis&&Date.parse(auth.authorized_at_utc)<=published&&
+      published<=now&&auth.independent_validation_passed===false&&
+      auth.live_trading_authorized===false&&auth.source_release_minute_certified===false&&
+      auth.full_model_backtest_authorized===false&&auth.threshold_changes_authorized===false&&
+      gate.independent_validation_passed===false&&gate.live_trading_authorized===false&&
+      data.taiwan.independent_validation_passed===false&&data.taiwan.live_trading_authorized===false;
+    const formal=current&&authorized&&data.formal_model_status==='PASS'&&gate.status==='PASS'&&gate.checks?.length===ids.length&&
       ids.every(id=>gate.checks.some(c=>c.id===id&&c.passed===true))&&
       data.taiwan.formal_model_validated===true&&data.taiwan.as_of===row.date&&
       data.taiwan.formal_target_session===row.next_session&&data.taiwan.formal_forecast_sha256===row.forecast_sha256&&
       data.taiwan.score===row.score;
-    el('risk-gate').textContent='正式模型 '+(formal?'PASS':data.formal_model_status==='BLOCKED'?'BLOCKED':'資料待更新');
+    el('risk-gate').textContent='正式模型 '+(formal?'PASS（歷史驗證授權）':data.formal_model_status==='BLOCKED'?'BLOCKED':'資料待更新');
+    el('risk-gate').classList.toggle('warn',!formal);
     el('formal-score').textContent=formal?num(data.taiwan.score):'尚未符合條件';
-    el('formal-reason').textContent=formal?'預測資料日 '+row.date+'｜目標交易日 '+row.next_session:
-      (data.taiwan.reason||'正式分數待更新')+'｜最近關卡日期 '+(gate?.evaluated_for_date||'未知');
+    const formalAlert=formal&&validScore(data.taiwan.research_threshold)&&data.taiwan.score>=data.taiwan.research_threshold;
+    el('formal-score').classList.toggle('risk-number',!!formalAlert);
+    el('formal-reason').textContent=formal?'預測資料日 '+row.date+'｜目標交易日 '+row.next_session+
+      '｜歷史驗證授權，獨立前瞻驗證未完成；非下跌機率或交易訊號。'+
+      (formalAlert?' 達歷史研究警戒門檻 '+num(data.taiwan.research_threshold)+'，留意市場風險。':''):
+      (authorized?'限定授權有效，尚待本次合格 V2 分數。':'尚未核對有效限定授權。')+
+      (data.taiwan.reason?'｜'+data.taiwan.reason:'')+'｜最近關卡日期 '+(gate?.evaluated_for_date||'未知');
     const gateDetails=c=>{
+      if(c.id==='authorization'&&c.passed&&!authorized)return '限定授權證據未同步或範圍不符，暫不顯示正式分數。';
       if(c.id!=='current_forecast')return c.detail||'';
       if(current)return '資料日 '+row.date+'｜目標交易日 '+row.next_session+'｜實際留存 '+localTime(row.created_at_utc)+
-        '｜有效至 '+localTime(proof.valid_until_taipei)+'（台北）｜'+row.valid_factors+'/6 因子；僅通過資料驗證，非正式模型授權。';
+        '｜有效至 '+localTime(proof.valid_until_taipei)+'（台北）｜'+row.valid_factors+'/6 因子；本項僅核對預測資料，授權另列。';
       return c.passed?'上次預測已到期或新版證據未同步；等待本次有效 V2 預測。':
         [c.forecast_session?'資料日 '+c.forecast_session:'',c.next_session?'目標交易日 '+c.next_session:'',c.detail].filter(Boolean).join('｜');
     };
     el('gate-checks').innerHTML='<ul>'+ (gate?.checks||[]).map(c=>{
-      const pass=c.id==='current_forecast'?current:c.passed===true, detail=gateDetails(c);
+      const pass=c.id==='current_forecast'?current:c.id==='authorization'?authorized:c.passed===true, detail=gateDetails(c);
       return '<li class="'+(pass?'':'warn')+'" data-check-id="'+esc(c.id)+'">'+esc(c.label)+'：'+(pass?'通過':c.id==='current_forecast'&&c.passed?'待更新':'待完成')+
         (detail?'<div class="small muted">'+esc(detail)+'</div>':'')+'</li>';
-    }).join('')+'</ul><a href="model_readiness.json">查看品質關卡報告</a>';
+    }).join('')+'</ul><a href="model_readiness.json">查看品質關卡報告</a>'+
+      (authorized?' · <a href="production_model_authorization.json">正式評分限定授權與證據</a>':'');
 
     el('risk-count').textContent=data.historical_sessions+' 個交易日已整合 · '+data.valid_historical_scores+' 筆歷史研究分數';
     el('risk-limitations').innerHTML=data.limitations.map(s=>'<li>'+esc(s)+'</li>').join('');

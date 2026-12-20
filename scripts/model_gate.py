@@ -7,6 +7,29 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE_EVIDENCE = 'docs/pit_publication_evidence_scope.json'
+AUTHORIZATION = 'docs/production_model_authorization.json'
+AUTHORIZATION_SCOPE = 'historical_validation_risk_display_only'
+# Bind the authorized model to the actual scoring, evidence, and calendar
+# implementation. The dynamic forecast ledger/calendar data must still be
+# checked on every run; dashboard styling and unrelated collectors can change.
+IMPLEMENTATION = (
+    'scripts/model_gate.py',
+    'scripts/v2_forecast_gate.py',
+    'scripts/warmstart_forward.py',
+    'scripts/phase5_forward_capture.py',
+    'scripts/phase5_forward_ledger.py',
+    'scripts/dashboard_scores.py',
+    'scripts/taiwan_crash_watch.py',
+    'scripts/build_official_calendar.py',
+    'scripts/validate_historical_model.py',
+)
+AUTHORIZATION_LIMITS = (
+    'independent_validation_passed',
+    'source_release_minute_certified',
+    'full_model_backtest_authorized',
+    'live_trading_authorized',
+    'threshold_changes_authorized',
+)
 PANEL = 'storage/phase4_publication_aware_panel.json'
 VINTAGES = 'storage/phase3_fred_pit_vintages.json'
 FACTORS = {'fx', 'hy', 'ig', 'vix', 'us10y', 'nfci'}
@@ -64,6 +87,58 @@ def historical_horizon_passed(metrics):
             and hits * n > events * alerts)
 
 
+def implementation_hashes(root):
+    try:
+        return {p:hashlib.sha256((Path(root)/p).read_bytes()).hexdigest() for p in IMPLEMENTATION}
+    except OSError:
+        return {}
+
+
+def authorization_check(root, panel_hash, protocol_hash, v2_check, hashes, now):
+    """Read a separately approved, narrowly scoped manifest; never create one."""
+    auth, digest = read(root, AUTHORIZATION)
+    v2_hash = v2_check['protocol_sha256']
+    implementation = implementation_hashes(root)
+    evidence_hashes = auth.get('evidence_sha256')
+    approved = auth.get('authorized_at_utc')
+    try:
+        stamp = dt.datetime.fromisoformat(approved)
+        clock_ok = stamp.utcoffset() == dt.timedelta(0) and stamp <= now
+    except (ValueError, TypeError, OverflowError):
+        clock_ok = False
+    authorized = (
+        bool(digest) and auth.get('schema_version') == 2
+        and auth.get('production_scoring_authorized') is True
+        and auth.get('authorization_scope') == AUTHORIZATION_SCOPE
+        and auth.get('validation_basis') == 'historical_expanding_window'
+        and isinstance(auth.get('authorization_id'),str) and bool(auth['authorization_id'].strip())
+        and clock_ok
+        and all(auth.get(key) is False for key in AUTHORIZATION_LIMITS)
+        and auth.get('approved_excluded_txf_dates') == ['2023-11-13']
+        and auth.get('source_panel_sha256') == panel_hash
+        and auth.get('frozen_protocol_sha256') == protocol_hash
+        and bool(v2_hash)
+        and auth.get('forecast_version') == v2_check['forecast_version']
+        and auth.get('warmstart_protocol_sha256') == v2_hash
+        and isinstance(evidence_hashes, dict)
+        and all(v and evidence_hashes.get(p) == v for p,v in hashes.items())
+        and bool(implementation) and auth.get('implementation_sha256') == implementation
+    )
+    return {
+        'id':'authorization','label':LABELS['authorization'],'passed':bool(authorized),
+        'evidence':AUTHORIZATION,
+        'authorization_scope':AUTHORIZATION_SCOPE if authorized else None,
+        'authorization_id':auth['authorization_id'] if authorized else None,
+        'authorization_sha256':digest if authorized else None,
+        'authorized_at_utc':approved if authorized else None,
+        'validation_basis':'historical_expanding_window' if authorized else None,
+        **{key:False for key in AUTHORIZATION_LIMITS},
+        'detail':('正式 V2 評分展示已依歷史驗證範圍授權；版本、實作及證據雜湊相符。'
+                  '不代表獨立前瞻驗證完成，也不授權交易。' if authorized else
+                  '尚無符合 V2 版本、實作、歷史證據雜湊與限定範圍的有效正式評分授權。'),
+    }
+
+
 def evaluate_gate_with_audit(root, panel_hash, protocol_hash, *, now=None):
     """One read-only evaluation supplying both the gate and its audited V2 rows."""
     from v2_forecast_gate import audit_v2
@@ -96,26 +171,19 @@ def evaluate_gate_with_audit(root, panel_hash, protocol_hash, *, now=None):
                   and all(historical_horizon_passed(obj.get('horizons', {}).get(h, {}).get('metrics', {}))
                           for h in ('5d', '20d')))
         checks.append({'id':key,'label':LABELS[key],'passed':bool(ok),'evidence':path})
-    auth, _ = read(root, 'docs/production_model_authorization.json')
-    v2_hash = v2.check['protocol_sha256']
-    evidence_hashes = auth.get('evidence_sha256')
-    authorized = (auth.get('production_scoring_authorized') is True
-                  and auth.get('source_panel_sha256') == panel_hash
-                  and auth.get('frozen_protocol_sha256') == protocol_hash
-                  and bool(v2_hash)
-                  and auth.get('forecast_version') == v2.check['forecast_version']
-                  and auth.get('warmstart_protocol_sha256') == v2_hash
-                  and isinstance(evidence_hashes, dict)
-                  and all(v and evidence_hashes.get(p) == v for p,v in hashes.items()))
-    checks.append({'id':'authorization','label':LABELS['authorization'],'passed':bool(authorized),
-                   'evidence':'docs/production_model_authorization.json',
-                   'detail': '已核對正式 V2 版本及歷史證據授權。' if authorized else '尚無符合 V2 版本、凍結協議與歷史證據雜湊的正式授權。'})
+    auth = authorization_check(root, panel_hash, protocol_hash, v2.check, hashes, now)
+    checks.append(auth)
     checks.append(v2.check)
     gate = {'status':'PASS' if all(c['passed'] for c in checks) else 'BLOCKED',
             'evaluated_for_date':today,'evaluated_at_utc':now.isoformat(),'checks':checks,
             'blockers':[c['label'] for c in checks if not c['passed']],
             'source_panel_sha256':panel_hash,'frozen_protocol_sha256':protocol_hash,
-            'forecast_version':v2.check['forecast_version'],'warmstart_protocol_sha256':v2_hash}
+            'forecast_version':v2.check['forecast_version'],'warmstart_protocol_sha256':v2.check['protocol_sha256'],
+            'production_scoring_authorized':auth['passed'],
+            'authorization_scope':auth['authorization_scope'],
+            'authorization_sha256':auth['authorization_sha256'],
+            'validation_basis':auth['validation_basis'],
+            'independent_validation_passed':False,'live_trading_authorized':False}
     return gate, v2
 
 

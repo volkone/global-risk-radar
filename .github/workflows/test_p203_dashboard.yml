@@ -26,4 +26,8 @@ jobs:
           node --check docs/dashboard.js
           node --check docs/p203_research.js
       - name: Validate JSON contracts, displayed values and dashboard isolation
-        run: python scripts/test_p203_dashboard_integration.py
+        # Source commits precede the generated snapshot. Rebuild from the
+        # retained data rather than treating the previous gate as current.
+        run: |
+          python scripts/scores.py
+          python scripts/test_p203_dashboard_integration.py

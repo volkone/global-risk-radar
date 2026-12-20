@@ -16,6 +16,9 @@
         getRadarData('p2_02_failure_and_multiplicity.json'),getRadarData('p2_03_uptrend_early_warning_research.json')
       ]);
       const blocked=readiness.status!=='PASS';
+      const authorized=readiness.production_scoring_authorized===true&&
+        readiness.authorization_scope==='historical_validation_risk_display_only'&&
+        readiness.checks?.some(c=>c.id==='authorization'&&c.passed===true);
       const gates=(readiness.checks||[]).map(c=>'<li>'+esc(c.label)+'：'+(c.passed?'已通過':'未通過')+'</li>').join('');
       const wf=table(['滾動測試','5 日命中率','20 日命中率'],[0,1,2].map(i=>row('第 '+(i+1)+' 段',pct(extended.holdout['5d'].walk_forward_folds[i].metrics.precision),pct(extended.holdout['20d'].walk_forward_folds[i].metrics.precision))).join('')+
         row('合併',pct(extended.holdout['5d'].walk_forward_aggregate.precision),pct(extended.holdout['20d'].walk_forward_aggregate.precision)));
@@ -31,7 +34,9 @@
         row('警示命中率',pct(uptrend.results['5d'].aggregate.precision),pct(uptrend.results['20d'].aggregate.precision))+
         row('市場事件基準率',pct(uptrend.results['5d'].aggregate.base_rate),pct(uptrend.results['20d'].aggregate.base_rate))+
         row('兩期間校正 p 值',fixed(uptrend.results['5d'].bonferroni_two_horizons_p),fixed(uptrend.results['20d'].bonferroni_two_horizons_p)));
-      root.innerHTML='<p class="warn"><strong>研究版｜不可作為交易訊號</strong>。正式品質關卡：'+esc(readiness.status)+'。'+(blocked?'尚未取得正式模型授權，研究分數與門檻不得當作當日預警。':'請另行確認正式授權與當日資料。')+'</p>'+
+      root.innerHTML='<p class="warn"><strong>研究版｜不可作為交易訊號</strong>。正式品質關卡：'+esc(readiness.status)+'。'+
+        (authorized?(blocked?'歷史驗證限定授權有效，但本次正式分數尚未符合全部品質條件。':'正式評分已依歷史驗證限定授權；獨立前瞻驗證仍未完成。'):
+        '尚未取得有效的正式評分限定授權；研究分數與門檻不得當作當日正式預警。')+'</p>'+
         '<details open><summary>正式資料與模型品質關卡</summary><ul>'+gates+'</ul></details>'+
         '<h3>Walk-Forward 樣本外穩定性</h3>'+wf+
         '<p class="small muted">依歷史區段逐次評估；同一段歷史已被研究過，不能視為全新、未接觸的獨立確認樣本。</p>'+

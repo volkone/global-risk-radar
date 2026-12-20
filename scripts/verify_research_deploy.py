@@ -181,6 +181,20 @@ def main():
             dashboard["formal_model_status"] == readiness["status"], "formal gate mismatch")
     formal=official_v2_score(readiness,warm_rows)
     taiwan=dashboard["taiwan"]
+    auth=next(c for c in readiness["checks"] if c["id"]=="authorization")
+    require(taiwan["formal_scoring_authorized"] is auth["passed"] is readiness["production_scoring_authorized"]
+            and taiwan["formal_authorization_sha256"]==auth["authorization_sha256"]==readiness["authorization_sha256"]
+            and taiwan["formal_scoring_scope"]==auth["authorization_scope"]==readiness["authorization_scope"]
+            and taiwan["formal_validation_basis"]==auth["validation_basis"]==readiness["validation_basis"]
+            and taiwan["independent_validation_passed"] is readiness["independent_validation_passed"] is False
+            and taiwan["live_trading_authorized"] is readiness["live_trading_authorized"] is False,
+            "scoped risk-display authorization is not separate from independent validation/trading")
+    if auth["passed"]:
+        from model_gate import AUTHORIZATION_SCOPE, AUTHORIZATION, AUTHORIZATION_LIMITS
+        require(auth["authorization_scope"]==AUTHORIZATION_SCOPE
+                and auth["authorization_sha256"]==hashlib.sha256((ROOT/AUTHORIZATION).read_bytes()).hexdigest()
+                and all(auth[key] is False for key in AUTHORIZATION_LIMITS),
+                "authorization manifest or limits are inconsistent")
     require(taiwan["formal_model_validated"] is bool(formal)
             and taiwan["score"]==(formal["score"] if formal else None)
             and taiwan["as_of"]==(formal["date"] if formal else None)
@@ -191,6 +205,10 @@ def main():
     print("V2_GATE",v2.check["reason_code"],v2.check.get("forecast_session"),
           "target",v2.check.get("next_session"),"passed",v2.check["passed"],
           "formal",readiness["status"])
+    print("SCOPED_AUTHORIZATION",auth["passed"],auth["authorization_scope"],
+          "independent_validation",readiness["independent_validation_passed"],
+          "live_trading",readiness["live_trading_authorized"],
+          "formal_score",taiwan["score"])
     require(all(type(health[key]) is int and health[key] >= 0 for key in ("snapshots", "predictions", "outcomes")),
             "invalid forward collection counters")
     print(f"Research bundle PASS: Taiwan {valid}/{len(rows)}, global "

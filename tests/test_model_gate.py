@@ -13,7 +13,9 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from model_gate import evaluate_gate, evaluate_gate_with_audit, EVIDENCE, PANEL as PANEL_KEY, VINTAGES, SCOPE_EVIDENCE
+from model_gate import (evaluate_gate, evaluate_gate_with_audit, EVIDENCE, PANEL as PANEL_KEY,
+                        VINTAGES, SCOPE_EVIDENCE, AUTHORIZATION_SCOPE, AUTHORIZATION_LIMITS,
+                        IMPLEMENTATION, implementation_hashes)
 from dashboard_scores import calibration_report, reconstruct, PANEL, official_v2_score, v2_score_row
 from phase5_forward_capture import verify_frozen, canonical
 from phase5_forward_ledger import frozen_distributions
@@ -45,7 +47,7 @@ class GateTests(unittest.TestCase):
         self.root=Path(self.tmp.name)
         original=json.loads((ROOT/PRED_FILE).read_bytes())
         frozen=json.loads((ROOT/PARENT).read_bytes())
-        paths=[PARENT,SPEC,PRED_FILE,SCOPE_EVIDENCE,REPLAY,*CALENDAR,
+        paths=[PARENT,SPEC,PRED_FILE,SCOPE_EVIDENCE,REPLAY,*CALENDAR,*IMPLEMENTATION,
                *frozen['frozen_artifact_sha256'],*(v[0] for v in EVIDENCE.values())]
         for day,fields in original['inputs'].items():
             for key,e in fields.items():
@@ -82,9 +84,15 @@ class GateTests(unittest.TestCase):
 
     def certify_fixture(self, **changes):
         hashes={p:sha((self.root/p).read_bytes()) for p in [SCOPE_EVIDENCE,*(v[0] for v in EVIDENCE.values())]}
-        auth=dict(production_scoring_authorized=True,source_panel_sha256=self.panel_hash,
+        auth=dict(schema_version=2,authorization_id='fixture-only',
+                  authorized_at_utc='2026-12-20T05:59:00+00:00',
+                  authorization_scope=AUTHORIZATION_SCOPE,validation_basis='historical_expanding_window',
+                  approved_excluded_txf_dates=['2023-11-13'],
+                  production_scoring_authorized=True,source_panel_sha256=self.panel_hash,
                   frozen_protocol_sha256=self.protocol_hash,forecast_version='warmstart_v2',
-                  warmstart_protocol_sha256=self.v2_hash,evidence_sha256=hashes)
+                  warmstart_protocol_sha256=self.v2_hash,evidence_sha256=hashes,
+                  implementation_sha256=implementation_hashes(self.root),
+                  **{key:False for key in AUTHORIZATION_LIMITS})
         auth.update(changes)
         self.write(AUTH,auth)
 
@@ -113,6 +121,11 @@ class GateTests(unittest.TestCase):
         self.certify_fixture()
         gate,audit=evaluate_gate_with_audit(self.root,self.panel_hash,self.protocol_hash,now=taipei(NOW))
         self.assertEqual(gate['status'],'PASS')
+        self.assertTrue(gate['production_scoring_authorized'])
+        self.assertEqual(gate['authorization_scope'],AUTHORIZATION_SCOPE)
+        self.assertFalse(gate['independent_validation_passed'])
+        self.assertFalse(gate['live_trading_authorized'])
+        self.assertEqual(gate['authorization_sha256'],sha((self.root/AUTH).read_bytes()))
         rows=[v2_score_row(record,audit.distributions) for record in audit.records]
         self.assertEqual(official_v2_score(gate,rows),rows[0])
         for changes in ({'date':'2026-12-17'},{'status':'prospective_research'},
@@ -128,6 +141,48 @@ class GateTests(unittest.TestCase):
             self.assertEqual(gate['status'],'BLOCKED')
             self.assertFalse(gate['checks'][3]['passed'])
             self.assertTrue(gate['checks'][4]['passed'])
+
+    def test_unscoped_or_overbroad_authorization_is_rejected(self):
+        for changes in ({'schema_version':1},{'authorization_scope':'unrestricted'},
+                        {'validation_basis':'independent_prospective'},
+                        {'approved_excluded_txf_dates':[]},{'authorization_id':''},
+                        {'implementation_sha256':{}},
+                        *({key:True} for key in AUTHORIZATION_LIMITS),
+                        *({key:None} for key in AUTHORIZATION_LIMITS)):
+            with self.subTest(changes=changes):
+                self.certify_fixture(**changes)
+                gate=self.evaluate()
+                self.assertEqual(gate['status'],'BLOCKED')
+                self.assertFalse(gate['production_scoring_authorized'])
+                self.assertFalse(gate['checks'][3]['passed'])
+                self.assertTrue(gate['checks'][4]['passed'])
+
+    def test_authorization_not_backdated_or_future_dated(self):
+        self.certify_fixture()
+        self.assertFalse(self.evaluate('2026-12-20T13:58:59')['checks'][3]['passed'])
+        self.assertTrue(self.evaluate('2026-12-20T13:59:00')['checks'][3]['passed'])
+        for invalid in ('2026-12-20T13:59:00','2026-12-20T13:59:00+08:00',
+                        'invalid',None,'2026-12-21T00:00:00+00:00'):
+            with self.subTest(invalid=invalid):
+                self.certify_fixture(authorized_at_utc=invalid)
+                self.assertFalse(self.evaluate()['checks'][3]['passed'])
+
+    def test_changed_core_implementation_invalidates_authorization(self):
+        self.certify_fixture()
+        p=self.root/'scripts/dashboard_scores.py'
+        p.write_bytes(p.read_bytes()+b'\n# version change\n')
+        gate=self.evaluate()
+        self.assertEqual(gate['status'],'BLOCKED')
+        self.assertFalse(gate['checks'][3]['passed'])
+        self.assertTrue(gate['checks'][4]['passed'])
+
+    def test_valid_authorization_does_not_override_expired_forecast(self):
+        self.certify_fixture()
+        gate=self.evaluate('2026-12-21T14:15:00')
+        self.assertTrue(gate['production_scoring_authorized'])
+        self.assertEqual(gate['status'],'BLOCKED')
+        self.assertFalse(gate['checks'][4]['passed'])
+        self.assertIsNone(official_v2_score(gate,[]))
 
     def test_changed_replay_input_blocks_numeric_certification(self):
         self.certify_fixture()

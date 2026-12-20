@@ -119,9 +119,20 @@ def official_v2_score(gate, rows):
         return None
     checks = {c['id']:c for c in gate['checks']}
     proof = checks.get('current_forecast', {})
+    auth = checks.get('authorization', {})
+    from model_gate import AUTHORIZATION_SCOPE, AUTHORIZATION_LIMITS
     if (set(checks) != {'publication','calendar','validation','authorization','current_forecast'}
             or not all(c['passed'] is True for c in checks.values())
-            or proof.get('forecast_version') != 'warmstart_v2'):
+            or proof.get('forecast_version') != 'warmstart_v2'
+            or gate.get('production_scoring_authorized') is not True
+            or auth.get('authorization_scope') != AUTHORIZATION_SCOPE
+            or not auth.get('authorization_sha256')
+            or gate.get('authorization_sha256') != auth['authorization_sha256']
+            or gate.get('authorization_scope') != AUTHORIZATION_SCOPE
+            or gate.get('validation_basis') != 'historical_expanding_window'
+            or any(auth.get(k) is not False for k in AUTHORIZATION_LIMITS)
+            or gate.get('independent_validation_passed') is not False
+            or gate.get('live_trading_authorized') is not False):
         raise ValueError('formal_gate_inconsistent')
     row = next((r for r in rows if r.get('forecast_sha256') == proof['forecast_sha256']),None)
     if (not row or row['status'] != 'prospective_research_warmstart'
@@ -196,11 +207,16 @@ def integrate(report, data):
     research_candidates = [r for r in (latest, forecasts[-1] if forecasts else None, warmstart_candidate) if r]
     current_research = max(research_candidates,key=lambda r:r['date']) if research_candidates else None
     report['taiwan'] = {
-        'status':'validated' if official else 'formal_model_blocked','score':official['score'] if official else None,'coverage':sum(c['eligible'] for c in official['components'])/6 if official else 0,
+        'status':'authorized_scoped_historical' if official else 'formal_model_blocked','score':official['score'] if official else None,'coverage':sum(c['eligible'] for c in official['components'])/6 if official else 0,
         'components':official['components'] if official else [], 'formal_model_validated':bool(official),
         'as_of':official['date'] if official else None,'quality_gate':gate,
         'formal_forecast_sha256':official['forecast_sha256'] if official else None,
         'formal_target_session':official['next_session'] if official else None,
+        'formal_scoring_authorized':gate['production_scoring_authorized'],
+        'formal_authorization_sha256':gate['authorization_sha256'],
+        'formal_scoring_scope':gate['authorization_scope'],
+        'formal_validation_basis':gate['validation_basis'],
+        'independent_validation_passed':False,'live_trading_authorized':False,
         'reason':'；'.join(gate['blockers']),
         'latest_research':current_research,
         'warmstart_error':warmstart_error,'research_use_requires_forward_validation':False,
@@ -208,7 +224,9 @@ def integrate(report, data):
         'research_min_factors':5,'research_factor_count':6}
     report['schema_version'] = 3
     report['model_status'] = 'separate_global_prototype_and_evidence_gated_taiwan'
-    report['disclaimer'] = 'Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan eligibility is recorded in quality_gate.'
+    report['disclaimer'] = ('Global is provisional; historical Taiwan reconstruction is research-only. '
+                            'Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. '
+                            'This is not independent prospective validation, probability, or trading authorization.')
     report['global']['model_id'] = GLOBAL_MODEL_ID
     report['global']['as_of'] = data.get('updated_utc')
     used = sum(c['weight'] for c in report['global']['components'] if c['eligible'])
@@ -238,7 +256,7 @@ def integrate(report, data):
                               '全球逐次留存與三年描述性重建分開顯示；重建曲線不是事前預測或 PIT 回測。',
                               '研究分數不是下跌機率；全球原型與台灣六因子模型不宜直接比較高低。',
                               '歷史補暖與事前留存的新版前瞻預測分開；研究使用不須等待前瞻樣本成熟。',
-                              '正式評分依獨立證據關卡判定；資料不齊不等於低風險。']}
+                              '正式評分依限定的歷史驗證授權與有效 V2 原始預測關卡判定；不代表已通過獨立前瞻可靠性驗證，不授權交易。資料不齊不等於低風險。']}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n')
     print('3B dashboard:',len(history),'sessions;',payload['valid_historical_scores'],'research scores; formal',gate['status'])
     return report
