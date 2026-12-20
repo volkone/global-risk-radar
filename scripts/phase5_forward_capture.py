@@ -56,13 +56,15 @@ def write_latest(obj):
     LATEST.parent.mkdir(parents=True,exist_ok=True)
     LATEST.write_bytes(canonical(obj))
 
-def verify_frozen():
-    frozen=json.loads(PROTOCOL.read_text(encoding="utf-8"))
+def verify_frozen(root=None):
+    folder=ROOT if root is None else Path(root)
+    protocol=PROTOCOL if root is None else folder/"docs/phase4_frozen_prospective_protocol.json"
+    frozen=json.loads(protocol.read_text(encoding="utf-8"))
     assert frozen["status"]=="preregistered_research_protocol_awaiting_genuinely_unseen_future_market_data"
     assert frozen["formal_full_model_backtest_authorized"] is False
     assert frozen["live_threshold_changes_authorized"] is False
     for file,expected in frozen["frozen_artifact_sha256"].items():
-        assert sha((ROOT/file).read_bytes())==expected, "frozen_reference_mutated:"+file
+        assert sha((folder/file).read_bytes())==expected, "frozen_reference_mutated:"+file
     assert frozen["post_close_feature_action_lag_taiwan_sessions"]==2
     return frozen
 

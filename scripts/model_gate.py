@@ -3,6 +3,7 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE_EVIDENCE = 'docs/pit_publication_evidence_scope.json'
@@ -17,12 +18,15 @@ EVIDENCE = {
     'validation': ('docs/historical_model_validation.json', ('historical_validation_passed',)),
 }
 LABELS = {'publication':'歷史數值與版本日期認證', 'calendar':'期交所獨立交易日曆認證',
-          'validation':'歷史滾動驗證', 'authorization':'模型版本與證據授權', 'current_forecast':'當日可追溯前瞻分數'}
+          'validation':'歷史滾動驗證', 'authorization':'模型版本與證據授權', 'current_forecast':'V2 可追溯前瞻分數'}
 
 def read(root, path):
     try:
         raw = (root/path).read_bytes()
-        return json.loads(raw), hashlib.sha256(raw).hexdigest()
+        obj = json.loads(raw)
+        if not isinstance(obj, dict):
+            return {}, None
+        return obj, hashlib.sha256(raw).hexdigest()
     except (OSError, ValueError):
         return {}, None
 
@@ -60,7 +64,16 @@ def historical_horizon_passed(metrics):
             and hits * n > events * alerts)
 
 
-def evaluate_gate(root, panel_hash, protocol_hash, forecast, today):
+def evaluate_gate_with_audit(root, panel_hash, protocol_hash, *, now=None):
+    """One read-only evaluation supplying both the gate and its audited V2 rows."""
+    from v2_forecast_gate import audit_v2
+    root = Path(root)
+    now = now if now is not None else dt.datetime.now(dt.timezone.utc)
+    if now.utcoffset() is None:
+        raise ValueError('gate_evaluation_time_must_be_timezone_aware')
+    now = now.astimezone(dt.timezone.utc)
+    today = now.astimezone(ZoneInfo('Asia/Taipei')).date().isoformat()
+    v2 = audit_v2(root, panel_hash, protocol_hash, now)
     checks = []
     hashes = {}
     for key, (path, fields) in EVIDENCE.items():
@@ -84,18 +97,27 @@ def evaluate_gate(root, panel_hash, protocol_hash, forecast, today):
                           for h in ('5d', '20d')))
         checks.append({'id':key,'label':LABELS[key],'passed':bool(ok),'evidence':path})
     auth, _ = read(root, 'docs/production_model_authorization.json')
+    v2_hash = v2.check['protocol_sha256']
+    evidence_hashes = auth.get('evidence_sha256')
     authorized = (auth.get('production_scoring_authorized') is True
                   and auth.get('source_panel_sha256') == panel_hash
                   and auth.get('frozen_protocol_sha256') == protocol_hash
-                  and all(v and auth.get('evidence_sha256', {}).get(p) == v for p,v in hashes.items()))
+                  and bool(v2_hash)
+                  and auth.get('forecast_version') == v2.check['forecast_version']
+                  and auth.get('warmstart_protocol_sha256') == v2_hash
+                  and isinstance(evidence_hashes, dict)
+                  and all(v and evidence_hashes.get(p) == v for p,v in hashes.items()))
     checks.append({'id':'authorization','label':LABELS['authorization'],'passed':bool(authorized),
-                   'evidence':'docs/production_model_authorization.json'})
-    fresh = bool(forecast and forecast.get('status') == 'prospective_research'
-                 and forecast.get('date') == today and isinstance(forecast.get('score'), (int,float))
-                 and not isinstance(forecast.get('score'),bool) and 0 <= forecast['score'] <= 100)
-    checks.append({'id':'current_forecast','label':LABELS['current_forecast'],'passed':fresh,
-                   'evidence': 'storage/prospective/forecasts/' + today + '.json'})
-    return {'status':'PASS' if all(c['passed'] for c in checks) else 'BLOCKED',
-            'evaluated_for_date':today,'checks':checks,
+                   'evidence':'docs/production_model_authorization.json',
+                   'detail': '已核對正式 V2 版本及歷史證據授權。' if authorized else '尚無符合 V2 版本、凍結協議與歷史證據雜湊的正式授權。'})
+    checks.append(v2.check)
+    gate = {'status':'PASS' if all(c['passed'] for c in checks) else 'BLOCKED',
+            'evaluated_for_date':today,'evaluated_at_utc':now.isoformat(),'checks':checks,
             'blockers':[c['label'] for c in checks if not c['passed']],
-            'source_panel_sha256':panel_hash,'frozen_protocol_sha256':protocol_hash}
+            'source_panel_sha256':panel_hash,'frozen_protocol_sha256':protocol_hash,
+            'forecast_version':v2.check['forecast_version'],'warmstart_protocol_sha256':v2_hash}
+    return gate, v2
+
+
+def evaluate_gate(root, panel_hash, protocol_hash, *, now=None):
+    return evaluate_gate_with_audit(root, panel_hash, protocol_hash, now=now)[0]

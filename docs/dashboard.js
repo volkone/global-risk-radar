@@ -126,14 +126,47 @@
       if(researchAlert)el('taiwan-score-date').textContent+='｜超過研究警戒門檻 '+num(data.taiwan.research_threshold)+'，非下跌機率';
     }
     const gate=data.taiwan.quality_gate;
-    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date());
-    const current=gate?.evaluated_for_date===today;
-    const formal=current&&data.formal_model_status==='PASS'&&gate.status==='PASS'&&gate.checks?.length===5&&
-      gate.checks.every(check=>check.passed===true)&&data.taiwan.as_of===today&&validScore(data.taiwan.score);
+    const proof=gate?.checks?.find(c=>c.id==='current_forecast');
+    const now=Date.now(), published=Date.parse(gate?.evaluated_at_utc);
+    const issued=Date.parse(proof?.created_at_utc), deadline=Date.parse(proof?.capture_deadline_taipei),
+      expiry=Date.parse(proof?.valid_until_taipei);
+    const sha256=value=>typeof value==='string'&&/^[0-9a-f]{64}$/.test(value);
+    const row=warmstartSeriesValid&&proof?.passed===true&&sha256(proof.forecast_sha256)&&
+      sha256(proof.inputs_sha256)&&sha256(proof.protocol_sha256)&&sha256(proof.retained_evidence_sha256)&&
+      sha256(proof.calendar_sha256)&&gate.warmstart_protocol_sha256===proof.protocol_sha256&&
+      data.warmstart_prospective_history.find(r=>r.status==='prospective_research_warmstart'&&
+        r.forecast_version==='warmstart_v2'&&proof.forecast_version===r.forecast_version&&
+        r.forecast_sha256===proof.forecast_sha256&&r.inputs_sha256===proof.inputs_sha256&&
+        r.protocol_sha256===proof.protocol_sha256&&r.created_at_utc===proof.created_at_utc&&
+        r.date===proof.forecast_session&&r.next_session===proof.next_session&&
+        r.capture_deadline_taipei===proof.capture_deadline_taipei&&r.github_run_id===proof.github_run_id&&
+        r.valid_factors===proof.valid_factors&&validScore(r.score)&&r.score===proof.score);
+    // The next-session issuance deadline is not the display expiry. Across
+    // weekends and exchange holidays the same real prediction stays current
+    // until the next official close-report cutoff; never roll dates forward.
+    const current=!!row&&issued<deadline&&issued<=published&&published<=now&&now<expiry&&deadline<expiry;
+    const ids=['publication','calendar','validation','authorization','current_forecast'];
+    const formal=current&&data.formal_model_status==='PASS'&&gate.status==='PASS'&&gate.checks?.length===ids.length&&
+      ids.every(id=>gate.checks.some(c=>c.id===id&&c.passed===true))&&
+      data.taiwan.formal_model_validated===true&&data.taiwan.as_of===row.date&&
+      data.taiwan.formal_target_session===row.next_session&&data.taiwan.formal_forecast_sha256===row.forecast_sha256&&
+      data.taiwan.score===row.score;
     el('risk-gate').textContent='正式模型 '+(formal?'PASS':data.formal_model_status==='BLOCKED'?'BLOCKED':'資料待更新');
     el('formal-score').textContent=formal?num(data.taiwan.score):'尚未符合條件';
-    el('formal-reason').textContent=current?(data.taiwan.reason||('評分日 '+(data.taiwan.as_of||'—'))):'最近關卡日期 '+(gate?.evaluated_for_date||'未知');
-    el('gate-checks').innerHTML='<ul>'+ (data.taiwan.quality_gate?.checks||[]).map(c=>'<li class="'+(c.passed?'':'warn')+'">'+esc(c.label)+'：'+(c.passed?'通過':'待完成')+'</li>').join('')+'</ul><a href="model_readiness.json">查看品質關卡報告</a>';
+    el('formal-reason').textContent=formal?'預測資料日 '+row.date+'｜目標交易日 '+row.next_session:
+      (data.taiwan.reason||'正式分數待更新')+'｜最近關卡日期 '+(gate?.evaluated_for_date||'未知');
+    const gateDetails=c=>{
+      if(c.id!=='current_forecast')return c.detail||'';
+      if(current)return '資料日 '+row.date+'｜目標交易日 '+row.next_session+'｜實際留存 '+localTime(row.created_at_utc)+
+        '｜有效至 '+localTime(proof.valid_until_taipei)+'（台北）｜'+row.valid_factors+'/6 因子；僅通過資料驗證，非正式模型授權。';
+      return c.passed?'上次預測已到期或新版證據未同步；等待本次有效 V2 預測。':
+        [c.forecast_session?'資料日 '+c.forecast_session:'',c.next_session?'目標交易日 '+c.next_session:'',c.detail].filter(Boolean).join('｜');
+    };
+    el('gate-checks').innerHTML='<ul>'+ (gate?.checks||[]).map(c=>{
+      const pass=c.id==='current_forecast'?current:c.passed===true, detail=gateDetails(c);
+      return '<li class="'+(pass?'':'warn')+'" data-check-id="'+esc(c.id)+'">'+esc(c.label)+'：'+(pass?'通過':c.id==='current_forecast'&&c.passed?'待更新':'待完成')+
+        (detail?'<div class="small muted">'+esc(detail)+'</div>':'')+'</li>';
+    }).join('')+'</ul><a href="model_readiness.json">查看品質關卡報告</a>';
 
     el('risk-count').textContent=data.historical_sessions+' 個交易日已整合 · '+data.valid_historical_scores+' 筆歷史研究分數';
     el('risk-limitations').innerHTML=data.limitations.map(s=>'<li>'+esc(s)+'</li>').join('');

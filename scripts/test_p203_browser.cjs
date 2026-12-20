@@ -291,6 +291,24 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     }
     assert.equal(await page.locator('#taiwan-score').textContent(),(dashboard.taiwan.latest_research?.score?.toFixed(1)??'—'));
     if(readiness.status==='BLOCKED')assert.equal(await page.locator('#formal-score').textContent(),'尚未符合條件');
+    const v2Proof=readiness.checks.find(c=>c.id==='current_forecast');
+    const v2Check=page.locator('#gate-checks [data-check-id="current_forecast"]');
+    assert.equal(v2Proof.forecast_version,'warmstart_v2');
+    assert.equal(dashboard.taiwan.quality_gate.warmstart_protocol_sha256,readiness.warmstart_protocol_sha256);
+    assert.equal(await v2Check.count(),1,'V2 gate is visible');
+    const v2Row=v2Proof.passed?dashboard.warmstart_prospective_history.find(r=>r.forecast_sha256===v2Proof.forecast_sha256):null;
+    if(v2Proof.passed){
+      assert(v2Row,'V2 proof must refer to an actual forecast, not the old series');
+      assert.equal(v2Row.date,v2Proof.forecast_session);
+      assert.equal(v2Row.next_session,v2Proof.next_session);
+      assert.equal(v2Row.score,v2Proof.score);
+      assert.equal(v2Row.inputs_sha256,v2Proof.inputs_sha256);
+      assert.equal(v2Row.created_at_utc,v2Proof.created_at_utc);
+      if(Date.now()<Date.parse(v2Proof.valid_until_taipei)){
+        const value=await v2Check.innerText();
+        assert(value.includes('通過')&&value.includes(v2Row.date)&&value.includes(v2Row.next_session)&&value.includes('實際留存'));
+      }else assert((await v2Check.innerText()).includes('待更新'));
+    }else assert((await v2Check.innerText()).includes('待完成'));
     await page.selectOption('#risk-series','global_archive');
     assert.equal(await page.locator('#risk-chart svg').count(),1);
     await page.selectOption('#risk-series','forward');
@@ -367,6 +385,41 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     await testPage.unroute('**/risk_dashboard.json?*');
     await testPage.clock.fastForward(61000);
     if(dashboard.warmstart_prospective_history)await testPage.waitForFunction(()=>document.getElementById('data-integrity')?.textContent.includes('新版前瞻序列格式一致'));
+    // Browser-only hypothetical authorization: a matching V2 record can be
+    // shown, but stale or missing evidence can never become a formal score.
+    // No repository authorization or forecast is created by this test.
+    if(v2Row){
+      const hypothetical=structuredClone(dashboard);
+      const issued=Date.parse(v2Row.created_at_utc);
+      const g=hypothetical.taiwan.quality_gate;
+      g.status='PASS';g.blockers=[];
+      g.evaluated_at_utc=new Date(issued+1000).toISOString();
+      g.checks.forEach(c=>c.passed=true);
+      hypothetical.formal_model_status='PASS';
+      Object.assign(hypothetical.taiwan,{status:'validated',formal_model_validated:true,
+        score:v2Row.score,as_of:v2Row.date,reason:'',formal_target_session:v2Row.next_session,
+        formal_forecast_sha256:v2Row.forecast_sha256,components:v2Row.components});
+      await testPage.clock.setFixedTime(new Date(issued+2000));
+      await testPage.route('**/risk_dashboard.json?*',route=>route.fulfill({status:200,json:hypothetical}));
+      await testPage.clock.fastForward(61000);
+      await testPage.waitForFunction(score=>document.getElementById('formal-score').textContent===score,v2Row.score.toFixed(1));
+      await testPage.clock.setFixedTime(new Date(v2Proof.valid_until_taipei));
+      await testPage.clock.fastForward(61000);
+      await testPage.waitForFunction(()=>document.getElementById('formal-score').textContent==='尚未符合條件');
+      const orphan=structuredClone(hypothetical);
+      delete orphan.warmstart_prospective_history;
+      await testPage.unroute('**/risk_dashboard.json?*');
+      await testPage.route('**/risk_dashboard.json?*',route=>route.fulfill({status:200,json:orphan}));
+      await testPage.clock.setFixedTime(new Date(issued+2000));
+      await testPage.clock.fastForward(61000);
+      await testPage.waitForFunction(()=>document.getElementById('data-integrity')?.textContent.includes('新版前瞻序列尚未同步或無效'));
+      assert.equal(await testPage.locator('#formal-score').textContent(),'尚未符合條件');
+      await testPage.unroute('**/risk_dashboard.json?*');
+      await testPage.clock.setFixedTime(new Date());
+      await testPage.clock.fastForward(61000);
+      await testPage.waitForFunction(()=>document.getElementById('data-integrity')?.textContent.includes('新版前瞻序列格式一致'));
+      if(readiness.status==='BLOCKED')assert.equal(await testPage.locator('#formal-score').textContent(),'尚未符合條件');
+    }
     // Independent premarket publication must win over the older data.json
     // signal, show triggered readings in red, and reject a future timestamp.
     // These are browser-only fixtures and are never persisted observations.

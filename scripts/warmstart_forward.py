@@ -100,10 +100,14 @@ def source_url(base, **params):
     return base + '?' + urlencode(params)
 
 
-def protocol():
-    orig = verify_frozen()
-    spec = read(SPEC)
-    if (spec['version'] != VERSION or spec['parent_protocol_sha256'] != sha(PROTOCOL.read_bytes())
+def protocol(root=None):
+    folder=ROOT if root is None else Path(root)
+    spec_path=SPEC if root is None else folder/'docs/phase5_warmstart_protocol.json'
+    parent_path=PROTOCOL if root is None else folder/'docs/phase4_frozen_prospective_protocol.json'
+    orig = verify_frozen(root)
+    spec_raw = spec_path.read_bytes()
+    spec = json.loads(spec_raw)
+    if (spec['version'] != VERSION or spec['parent_protocol_sha256'] != sha(parent_path.read_bytes())
             or spec['lookback_sessions'] != LOOKBACK or spec['lag_sessions'] != 2
             or spec['minimum_factors'] != MIN_FEATURES
             or spec['threshold'] != orig['alert_score_threshold_frozen_before_future_outcomes']
@@ -113,7 +117,7 @@ def protocol():
             or spec['production_scoring_authorized'] is not False
             or spec['freeze_at_utc'] != timestamp(spec['freeze_at_utc']).isoformat()):
         raise ValueError('warmstart_protocol_mismatch')
-    return spec, sha(SPEC.read_bytes())
+    return spec, sha(spec_raw)
 
 
 def next_sessions(anchor, n, days):

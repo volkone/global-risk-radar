@@ -88,8 +88,9 @@ def to_model_row(snap):
         }
     }
 
-def frozen_distributions():
-    history=json.loads((ROOT/"storage/phase4_publication_aware_panel.json").read_text(encoding="utf-8"))["rows"]
+def frozen_distributions(root=None):
+    folder=ROOT if root is None else Path(root)
+    history=json.loads((folder/"storage/phase4_publication_aware_panel.json").read_text(encoding="utf-8"))["rows"]
     assert len(history)==718
     features=prepare(history)
     return {k:sorted(f[k] for f in features[LOOKBACK:] if f is not None and k in f)

@@ -18,6 +18,7 @@ def main():
     cal,_=load('docs/taifex_calendar_independent_audit.json')
     official,_=load('docs/official_source_evidence_2026_11_14.json')
     fwd,_=load('docs/phase5_forward_status.json')
+    v2,_=load('docs/warmstart_forward_status.json')
     ready,_=load('docs/model_readiness.json')
     sessions=pub.get('sessions')
     assert sessions==718 and taifex.get('record_count')==718
@@ -73,19 +74,26 @@ def main():
             'docs/phase4_publication_timing_audit.json','docs/phase3_pit_source_audit.json',
             'docs/phase3_vintage_audit.json','docs/taifex_prebacktest_gate.json',
             'docs/taifex_calendar_independent_audit.json','docs/official_source_evidence_2026_11_14.json',
-            'docs/model_readiness.json','docs/phase5_forward_status.json',vintage_path,SCOPE_EVIDENCE)},
+            'docs/model_readiness.json','docs/phase5_forward_status.json',
+            'docs/warmstart_forward_status.json','docs/phase5_warmstart_protocol.json',vintage_path,SCOPE_EVIDENCE)},
         'steps':{
             '1_publication_and_PIT':publication,
             '2_FRED_vintages':fred,
             '3_TAIFEX_official_calendar_and_TXF':tx,
             '4_formal_quality_gate':{'status':ready['status'],'checks':checks,'blockers':ready['blockers'],
               'previously_blocked_conditions_cleared':[]},
-            '5_prospective_capture':{'status':fwd.get('status'),'first_observed_session':fwd.get('first_observed_session'),
-              'last_observed_session':fwd.get('last_observed_session'),
-              'snapshots':fwd.get('prospective_immutable_snapshots'),
-              'predictions':fwd.get('research_predictions_total'),
-              'outcomes':fwd.get('research_outcome_files_total'),
-              'frozen_protocol_sha256':fwd.get('frozen_protocol_sha256'),
+            '5_prospective_capture':{'status':v2.get('status'),'version':v2.get('version'),
+              'daily_market_records':v2.get('daily_market_records'),
+              'latest_prediction_session':v2.get('latest_prediction_session'),
+              'predictions':v2.get('predictions'),'outcomes':v2.get('outcomes'),
+              'horizons':v2.get('horizons',{}),'protocol_sha256':v2.get('protocol_sha256'),
+              'independent_validation_passed':v2.get('independent_validation_passed'),
+              'legacy_v1':{'status':fwd.get('status'),'first_observed_session':fwd.get('first_observed_session'),
+                'last_observed_session':fwd.get('last_observed_session'),
+                'snapshots':fwd.get('prospective_immutable_snapshots'),
+                'predictions':fwd.get('research_predictions_total'),
+                'outcomes':fwd.get('research_outcome_files_total'),
+                'frozen_protocol_sha256':fwd.get('frozen_protocol_sha256')},
               'must_continue_existing_capture_workflow':True}
         },
         'next_required_actions':[
@@ -95,5 +103,5 @@ def main():
         'formal_backtest_authorized':False,'production_scoring_authorized':False,'live_trading_authorized':False}
     out=D/'p2_04_evidence_audit.json'
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'status':report['status'],'publication':publication['status'],'fred':fred['status'],'taifex':tx['status'],'gate':ready['status'],'forward':fwd.get('status')},ensure_ascii=False))
+    print(json.dumps({'status':report['status'],'publication':publication['status'],'fred':fred['status'],'taifex':tx['status'],'gate':ready['status'],'forward':v2.get('status'),'forward_version':v2.get('version')},ensure_ascii=False))
 if __name__=='__main__':main()

@@ -73,10 +73,9 @@ def available(record):
     )
 
 
-@lru_cache
-def calendar():
+def load_calendar(root=None):
     """Extend the existing audited day list with published TWSE holiday tables."""
-    folder = ROOT / "storage" / "official_calendar"
+    folder = (ROOT if root is None else Path(root)) / "storage" / "official_calendar"
     with (folder / "trading_days.csv").open(newline="", encoding="utf-8") as stream:
         days = {date.fromisoformat(r["date"]): r["is_trading_day"] == "1"
                 for r in csv.DictReader(stream)}
@@ -87,6 +86,11 @@ def calendar():
             days.setdefault(day, day.weekday() < 5 and day not in closed)
             day += ONE_DAY
     return days
+
+
+@lru_cache
+def calendar():
+    return load_calendar()
 
 
 @lru_cache

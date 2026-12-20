@@ -98,6 +98,42 @@ def calibration_report(panel, digest, frozen, history):
                      '舊五項加權原型已停用；不將三年資料直接拼接到不同定義的舊訊號。']}
 
 
+def v2_score_row(record, distributions):
+    pred = record['prediction']
+    return {
+        'date':pred['forecast_session'],'score':pred['score'],
+        'signal_date':pred['signal_observed_session'],
+        'components':components(pred['model_feature_values'], distributions),
+        'status':'prospective_research_warmstart','created_at_utc':pred['created_at_utc'],
+        'next_session':pred['next_session'],'warmup_sessions':pred['warmup_sessions'],
+        'forecast_version':pred['version'],'protocol_sha256':pred['protocol_sha256'],
+        'forecast_sha256':record['forecast_sha256'],'inputs_sha256':pred['inputs_sha256'],
+        'capture_deadline_taipei':pred['capture_deadline_taipei'],
+        'github_run_id':pred['github_run_id'],'valid_factors':pred['valid_factors'],
+    }
+
+
+def official_v2_score(gate, rows):
+    """Formal display can use only the exact V2 forecast proven by this gate."""
+    if gate['status'] != 'PASS':
+        return None
+    checks = {c['id']:c for c in gate['checks']}
+    proof = checks.get('current_forecast', {})
+    if (set(checks) != {'publication','calendar','validation','authorization','current_forecast'}
+            or not all(c['passed'] is True for c in checks.values())
+            or proof.get('forecast_version') != 'warmstart_v2'):
+        raise ValueError('formal_gate_inconsistent')
+    row = next((r for r in rows if r.get('forecast_sha256') == proof['forecast_sha256']),None)
+    if (not row or row['status'] != 'prospective_research_warmstart'
+            or row['date'] != proof['forecast_session'] or row['next_session'] != proof['next_session']
+            or row['created_at_utc'] != proof['created_at_utc'] or row['score'] != proof['score']
+            or row['inputs_sha256'] != proof['inputs_sha256']
+            or row['protocol_sha256'] != proof['protocol_sha256']
+            or row['forecast_version'] != proof['forecast_version']):
+        raise ValueError('formal_forecast_not_same_audited_v2_record')
+    return row
+
+
 def integrate(report, data):
     frozen = verify_frozen()
     raw = PANEL.read_bytes()
@@ -132,44 +168,28 @@ def integrate(report, data):
     # V2 uses verified dated inputs for warm-up, but its forward-only cohort
     # must remain separate from the original immutable first-seen records.
     # A missing/failed collection never blocks the historical research panel.
-    warmstart_forecasts = []
-    warmstart_candidate = None
-    warmstart_error = None
+    from model_gate import evaluate_gate_with_audit
+    gate, v2 = evaluate_gate_with_audit(ROOT, digest, protocol_hash)
+    warmstart_forecasts = [v2_score_row(record,v2.distributions) for record in v2.records]
+    warmstart_candidate = warmstart_forecasts[-1] if warmstart_forecasts else None
+    warmstart_error = v2.error
     try:
         import warmstart_forward as warm
-        status = json.loads(warm.STATUS.read_bytes())
-        if status['status']=='audit_failed':
-            raise ValueError('warmstart_audit_failed')
-        distributions = frozen_distributions()
-        predictions = warm.existing_forecasts()
-        if len(predictions) != status['predictions']:
-            raise ValueError('warmstart_prediction_count_mismatch')
-        for pred in predictions:
-            warmstart_forecasts.append({
-                'date':pred['forecast_session'],'score':pred['score'],
-                'signal_date':pred['signal_observed_session'],
-                'components':components(pred['model_feature_values'], distributions),
-                'status':'prospective_research_warmstart','created_at_utc':pred['created_at_utc'],
-                'next_session':pred['next_session'],'warmup_sessions':pred['warmup_sessions']})
-        warmstart_candidate = warmstart_forecasts[-1] if warmstart_forecasts else None
-        if status.get('research_reconstruction'):
-            _,v2_hash=warm.protocol()
-            reconstructed=warm.audit_research(status['research_reconstruction'],warm.calendar(),v2_hash,distributions)
+        if not v2.error and v2.status.get('research_reconstruction'):
+            reconstructed=warm.audit_research(v2.status['research_reconstruction'],v2.days,
+                gate['warmstart_protocol_sha256'],v2.distributions)
             if not warmstart_candidate or reconstructed['date']>warmstart_candidate['date']:
                 warmstart_candidate={'date':reconstructed['date'],'score':reconstructed['score'],
                     'signal_date':reconstructed['signal_observed_session'],
-                    'components':components(reconstructed['model_feature_values'],distributions),
+                    'components':components(reconstructed['model_feature_values'],v2.distributions),
                     'status':'historical_warmstart_research','computed_at_utc':reconstructed['computed_at_utc'],
                     'warmup_sessions':warm.WINDOW}
     except (OSError,KeyError,TypeError,ValueError,RuntimeError) as exc:
+        # A failed optional reconstruction cannot promote or erase an
+        # independently audited, actually issued V2 forecast.
         warmstart_error = str(exc)[:160]
-        warmstart_forecasts = []
-        warmstart_candidate = None
-    from model_gate import evaluate_gate
-    today = dt.datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
-    gate = evaluate_gate(ROOT, digest, protocol_hash, forecasts[-1] if forecasts else None, today)
+    official = official_v2_score(gate, warmstart_forecasts)
     (ROOT/'docs/model_readiness.json').write_text(json.dumps(gate,ensure_ascii=False,indent=2)+'\n')
-    official = forecasts[-1] if gate['status'] == 'PASS' else None
     calibration = calibration_report(panel, digest, frozen, history)
     (ROOT/'docs/calibration.json').write_text(json.dumps(calibration,ensure_ascii=False,indent=2)+'\n')
     report['taiwan_legacy_prototype'] = dict(report['taiwan'], deprecated=True, use_scope='inactive_legacy_diagnostic')
@@ -179,6 +199,8 @@ def integrate(report, data):
         'status':'validated' if official else 'formal_model_blocked','score':official['score'] if official else None,'coverage':sum(c['eligible'] for c in official['components'])/6 if official else 0,
         'components':official['components'] if official else [], 'formal_model_validated':bool(official),
         'as_of':official['date'] if official else None,'quality_gate':gate,
+        'formal_forecast_sha256':official['forecast_sha256'] if official else None,
+        'formal_target_session':official['next_session'] if official else None,
         'reason':'；'.join(gate['blockers']),
         'latest_research':current_research,
         'warmstart_error':warmstart_error,'research_use_requires_forward_validation':False,

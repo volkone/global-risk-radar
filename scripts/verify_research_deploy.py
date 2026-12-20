@@ -150,26 +150,47 @@ def main():
     verify_series(dashboard["prospective_history"], "Legacy prospective predictions")
     warm_rows=dashboard["warmstart_prospective_history"]
     verify_series(warm_rows, "V2 prospective predictions")
+    # Re-evaluate against the exact publication clock and original V2 files;
+    # a deployment racing across a close cutoff must not change the result.
+    from model_gate import evaluate_gate_with_audit
+    from dashboard_scores import v2_score_row, official_v2_score
+    parent_hash=hashlib.sha256((ROOT/"docs/phase4_frozen_prospective_protocol.json").read_bytes()).hexdigest()
+    checked_gate, v2=evaluate_gate_with_audit(ROOT,digest,parent_hash,
+        now=datetime.fromisoformat(readiness["evaluated_at_utc"]))
+    require(checked_gate==readiness,"formal gate does not match independently read V2 evidence")
+    require(warm_rows==[v2_score_row(record,v2.distributions) for record in v2.records],
+            "published V2 rows do not match audited immutable forecasts")
     warm_status=read("warmstart_forward_status")
     require(warm_status["research_use_requires_forward_validation"] is False
             and warm_status["production_scoring_authorized"] is False
             and warm_status["independent_validation_passed"] is False
             and dashboard["taiwan"]["research_use_requires_forward_validation"] is False,
             "research and formal validation are not separated")
-    if warm_status["status"]!="audit_failed":
-        from warmstart_forward import existing_forecasts, report_horizons, calendar
-        preds=existing_forecasts()
-        require(warm_status["horizons"]==report_horizons(preds,calendar()),"V2 maturity audit mismatch")
+    if not v2.error:
+        from warmstart_forward import report_horizons
+        preds=[record["prediction"] for record in v2.records]
+        require(warm_status["horizons"]==report_horizons(preds,v2.days),"V2 maturity audit mismatch")
         require(len(warm_rows)==warm_status["predictions"]==len(preds),"V2 count discrepancy")
         require(all(r["date"]==p["forecast_session"] and r["score"]==p["score"] and
                     r["created_at_utc"]==p["created_at_utc"] for r,p in zip(warm_rows,preds)),
                 "V2 immutable prediction mismatch")
     else:
-        require(not warm_rows and dashboard["taiwan"]["warmstart_error"],"V2 audit failure not withheld")
+        require(not warm_rows and dashboard["taiwan"]["warmstart_error"] and not v2.check["passed"],
+                "V2 audit failure not withheld")
     require(dashboard["taiwan"]["quality_gate"] == readiness and
             dashboard["formal_model_status"] == readiness["status"], "formal gate mismatch")
-    require(readiness["status"] == "PASS" or dashboard["taiwan"]["score"] is None,
-            "unapproved formal score")
+    formal=official_v2_score(readiness,warm_rows)
+    taiwan=dashboard["taiwan"]
+    require(taiwan["formal_model_validated"] is bool(formal)
+            and taiwan["score"]==(formal["score"] if formal else None)
+            and taiwan["as_of"]==(formal["date"] if formal else None)
+            and taiwan["formal_forecast_sha256"]==(formal["forecast_sha256"] if formal else None)
+            and taiwan["formal_target_session"]==(formal["next_session"] if formal else None)
+            and taiwan["components"]==(formal["components"] if formal else []),
+            "formal Taiwan score is unauthorized or not the same verified V2 forecast")
+    print("V2_GATE",v2.check["reason_code"],v2.check.get("forecast_session"),
+          "target",v2.check.get("next_session"),"passed",v2.check["passed"],
+          "formal",readiness["status"])
     require(all(type(health[key]) is int and health[key] >= 0 for key in ("snapshots", "predictions", "outcomes")),
             "invalid forward collection counters")
     print(f"Research bundle PASS: Taiwan {valid}/{len(rows)}, global "
