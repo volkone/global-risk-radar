@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "review_id": "warmstart-v2-scoped-final-acceptance-2026-12-20",
+  "status": "PASS_SCOPED_FINAL_OPERATIONAL_ACCEPTANCE",
+  "completed_at_utc": "2026-12-20T13:35:52.781647+00:00",
+  "reviewed_snapshot_commit": "65ad57e35bc4655a49a7e52cc1215379c174e81b",
+  "tested_code_commit": "35e409627f7cae6726efa7ca9ae805b043ed1d1f",
+  "public_site": "https://volkone.github.io/global-risk-radar/",
+  "scope": "Existing Taiwan V2 historically scoped risk-score display, global prototype, published data/quality controls, and existing dashboard interactions. Not independent predictive certification or trading authorization.",
+  "production_scoring_authorized": true,
+  "independent_validation_passed": false,
+  "live_trading_authorized": false,
+  "reviewed_file_sha256": {
+    "docs/data.json": "a27866e889d7a18f248908bd6ef749b9953ce57aeabf25f78b83b0c0fc49aeaf",
+    "docs/quality.json": "a9bbeb1061b38540b03d9aa1259af801436c0cf2f2b2b5ccd7198684777b045f",
+    "docs/scores.json": "90ffe6a46e89bbe2b1f8521047e6ce8f07d33031bed6871d16bc6d9368faa3c1",
+    "docs/risk_dashboard.json": "2e3caedf62af749adb398936640782c07b654c18b9cfff1eecc8b7e0ee177a41",
+    "docs/model_readiness.json": "dafe09f75f95300d4631b7da895ec5c1f71b24124a9ca26b810ba247cacb8efe",
+    "docs/production_model_authorization.json": "1420e79f4520cfb8f71e53bd3de10d5ccc8dded113718dd4959e71793ff051f6",
+    "docs/calibration.json": "b897246b33ed290b8af076d58f81d3b4d2e0bc0b08e7a8aa563d254b31e8fcf7",
+    "docs/pit_full_replay_audit.json": "8aecb44bccb67440c39c1ba888b999008804ab1a37f973bef4cfc984b44d4894",
+    "docs/global_history.json": "0cd7a99b88c2fc2d62553cf4250b4260971ab8b6eec2b2ae232a33ff3157b8f6",
+    "docs/warmstart_forward_status.json": "e2d8f4ba04f72e117c94d29765a355e28293afbcb64feafc4aa0c8109e086405",
+    "docs/foreign_cash_ranking.json": "6eaeccdf6ab0f02a54f73fa4ed83c5f096b30683a1a3907e76d930f76fd7907f",
+    "docs/taiwan_premarket_status.json": "9d724d5f82ba083e043a2cb4aeba5a6cff2aafc6616f635ed45ae51ff56bb4dd",
+    "storage/prospective/v2/forecasts/2026-12-18.json": "e503415ac3ffefdbe804181a5c708ea0c7f682c6f5cc7eb68c1ad1113da4e1f2"
+  },
+  "version_evidence": {
+    "authorization_id": "global-risk-radar-warmstart-v2-historical-display-2026-12-20",
+    "authorization_sha256": "1420e79f4520cfb8f71e53bd3de10d5ccc8dded113718dd4959e71793ff051f6",
+    "frozen_panel_sha256": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
+    "parent_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
+    "v2_protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
+    "implementation_files_verified": 9,
+    "historical_evidence_files_verified": 4,
+    "frozen_artifacts_verified": 5,
+    "code_and_workflow_paths_compared_with_browser_tested_commit": 188,
+    "changed_paths": []
+  },
+  "published_snapshot": {
+    "data_updated_utc": "2026-12-20T13:20:13.360596+00:00",
+    "score_generated_at_utc": "2026-12-20T13:20:16.129689+00:00",
+    "gate_evaluated_at_utc": "2026-12-20T13:20:16.260923+00:00",
+    "quality_gates_passed": 5,
+    "taiwan_score": 85.84467,
+    "taiwan_factor_sum_unrounded": 85.84466520694289,
+    "taiwan_factors": 6,
+    "taiwan_coverage": 1.0,
+    "global_score": 30.5,
+    "global_factors": 7,
+    "global_coverage": 1.0,
+    "forecast_session": "2026-12-18",
+    "signal_observed_session": "2026-12-16",
+    "next_session": "2026-12-21",
+    "created_at_utc": "2026-12-18T13:53:31.431989+00:00",
+    "valid_until_taipei": "2026-12-21T14:15:00+08:00",
+    "threshold": 63.91871,
+    "forecast_sha256": "e503415ac3ffefdbe804181a5c708ea0c7f682c6f5cc7eb68c1ad1113da4e1f2",
+    "inputs_sha256": "bcd8b9dc418e7aed8f39b9c1ab49842ec6ed20f870195af0525c3b66e5650434",
+    "retained_official_response_evidence_count": 24,
+    "validated_history_input_count": 49
+  },
+  "test_evidence": {
+    "scheduled_deployment": {
+      "run_id": "50630415318",
+      "url": "https://github.com/volkone/global-risk-radar/actions/runs/50630415318",
+      "status": "success",
+      "unit_tests_passed": 157,
+      "completed_at_utc": "2026-12-20T13:20:43Z",
+      "note": "Scheduled build and publication; public Chromium step intentionally skipped for schedule."
+    },
+    "public_desktop_mobile_browser_acceptance": {
+      "run_id": "50630271235",
+      "url": "https://github.com/volkone/global-risk-radar/actions/runs/50630271235",
+      "status": "success",
+      "tested_code_commit": "35e409627f7cae6726efa7ca9ae805b043ed1d1f",
+      "mobile_viewport_css_px": [
+        360,
+        800
+      ],
+      "js_errors": 0,
+      "failed_requests": 0,
+      "formal_gate": "PASS",
+      "formal_restrictions_verified": true
+    },
+    "independent_browser_acceptance": {
+      "run_id": "50630271290",
+      "url": "https://github.com/volkone/global-risk-radar/actions/runs/50630271290",
+      "status": "success"
+    },
+    "dashboard_integration_regression": {
+      "run_id": "50630271274",
+      "url": "https://github.com/volkone/global-risk-radar/actions/runs/50630271274",
+      "status": "success"
+    },
+    "current_snapshot_offline": {
+      "publication_bundle_verification": "PASS",
+      "static_integration_contract": "PASS",
+      "model_gate_regression_tests_passed": 21,
+      "provider_requests": 0
+    },
+    "live_site_observation": {
+      "observed_taipei_window": "2026-12-20 21:27–21:28",
+      "published_update_taipei": "2026-12-20 21:20:13",
+      "formal_score_display": "85.8",
+      "formal_score_color_rgb": [
+        255,
+        153,
+        157
+      ],
+      "formal_gate_label": "正式模型 PASS（歷史驗證授權）",
+      "v2_series_points": 6,
+      "global_historical_points": 718,
+      "global_filtered_points": 60,
+      "factor_date_selector_passed": true,
+      "ranking_buy_rows": 25,
+      "ranking_sell_rows": 25,
+      "ranking_next_page": "第 13–24 筆，共 225 筆",
+      "desktop_viewport_css_width": 1363,
+      "document_scroll_width": 1348,
+      "risk_error_text": "",
+      "site_console_errors_observed": 0,
+      "console_note": "Only unrelated browser extension metadata messages were observed in the interactive browser; the public Chromium job separately reported zero page errors and zero failed requests."
+    }
+  },
+  "acceptance_checks": [
+    {
+      "item": "五項正式品質關卡與授權範圍",
+      "passed": true,
+      "evidence": "Live gate 5/5 PASS; limited risk-display authorization only."
+    },
+    {
+      "item": "全套授權及凍結雜湊",
+      "passed": true,
+      "evidence": "9 implementation, 4 historical evidence, 5 frozen artifacts; authorization manifest SHA matches gate."
+    },
+    {
+      "item": "正式台灣六因子評分",
+      "passed": true,
+      "evidence": "Recomputed 85.84467 from the immutable V2 forecast and equal eligible weights; page 85.8, threshold 63.91871."
+    },
+    {
+      "item": "全球七因子評分與廣度",
+      "passed": true,
+      "evidence": "Recomputed 30.5, coverage 100%; same global v3 code."
+    },
+    {
+      "item": "歷史資料與評分曲線",
+      "passed": true,
+      "evidence": "Taiwan 696/718, global 718/718, PIT 4308 positions and zero mismatches. Live series, 60-day filter and date selector exercised."
+    },
+    {
+      "item": "預測時間與官方交易日曆",
+      "passed": true,
+      "evidence": "Actual Sunday display correct; simulated Monday cutoff and official holiday rollover below."
+    },
+    {
+      "item": "過期、缺值、錯誤授權及版本變更停止出分",
+      "passed": true,
+      "evidence": "Existing 157 CI tests, re-run 21 gate tests, existing public browser simulated stale/missing/mismatched authorization; no fabricated forecasts."
+    },
+    {
+      "item": "異常紅色與市場策略解讀",
+      "passed": true,
+      "evidence": "Live formal score has red risk-number class, warning interpretation and limited scope stated; existing market alert and advice panels visible."
+    },
+    {
+      "item": "外資買賣超排行與資料",
+      "passed": true,
+      "evidence": "Live buy/sell 25 rows each, pagination and source scope; independent CSV ranking and rebound windows recomputed exactly."
+    },
+    {
+      "item": "盤前急跌、盤中廣度、盤後去槓桿",
+      "passed": true,
+      "evidence": "Live panels populated, next-session early record matches retained file; official date and source shown."
+    },
+    {
+      "item": "手機及桌面網站",
+      "passed": true,
+      "evidence": "Actual public Chromium desktop/mobile acceptance on unchanged checked code, plus live desktop interactive audit of latest snapshot."
+    },
+    {
+      "item": "既有自動更新與限制",
+      "passed": true,
+      "evidence": "Latest existing scheduled run succeeded; no added schedules, collector requests, or edits to model/thresholds/forecast ledger for final acceptance."
+    }
+  ],
+  "simulated_freshness_tests": [
+    {
+      "simulated_time_taipei": "2026-12-21T08:29:59+08:00",
+      "gate": "PASS",
+      "reason": "verified_v2_forecast",
+      "authorization_still_valid": true,
+      "formal_score": 85.84467
+    },
+    {
+      "simulated_time_taipei": "2026-12-21T08:30:00+08:00",
+      "gate": "PASS",
+      "reason": "verified_v2_forecast",
+      "authorization_still_valid": true,
+      "formal_score": 85.84467
+    },
+    {
+      "simulated_time_taipei": "2026-12-21T14:14:59+08:00",
+      "gate": "PASS",
+      "reason": "verified_v2_forecast",
+      "authorization_still_valid": true,
+      "formal_score": 85.84467
+    },
+    {
+      "simulated_time_taipei": "2026-12-21T14:15:00+08:00",
+      "gate": "BLOCKED",
+      "reason": "awaiting_issuance_window",
+      "authorization_still_valid": true,
+      "formal_score": null
+    },
+    {
+      "simulated_time_taipei": "2026-12-21T20:00:00+08:00",
+      "gate": "BLOCKED",
+      "reason": "missing_current_v2_forecast",
+      "authorization_still_valid": true,
+      "formal_score": null
+    }
+  ],
+  "simulated_holiday_rollover": {
+    "date": "2026-12-25",
+    "anchor": "2026-12-24",
+    "next_session": "2026-12-28",
+    "actual_future_observations_created": false
+  },
+  "source_and_coverage_limits": {
+    "historical_model_panel_sessions": 718,
+    "official_txf_certified_scope": 717,
+    "official_txf_excluded_dates": [
+      "2023-11-13"
+    ],
+    "alfred_panel_values_verified": 4218,
+    "alfred_unused_versions_excluded": [
+      {
+        "factor": "hy",
+        "observation_date": "2023-11-13",
+        "bootstrap_effective_date": "2024-01-15",
+        "saved_value": 4.03
+      },
+      {
+        "factor": "ig",
+        "observation_date": "2023-11-13",
+        "bootstrap_effective_date": "2024-01-15",
+        "saved_value": 1.25
+      }
+    ],
+    "historical_release_minute_certified": false,
+    "historical_20day_nonoverlapping_cases": 25,
+    "market_quality_report_summary": {
+      "pass": 13,
+      "caution": 0,
+      "blocked": 7
+    },
+    "unconnected_non_scoring_metrics": {
+      "prime": "高盛 Prime Book AI 資金流",
+      "supply": "美股回購與 IPO 供給",
+      "capex": "AI 巨頭資本支出指引",
+      "fcf": "AI 巨頭自由現金流",
+      "eps": "Nasdaq 100 EPS 預估修正",
+      "airev": "AI 晶片與雲端營收"
+    },
+    "institutional_composite_quality": "blocked",
+    "separate_institutional_submetrics_passed": {
+      "inst.cash_inst": "pass",
+      "inst.futures": "pass"
+    },
+    "foreign_cash_ranking": {
+      "start": "2004-04-07",
+      "end": "2026-12-18",
+      "sessions": 5587,
+      "top_sell_count": 25,
+      "top_buy_count": 25,
+      "sell_entry_events": 225,
+      "buy_entry_events": 253,
+      "complete_sell_5day_rebound_windows": 55,
+      "rebound_note": "Only complete observed windows are usable; older missing closes are explicitly marked insufficient, not extrapolated."
+    },
+    "global_breadth_note": "S&P 500 breadth uses retained external adjusted-price aggregate; source overlap was verified, not individual exchange-level constituents.",
+    "premarket_target": "2026-12-21",
+    "premarket_capture_at_utc": "2026-12-18T22:47:51.927241+00:00",
+    "premarket_status_at_capture": "clear"
+  },
+  "prospective_validation": {
+    "version": "warmstart_v2",
+    "predictions": 6,
+    "outcomes": 1,
+    "missed_sessions_after_first_prediction": [],
+    "horizons": {
+      "20d": {
+        "mature_nonoverlapping": 0,
+        "required_for_independent_review": 30,
+        "remaining": 30,
+        "pending": 6
+      },
+      "5d": {
+        "mature_nonoverlapping": 1,
+        "required_for_independent_review": 30,
+        "remaining": 29,
+        "pending": 5
+      }
+    },
+    "independent_validation_passed": false,
+    "historical_warmup_counts_as_prospective": false
+  },
+  "limitations_and_next_phase": [
+    "Final operational acceptance is as of the reviewed snapshot and scoped authorization; each future score must pass the runtime gate. This does not certify predictive reliability or authorize trading.",
+    "Acceptance occurred on a Sunday; 2026-12-21 live rollover is not observed yet. Time boundary and holiday behavior were tested using the unchanged retained ledger and simulated clocks, not invented future market data.",
+    "Optional unconnected indicators remain explicitly unavailable. They are not included in the 7-factor global or 6-factor Taiwan score. Institutional composite is partial; its individually qualified cash/futures data are separate. Do not claim all 18 indicators are connected.",
+    "Continue the existing independent prospective collection and outcome maturity validation as stage 4; 30 mature nonoverlapping cases per horizon remain a separate review floor. GitHub schedule delivery is best-effort.",
+    "No original market-source redownload, new collector dispatch, schedule changes, model/threshold changes, or retroactive predictions were made for this acceptance. This record is committed with skip ci to avoid an unnecessary additional deployment; normal publication can include it on the next scheduled run."
+  ]
+}
