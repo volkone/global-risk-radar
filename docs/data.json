@@ -1,9 +1,9 @@
 {
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-20",
-    "checked_at": "2026-12-20T13:20:13.168097+00:00",
-    "trading_day": false,
+    "date": "2026-12-21",
+    "checked_at": "2026-12-20T18:23:17.881532+00:00",
+    "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
       "prior_day_pct": -3,
@@ -200,7 +200,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-18",
-      "checked_at": "2026-12-20T13:20:13.168097+00:00",
+      "checked_at": "2026-12-20T18:23:17.881532+00:00",
       "taiex_pct": 0.4446363115,
       "tse": {
         "up": 600,
@@ -316,16 +316,18 @@
     }
   },
   "source_checks": {
-    "tw_margin": "2026-12-19T14:11:22.237776+00:00",
-    "tw_cash_inst": "2026-12-19T14:11:22.237776+00:00",
+    "tw_margin": "2026-12-20T18:23:13.284057+00:00",
+    "tw_cash_inst": "2026-12-20T18:23:13.284057+00:00",
     "tw_futures": "2026-12-18T13:53:37.288124+00:00"
   },
-  "updated_utc": "2026-12-20T13:20:13.360596+00:00",
+  "updated_utc": "2026-12-20T18:23:18.071587+00:00",
   "request_stats": {
-    "requests": 7,
-    "success": 7,
+    "requests": 12,
+    "success": 12,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 3,
+      "www.twse.com.tw": 2,
       "openapi.taifex.com.tw": 1,
       "query1.finance.yahoo.com": 6
     },
@@ -717,9 +719,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-19T14:11:22.237776+00:00",
-      "change20bp": 19.0,
-      "cache_status": "cached"
+      "checked_at": "2026-12-20T18:23:13.284057+00:00",
+      "change20bp": 19.0
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -1095,8 +1096,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-19T14:11:22.237776+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-20T18:23:13.284057+00:00"
     },
     "vix": {
       "name": "VIX",
@@ -1472,8 +1472,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-19T14:11:22.237776+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-20T18:23:13.284057+00:00"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2313,7 +2312,7 @@
       "drawdown_pct": 10.88,
       "reference": "近一年最高收盤價",
       "spx": 7301.33,
-      "checked_at": "2026-12-20T13:20:12.094733+00:00"
+      "checked_at": "2026-12-20T18:23:13.284057+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2332,7 +2331,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-20T13:20:13.167006+00:00",
+      "checked_at": "2026-12-20T18:23:17.880444+00:00",
       "value": 43.14,
       "date": "2026-12-18",
       "market_breadth": {
@@ -2468,7 +2467,7 @@
       "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳",
       "official_sources": {
         "margin": {
-          "checked_at": "2026-12-19T14:11:22.237776+00:00",
+          "checked_at": "2026-12-20T18:23:13.284057+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
           "records": 3,
           "sample_fields": [
@@ -2490,7 +2489,7 @@
           "amount_thousands": 421964389
         }
       },
-      "checked_at": "2026-12-19T14:11:22.237776+00:00",
+      "checked_at": "2026-12-20T18:23:13.284057+00:00",
       "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json",
       "date": "2026-12-18",
       "value": 421964389000,
@@ -2524,7 +2523,7 @@
       "reason": "法人現貨金額與期貨口數分別顯示",
       "official_sources": {
         "cash_inst": {
-          "checked_at": "2026-12-19T14:11:22.237776+00:00",
+          "checked_at": "2026-12-20T18:23:13.284057+00:00",
           "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json",
           "records": 6,
           "sample_fields": [
@@ -4056,8 +4055,8 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.071,
-      "date": "2026-12-19",
+      "value": 33.103,
+      "date": "2026-12-20",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
@@ -4418,11 +4417,11 @@
           "value": 33.099
         },
         {
-          "date": "2026-12-19",
-          "value": 33.071
+          "date": "2026-12-20",
+          "value": 33.103
         }
       ],
-      "checked_at": "2026-12-20T13:20:12.094733+00:00",
+      "checked_at": "2026-12-20T18:23:13.284057+00:00",
       "dxy": 106.29
     }
   },
