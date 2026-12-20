@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "evaluated_for_date": "2026-12-21",
-  "evaluated_at_utc": "2026-12-20T18:23:20.839867+00:00",
+  "evaluated_at_utc": "2026-12-20T22:24:25.125643+00:00",
   "checks": [
     {
       "id": "publication",
