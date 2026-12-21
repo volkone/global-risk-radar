@@ -4,7 +4,7 @@
   "p0": {
     "global_coverage": 1.0,
     "minimum_coverage": 0.85,
-    "score": 28.3,
+    "score": 28.2,
     "missing_components": [],
     "complete": true
   },
