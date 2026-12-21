@@ -1,7 +1,7 @@
 {
-  "status": "PASS",
+  "status": "BLOCKED",
   "evaluated_for_date": "2026-12-21",
-  "evaluated_at_utc": "2026-12-21T02:39:48.949061+00:00",
+  "evaluated_at_utc": "2026-12-21T08:55:33.288854+00:00",
   "checks": [
     {
       "id": "publication",
@@ -41,33 +41,22 @@
     {
       "id": "current_forecast",
       "label": "V2 可追溯前瞻分數",
-      "passed": true,
-      "evidence": "storage/prospective/v2/forecasts/2026-12-18.json",
+      "passed": false,
+      "evidence": "storage/prospective/v2/forecasts/2026-12-21.json",
       "forecast_version": "warmstart_v2",
       "protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
-      "reason_code": "verified_v2_forecast",
-      "forecast_session": "2026-12-18",
-      "next_session": "2026-12-21",
-      "capture_deadline_taipei": "2026-12-21T08:30:00+08:00",
-      "valid_until_taipei": "2026-12-21T14:15:00+08:00",
+      "reason_code": "awaiting_issuance_window",
+      "forecast_session": "2026-12-21",
+      "next_session": "2026-12-22",
+      "capture_deadline_taipei": "2026-12-22T08:30:00+08:00",
+      "valid_until_taipei": "2026-12-22T14:15:00+08:00",
       "calendar_sha256": "79105ac6b3791f16c54a9b37459558e64b00cf83bf1b6a539205ef111ba5ce58",
-      "detail": "事前留存、官方交易日、輸入與來源證據雜湊及凍結分數重算一致；此項不等於正式模型授權。",
-      "created_at_utc": "2026-12-18T13:53:31.431989+00:00",
-      "started_at_utc": "2026-12-18T13:53:25.172333+00:00",
-      "signal_observed_session": "2026-12-16",
-      "github_run_id": "50309287254",
-      "forecast_sha256": "e503415ac3ffefdbe804181a5c708ea0c7f682c6f5cc7eb68c1ad1113da4e1f2",
-      "inputs_sha256": "bcd8b9dc418e7aed8f39b9c1ab49842ec6ed20f870195af0525c3b66e5650434",
-      "retained_evidence_sha256": "642956c058c68254873d188637536decc3c0964ddd0053512083c6bbf6dda8e6",
-      "official_response_evidence_count": 24,
-      "validated_history_input_count": 49,
-      "score": 85.84467,
-      "valid_factors": 6,
-      "source_release_minute_certified": false,
-      "independent_validation_passed": false
+      "detail": "上一筆預測已到期，等待資料日 20:00 後的新預測。"
     }
   ],
-  "blockers": [],
+  "blockers": [
+    "V2 可追溯前瞻分數"
+  ],
   "source_panel_sha256": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
   "frozen_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
   "forecast_version": "warmstart_v2",

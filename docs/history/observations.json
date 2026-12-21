@@ -1,17 +1,26 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T02:39:45.421321+00:00",
-  "record_count": 330,
-  "revision_count": 358,
+  "generated_at": "2026-12-21T08:55:30.069621+00:00",
+  "record_count": 331,
+  "revision_count": 359,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-21",
-      "value": 33.07,
+      "value": 33.033,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
+    },
+    {
+      "metric_id": "taiex.tw_price",
+      "provider": "TWSE",
+      "scope": "",
+      "observation_date": "2026-12-21",
+      "value": 39520.69,
+      "unit": "points",
+      "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
     },
     {
       "metric_id": "fx",
