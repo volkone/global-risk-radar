@@ -1,0 +1,15 @@
+{
+  "session": "2026-12-21",
+  "attempts": [
+    {
+      "started_at": "2026-12-21T15:35:20.259529+00:00",
+      "sources": [
+        "cash_inst",
+        "futures",
+        "margin",
+        "maint"
+      ]
+    }
+  ],
+  "max_attempts": 2
+}
