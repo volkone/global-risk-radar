@@ -7,6 +7,9 @@ on:
     types: [completed]
   schedule:
     - cron: '17 * * * *'
+    # Taipei 21:30 initial incremental check; 21:50 one bounded retry.
+    - cron: '30 13 * * 1-5'
+    - cron: '50 13 * * 1-5'
   workflow_dispatch:
 concurrency:
   group: global-risk-radar
@@ -19,6 +22,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    env:
+      RADAR_POSTCLOSE_ONLY: ${{ (github.event_name == 'schedule' && (github.event.schedule == '30 13 * * 1-5' || github.event.schedule == '50 13 * * 1-5')) && '1' || '0' }}
     outputs:
       pages_artifact_name: ${{ steps.pages_artifact.outputs.name }}
     steps:
@@ -30,21 +35,38 @@ jobs:
           python-version: '3.11'
       # Run before the slower full collector / forward ledger.
       - name: Capture eligible premarket warning first
+        if: env.RADAR_POSTCLOSE_ONLY != '1'
         continue-on-error: true
         run: python -u scripts/premarket_capture.py
       - name: Persist premarket evidence immediately
+        if: env.RADAR_POSTCLOSE_ONLY != '1'
         run: bash scripts/persist_premarket.sh
       - name: Run quality regression tests
         run: python -m unittest discover -s tests -v
       - name: Recover missed capture and settle matured forward windows
+        if: env.RADAR_POSTCLOSE_ONLY != '1'
         continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -u scripts/warmstart_forward.py
       - name: Persist forward ledger before running the longer market update
+        if: env.RADAR_POSTCLOSE_ONLY != '1'
         run: bash scripts/persist_warmstart_forward.sh
+      - name: Reserve post-close attempt before data requests
+        env:
+          RADAR_POSTCLOSE_PLAN: ${{ runner.temp }}/radar-postclose-plan.json
+        run: |
+          python scripts/reserve_postclose.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add storage/postclose_attempts.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Reserve bounded post-close source checks [skip ci]'
+            git push origin HEAD:main
+          fi
       - name: Collect risk indicators and evaluate alerts
         env:
+          RADAR_POSTCLOSE_PLAN: ${{ runner.temp }}/radar-postclose-plan.json
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -62,6 +84,7 @@ jobs:
       - name: Run no-lookahead historical threshold diagnostics
         run: python scripts/backtest.py
       - name: Build descriptive three-year global score history
+        if: env.RADAR_POSTCLOSE_ONLY != '1'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/global_history.py

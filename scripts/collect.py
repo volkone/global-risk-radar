@@ -7,6 +7,7 @@ import taiwan_credit
 import taiwan_market_breadth
 import premarket_capture
 import us_market_breadth
+import taiwan_freshness as freshness
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OUT=ROOT/"docs"/"data.json"
 NOW=datetime.datetime.now(datetime.timezone.utc)
@@ -138,12 +139,7 @@ def official_daily_taiwan(day):
          "foreign_tx_net_oi":report["value"],"contract":"臺股期貨","trader":"外資及陸資"}
 
 def expected_taifex_session(now):
- # Keep the existing conservative 20:00 Taipei publication cutoff, but
- # resolve the last due exchange session on weekends and before the cutoff.
- local=now.astimezone(crash_watch.TAIPEI)
- through=local.date() if local.hour>=20 else local.date()-datetime.timedelta(days=1)
- days=crash_watch.sessions_through(through,1,crash_watch.calendar())
- return days[-1] if days else None
+ return freshness.expected_session(now,crash_watch.calendar(),freshness.CUTOFFS["futures"])
 
 def current_taifex_record(record,expected,today):
  date=record.get("date")
@@ -151,33 +147,32 @@ def current_taifex_record(record,expected,today):
          and record.get("unit")=="口" and type(record.get("foreign_tx_net_oi")) is int
          and isinstance(date,str) and expected<=date<=today)
 
-def taiwan(metrics,old):
+def taiwan(metrics,old,*,allowed=None,expected_dates=None,days=None):
  previous=old.get("metrics",{})
  checks=old.setdefault("source_checks",{})
  local=NOW.astimezone(datetime.timezone(datetime.timedelta(hours=8)))
  day=local.date().isoformat()
- expected_futures=expected_taifex_session(NOW)
+ days=crash_watch.calendar() if days is None else days
+ expected_dates=freshness.expected_dates(NOW,days) if expected_dates is None else expected_dates
+ expected_futures=expected_dates["futures"]
  for kind,url in TW_ENDPOINTS.items():
   key="margin" if kind=="margin" else "inst"
   prev=previous.get(key,{})
   prev_record=prev.get("official_sources",{}).get(kind,{})
-  stamp=checks.get("tw_"+kind)
-  fresh=False
-  if stamp and prev_record.get("status") in ("ok","partial"):
-   try:fresh=(NOW-datetime.datetime.fromisoformat(stamp)).total_seconds()<86400
-   except (ValueError,TypeError):pass
-  record=dict(prev_record) if fresh else {}
-  if fresh and kind=="margin" and (record.get("unit")!="TWD" or record.get("source_url")!=url):fresh=False;record={}
-  if fresh and kind=="cash_inst" and not record.get("date"):fresh=False;record={}
-  # A still-cached report from yesterday must not suppress today's post-close check.
-  if (fresh and kind in ("margin","cash_inst") and local.weekday()<5
-      and local.hour>=(21 if kind=="margin" else 17) and record.get("date")!=day):
-   fresh=False;record={}
-  if not fresh:
+  expected=expected_dates[kind]
+  fresh=freshness.current(prev_record,expected,NOW,days)
+  if kind=="futures" and expected:
+   fresh=fresh and current_taifex_record(prev_record,expected,day)
+  record=dict(prev_record)
+  if fresh:
+   record["cache_status"]="cached"
+  permitted=expected is not None and (allowed is None or kind in allowed)
+  if not fresh and permitted and kind!="futures":
    try:
     raw_date=None
     if kind in ("cash_inst","margin"):
-     obj=json.loads(fetch(url,timeout=12))
+     query=url+"&date="+expected.replace("-","")
+     obj=json.loads(fetch(query,timeout=12))
      if not isinstance(obj,dict):raise ValueError("unexpected_summary_schema")
      raw_date=obj.get("date")
      if kind=="margin":
@@ -223,7 +218,7 @@ def taiwan(metrics,old):
       r=candidates[0];net=num(pick(r,"OpenInterest(Net)","未平倉口數(淨額)","未平倉淨額"))
       if net is not None and date_of(r):
        record.update(status="ok",foreign_tx_net_oi=round(net),date=date_of(r),unit="口",provider="TAIFEX",contract=str(pick(r,"ContractCode","商品名稱","契約")),trader=str(pick(r,"Item","身份別","交易人類別")))
-    if kind=="margin" and not record.get("date"):raise ValueError("margin_missing_trade_date")
+    if not freshness.current(record,expected,NOW,days):raise ValueError("expected_TWSE_session_missing")
     if record.get("status") in ("ok","partial"):checks["tw_"+kind]=NOW.isoformat()
     else:record["status"]="unavailable";record["reason"]="schema_validation_failed"
     print("Taiwan",kind,record["status"],record.get("date",""),flush=True)
@@ -233,7 +228,7 @@ def taiwan(metrics,old):
     record["last_error"]=type(exc).__name__+": "+str(exc)[:120]
     print("Taiwan",kind,"fallback",type(exc).__name__,flush=True)
   if not record and prev_record:record=dict(prev_record)
-  if kind=="futures" and expected_futures and not current_taifex_record(record,expected_futures,day):
+  if kind=="futures" and permitted and expected_futures and not fresh:
    # Never replace an already verified current-session record with the
    # lagging open API or an unsuccessful recheck. Otherwise fetch exactly
    # the most recent due session, not the current calendar date.
@@ -252,8 +247,14 @@ def taiwan(metrics,old):
      if record.get("status") in ("ok","partial"):
       record.update(cache_status="stale",last_error="expected_TAIFEX_session_missing: "+type(exc).__name__)
      print("Taiwan",kind,"dated endpoint unavailable",expected_futures,type(exc).__name__,flush=True)
+  if not freshness.current(record,expected,NOW,days):
+   record=dict(record,cache_status="stale",expected_date=expected)
+   record.setdefault("last_error","expected_session_missing_or_unverified")
+  elif record:
+   record["expected_date"]=expected
   if record:metrics[key].setdefault("official_sources",{})[kind]=record
   if kind=="margin" and record.get("status")=="ok" and record.get("unit")=="TWD":
+   for field in ("cache_status","last_error"):metrics["margin"].pop(field,None)
    metrics["margin"].update({k:v for k,v in record.items() if k not in ("sample_fields","records")})
   elif kind=="cash_inst" and record.get("status")=="ok":
    metrics["inst"]["cash_categories"]=record["categories"]
@@ -271,9 +272,52 @@ def taiwan(metrics,old):
    if field not in ("name","group","source","frequency"):metrics["margin"][field]=value
   metrics["margin"]["cache_status"]="stale"
 
+def update_credit(metrics,old,fetch,expected,allowed,days):
+ prior=old.get("taiwan_crash_watch",{}).get("credit",{})
+ if "maint" in allowed:
+  return taiwan_credit.refresh(metrics["maint"],fetch,expected["maint"],days,count=1)
+ retained=old.get("metrics",{}).get("maint",{})
+ if retained:metrics["maint"]=dict(retained)
+ if not freshness.current(metrics["maint"],expected["maint"],NOW,days):
+  metrics["maint"].update(cache_status="stale",expected_date=expected["maint"])
+  return dict(prior,status="pending",expected_date=expected["maint"])
+ return dict(prior,expected_date=expected["maint"],status="ok")
+
+def postclose_only(old,days,expected,allowed,ledger):
+ # The extra schedules never collect US markets or replay live quote feeds.
+ # Use existing verified snapshot and update only the missing Taiwan sources.
+ import copy
+ payload=copy.deepcopy(old)
+ metrics=payload["metrics"]
+ taiwan(metrics,old,allowed=allowed,expected_dates=expected,days=days)
+ watch=payload.setdefault("taiwan_crash_watch",{})
+ watch["credit"]=update_credit(metrics,old,fetch,expected,allowed,days)
+ if allowed and set(allowed)&{"margin","cash_inst"}:
+  sessions=crash_watch.sessions_through(datetime.date.fromisoformat(expected["margin"]),6,days)
+  if sessions:watch["leverage"]=crash_watch.leverage(metrics,sessions,fetch,watch.get("leverage",{}))
+ payload.update(updated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                source_checks=old.get("source_checks",{}),request_stats=STATS,
+                postclose_status=freshness.report(metrics,ledger,NOW,days))
+ OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2))
+ print("Post-close targeted:",allowed,"requests",STATS["requests"],payload["postclose_status"],flush=True)
+
 def main():
  try:old=json.loads(OUT.read_text())
  except (FileNotFoundError,ValueError):old={}
+ days=crash_watch.calendar()
+ reserved=os.getenv("RADAR_POSTCLOSE_PLAN")
+ if reserved:
+  plan=json.loads(pathlib.Path(reserved).read_text())
+  NOW_reserved=datetime.datetime.fromisoformat(plan["planned_at"])
+  expected,allowed,ledger=plan["expected"],plan["allowed"],plan["ledger"]
+  # The reservation is made immediately before this collector, after all
+  # pre-market/forward work. Never reuse an old execution's request budget.
+  if abs((NOW-NOW_reserved).total_seconds())>300:raise RuntimeError("postclose_reservation_expired")
+ else:
+  expected,allowed,ledger=freshness.plan(old.get("metrics",{}),old.get("postclose_status",{}),NOW,days)
+ if os.getenv("RADAR_POSTCLOSE_ONLY")=="1" and old.get("metrics"):
+  postclose_only(old,days,expected,allowed,ledger)
+  return
  previous=old.get("active_alerts",{})
  previous_failures=old.get("source_failure_streaks",{})
  metrics={k:{"name":n,"group":g,"source":s,"frequency":f,"status":"unavailable","reason":"尚未接入可靠來源"} for k,n,g,s,f in CATALOG}
@@ -303,7 +347,7 @@ def main():
     metrics[k]["last_error"]=str(exc)[:150]
     metrics[k]["checked_at"]=NOW.isoformat()
     print("FRED",k,"unavailable",str(exc)[:150],flush=True)
- taiwan(metrics,old)
+ taiwan(metrics,old,allowed=allowed,expected_dates=expected,days=days)
  prices={}
  completed_us=crash_watch.expected_us_session(NOW)
  for k,s in YAHOO.items():
@@ -393,10 +437,10 @@ def main():
                             datetime.datetime.now(datetime.timezone.utc),days,
                             premarket_record=premarket_record)
  through=watch.get("leverage",{}).get("date")
- watch["credit"]=taiwan_credit.refresh(metrics["maint"],fetch_watch,through,days)
+ watch["credit"]=update_credit(metrics,old,fetch_watch,expected,allowed,days)
  watch["trend_breadth"]=taiwan_market_breadth.refresh(fetch_watch,through,days)
  watch["request_stats"]=dict(watch_stats,limit=WATCH_MAX_REQUESTS)
- payload={"taiwan_crash_watch":watch,"source_checks":old.get("source_checks",{}),"updated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"request_stats":STATS,"source_failure_streaks":streaks,"metrics":metrics,"active_alerts":alerts,"pending_notifications":pending,"notes":["無資料不代表安全；免費端點可能延遲或停用","回撤基準：近一年最高收盤價","18項已列示，但尚未全部完成資料串接"]}
+ payload={"postclose_status":freshness.report(metrics,ledger,NOW,days),"taiwan_crash_watch":watch,"source_checks":old.get("source_checks",{}),"updated_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"request_stats":STATS,"source_failure_streaks":streaks,"metrics":metrics,"active_alerts":alerts,"pending_notifications":pending,"notes":["無資料不代表安全；免費端點可能延遲或停用","回撤基準：近一年最高收盤價","18項已列示，但尚未全部完成資料串接"]}
  OUT.parent.mkdir(parents=True,exist_ok=True)
  OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2))
  print("Updated:",sum(m["status"]=="ok" for m in metrics.values()),"full metrics;",len(alerts),"active alerts; requests",STATS["requests"],"failures",STATS["failure"])

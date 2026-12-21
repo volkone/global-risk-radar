@@ -76,14 +76,14 @@ def summarize(records, through, calendar, status):
     return result
 
 
-def refresh(metric, fetch, through, calendar):
+def refresh(metric, fetch, through, calendar, *, count=60):
     if not through:
         return None
     archive = read_history(HISTORY, {"records": {}})
     records = archive["records"]
     try:
         if through not in records:
-            body = fetch(source_url(through))
+            body = fetch(source_url(through,count=count))
             observed = datetime.now(timezone.utc)
             incoming = parse_report(json.loads(body), through, calendar, observed)
             merged = merge_reports(records, incoming)
@@ -101,7 +101,8 @@ def refresh(metric, fetch, through, calendar):
                       provider="TWSE", scope=SCOPE, unit="%", date=result["date"],
                       value=result["maintenance_pct"], checked_at=result["observed_at"],
                       source_url=source_url(result["date"], count=1))
-        recent = sessions_through(date.fromisoformat(through), 2, calendar)
-        if result["date"] not in recent or status == "source_error":
+        metric.pop("cache_status",None)
+        metric.pop("last_error",None)
+        if result["date"] != through or status != "ok":
             metric["cache_status"] = "stale"
     return result

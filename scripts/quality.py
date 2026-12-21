@@ -32,8 +32,33 @@ def date_value(value):
         return None
 
 
-def evaluate(snapshot, history, today=None):
+def evaluate(snapshot, history, today=None, *, now=None, calendar=None):
+    # Historical unit tests can supply a date only. Production passes an actual
+    # timezone-aware evaluation time, not the snapshot generation timestamp.
+    expected = {}
+    if now is not None:
+        try:
+            try:
+                from taiwan_freshness import expected_dates, TAIPEI
+                if calendar is None:
+                    from taiwan_crash_watch import calendar as load_calendar
+            except ImportError:
+                from scripts.taiwan_freshness import expected_dates, TAIPEI
+                if calendar is None:
+                    from scripts.taiwan_crash_watch import calendar as load_calendar
+            expected = expected_dates(now, load_calendar() if calendar is None else calendar)
+            today = now.astimezone(TAIPEI).date()
+        except (OSError, ValueError, KeyError, ImportError):
+            expected = dict.fromkeys(("margin", "maint", "cash_inst", "futures"))
     today = today or dt.datetime.now(dt.timezone.utc).date()
+    def session_gate(key, observed, errors):
+        if key not in expected:
+            return
+        due = expected[key]
+        if not due:
+            errors.append("expected_trading_session_unverified")
+        elif observed is None or observed.isoformat() < due:
+            errors.append("expected_trading_session_missing")
     issues = []
     results = {}
     for key, metric in snapshot.get("metrics", {}).items():
@@ -107,9 +132,11 @@ def evaluate(snapshot, history, today=None):
                 warnings.append("not_yet_in_history")
             elif len(matches) != 1 or matches[0].get("value") != value:
                 errors.append("history_snapshot_disagreement")
+        session_gate(key, date, errors)
         quality = "blocked" if errors else ("caution" if warnings else "pass")
         results[key] = {"quality": quality, "source": source, "date": date.isoformat() if date else None,
                         "age_days": (today - date).days if date else None,
+                        "expected_date": expected.get(key),
                         "errors": errors, "warnings": warnings}
         for issue in errors:
             issues.append({"metric": key, "severity": "error", "code": issue})
@@ -118,9 +145,13 @@ def evaluate(snapshot, history, today=None):
     # Composite institutional metrics are not scalar scores. Validate official
     # cash and futures independently instead of treating the whole group as data.
     inst = snapshot.get("metrics", {}).get("inst", {})
-    for source_id, record in inst.get("official_sources", {}).items():
-        if source_id not in ("cash_inst", "futures") or not isinstance(record, dict):
+    sources = inst.get("official_sources", {})
+    for source_id in ("cash_inst", "futures"):
+        if source_id not in sources and source_id not in expected:
             continue
+        record = sources.get(source_id, {})
+        if not isinstance(record, dict):
+            record = {}
         name = "inst." + source_id
         errors = []
         date = date_value(record.get("date"))
@@ -145,9 +176,11 @@ def evaluate(snapshot, history, today=None):
             if (record.get("unit") != "口" or isinstance(net, bool)
                     or not isinstance(net, (int, float)) or not math.isfinite(net)):
                 errors.append("invalid_foreign_futures_net_oi")
+        session_gate(source_id, date, errors)
         results[name] = {"quality": "blocked" if errors else "pass", "source": name,
                          "date": date.isoformat() if date else None,
                          "age_days": (today - date).days if date else None,
+                         "expected_date": expected.get(source_id),
                          "errors": errors, "warnings": []}
         for issue in errors:
             issues.append({"metric": name, "severity": "error", "code": issue})
@@ -163,7 +196,7 @@ def evaluate(snapshot, history, today=None):
 def main():
     snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     history = json.loads(HISTORY.read_text(encoding="utf-8"))
-    report = evaluate(snapshot, history)
+    report = evaluate(snapshot, history, now=dt.datetime.now(dt.timezone.utc))
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Quality:", report["summary"], "issues:", len(report["issues"]))
 
