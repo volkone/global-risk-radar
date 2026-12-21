@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-21T08:55:30.261398+00:00",
-  "snapshot_updated_at": "2026-12-21T08:55:30.017736+00:00",
-  "history_generated_at": "2026-12-21T08:55:30.069621+00:00",
+  "evaluated_at": "2026-12-21T15:35:29.762904+00:00",
+  "snapshot_updated_at": "2026-12-21T15:35:29.609200+00:00",
+  "history_generated_at": "2026-12-21T15:35:29.663268+00:00",
   "summary": {
     "pass": 13,
     "caution": 0,
@@ -14,6 +14,7 @@
       "source": "hy",
       "date": "2026-12-17",
       "age_days": 4,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -22,6 +23,7 @@
       "source": "ig",
       "date": "2026-12-17",
       "age_days": 4,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -30,6 +32,7 @@
       "source": "vix",
       "date": "2026-12-17",
       "age_days": 4,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -38,6 +41,7 @@
       "source": "us10y",
       "date": "2026-12-17",
       "age_days": 4,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -46,6 +50,7 @@
       "source": "nfci",
       "date": "2026-12-11",
       "age_days": 10,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -54,6 +59,7 @@
       "source": "indices",
       "date": "2026-12-18",
       "age_days": 3,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -62,6 +68,7 @@
       "source": "breadth",
       "date": "2026-12-18",
       "age_days": 3,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -70,6 +77,7 @@
       "source": "prime",
       "date": null,
       "age_days": null,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_date",
@@ -83,6 +91,7 @@
       "source": "supply",
       "date": null,
       "age_days": null,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_date",
@@ -96,6 +105,7 @@
       "source": "capex",
       "date": null,
       "age_days": null,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_date",
@@ -109,6 +119,7 @@
       "source": "fcf",
       "date": null,
       "age_days": null,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_date",
@@ -122,6 +133,7 @@
       "source": "eps",
       "date": null,
       "age_days": null,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_date",
@@ -135,6 +147,7 @@
       "source": "airev",
       "date": null,
       "age_days": null,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_date",
@@ -146,24 +159,27 @@
     "margin": {
       "quality": "pass",
       "source": "margin.margin",
-      "date": "2026-12-18",
-      "age_days": 3,
+      "date": "2026-12-21",
+      "age_days": 0,
+      "expected_date": "2026-12-21",
       "errors": [],
       "warnings": []
     },
     "maint": {
       "quality": "pass",
       "source": "maint",
-      "date": "2026-12-18",
-      "age_days": 3,
+      "date": "2026-12-21",
+      "age_days": 0,
+      "expected_date": "2026-12-21",
       "errors": [],
       "warnings": []
     },
     "inst": {
       "quality": "blocked",
       "source": "inst",
-      "date": "2026-12-18",
-      "age_days": 3,
+      "date": "2026-12-21",
+      "age_days": 0,
+      "expected_date": null,
       "errors": [
         "source_not_verified",
         "missing_or_invalid_numeric_value",
@@ -176,6 +192,7 @@
       "source": "taiex.tw_price",
       "date": "2026-12-21",
       "age_days": 0,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
@@ -184,22 +201,25 @@
       "source": "fx",
       "date": "2026-12-21",
       "age_days": 0,
+      "expected_date": null,
       "errors": [],
       "warnings": []
     },
     "inst.cash_inst": {
       "quality": "pass",
       "source": "inst.cash_inst",
-      "date": "2026-12-18",
-      "age_days": 3,
+      "date": "2026-12-21",
+      "age_days": 0,
+      "expected_date": "2026-12-21",
       "errors": [],
       "warnings": []
     },
     "inst.futures": {
       "quality": "pass",
       "source": "inst.futures",
-      "date": "2026-12-18",
-      "age_days": 3,
+      "date": "2026-12-21",
+      "age_days": 0,
+      "expected_date": "2026-12-21",
       "errors": [],
       "warnings": []
     }
