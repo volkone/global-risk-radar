@@ -2,7 +2,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-21",
-    "checked_at": "2026-12-21T02:06:19.196235+00:00",
+    "checked_at": "2026-12-21T02:38:40.522333+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -198,8 +198,32 @@
       "us_date": "2026-12-18"
     },
     "market": {
-      "mode": "unavailable",
-      "date": "2026-12-21"
+      "quote_at": "2026-12-21T10:38:00+08:00",
+      "taiex_pct": 2.3444886202,
+      "tpex_pct": 1.01945629,
+      "relative_pp": -1.3250323302,
+      "gap_pct": 1.1507808285,
+      "mode": "intraday",
+      "date": "2026-12-21",
+      "tse": {
+        "members": 1096,
+        "returned": 0,
+        "coverage_pct": 0.0,
+        "limit_coverage_pct": 0,
+        "down_pct": null,
+        "limit_down_pct": null
+      },
+      "otc": {
+        "members": 903,
+        "returned": 0,
+        "coverage_pct": 0.0,
+        "limit_coverage_pct": 0,
+        "down_pct": null,
+        "limit_down_pct": null
+      },
+      "captured_at": "2026-12-21T02:39:45.076330+00:00",
+      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
+      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
     "leverage": {
       "date": "2026-12-18",
@@ -279,14 +303,27 @@
       }
     },
     "request_stats": {
-      "requests": 1,
-      "success": 0,
-      "failure": 1,
+      "requests": 18,
+      "success": 6,
+      "failure": 12,
       "by_host": {
-        "mis.twse.com.tw": 1
+        "mis.twse.com.tw": 16,
+        "openapi.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
       },
       "errors": [
-        "mis.twse.com.tw:URLError"
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError"
       ],
       "skipped": [],
       "limit": 24
@@ -295,9 +332,9 @@
   "source_checks": {
     "tw_margin": "2026-12-20T18:23:13.284057+00:00",
     "tw_cash_inst": "2026-12-20T18:23:13.284057+00:00",
-    "tw_futures": "2026-12-18T13:53:37.288124+00:00"
+    "tw_futures": "2026-12-21T02:38:39.926261+00:00"
   },
-  "updated_utc": "2026-12-21T02:06:20.199237+00:00",
+  "updated_utc": "2026-12-21T02:39:45.361568+00:00",
   "request_stats": {
     "requests": 7,
     "success": 7,
@@ -2286,7 +2323,7 @@
       "drawdown_pct": 10.88,
       "reference": "近一年最高收盤價",
       "spx": 7301.33,
-      "checked_at": "2026-12-21T02:06:13.956842+00:00"
+      "checked_at": "2026-12-21T02:38:39.926261+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2305,7 +2342,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-21T02:06:19.195075+00:00",
+      "checked_at": "2026-12-21T02:38:40.520909+00:00",
       "value": 43.14,
       "date": "2026-12-18",
       "market_breadth": {
@@ -2539,16 +2576,33 @@
           "reason": "集中市場法人現貨買賣超金額；外資自營商不重複計入合計"
         },
         "futures": {
+          "checked_at": "2026-12-21T02:38:39.926261+00:00",
+          "source_url": "https://openapi.taifex.com.tw/v1/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
+          "records": 66,
+          "sample_fields": [
+            "Date",
+            "ContractCode",
+            "Item",
+            "TradingVolume(Long)",
+            "TradingValue(Long)(Thousands)",
+            "TradingVolume(Short)",
+            "TradingValue(Short)(Thousands)",
+            "TradingVolume(Net)",
+            "TradingValue(Net)(Thousands)",
+            "OpenInterest(Long)",
+            "ContractValueofOpenInterest(Long)(Thousands)",
+            "OpenInterest(Short)",
+            "ContractValueofOpenInterest(Short)(Thousands)",
+            "OpenInterest(Net)",
+            "ContractValueofOpenInterest(Net)(Thousands)"
+          ],
           "status": "ok",
-          "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F18&commodityId=TXF&queryType=1",
-          "provider": "TAIFEX",
+          "foreign_tx_net_oi": -104631,
           "date": "2026-12-18",
           "unit": "口",
-          "foreign_tx_net_oi": -104631,
+          "provider": "TAIFEX",
           "contract": "臺股期貨",
-          "trader": "外資及陸資",
-          "checked_at": "2026-12-18T13:53:37.288124+00:00",
-          "cache_status": "cached"
+          "trader": "外資及陸資"
         }
       },
       "cash_categories": [
@@ -4029,7 +4083,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.063,
+      "value": 33.07,
       "date": "2026-12-21",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4392,11 +4446,11 @@
         },
         {
           "date": "2026-12-21",
-          "value": 33.063
+          "value": 33.07
         }
       ],
-      "checked_at": "2026-12-21T02:06:13.956842+00:00",
-      "dxy": 106.24
+      "checked_at": "2026-12-21T02:38:39.926261+00:00",
+      "dxy": 106.29
     }
   },
   "active_alerts": {
