@@ -1,40 +1,40 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-21T15:35:32.239087+00:00",
+  "generated_at": "2026-12-21T18:58:18.792187+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. This is not independent prospective validation, probability, or trading authorization.",
   "global": {
     "status": "provisional",
-    "score": 30.5,
+    "score": 28.3,
     "coverage": 1.0,
     "min_coverage": 0.85,
     "components": [
       {
         "metric": "hy",
         "weight": 25,
-        "signal": 28.5,
+        "signal": 27.5,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-17",
-        "contribution": 7.125
+        "observed_date": "2026-12-18",
+        "contribution": 6.875
       },
       {
         "metric": "ig",
         "weight": 10,
-        "signal": 19.6,
+        "signal": 18.8,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-17",
-        "contribution": 1.96
+        "observed_date": "2026-12-18",
+        "contribution": 1.88
       },
       {
         "metric": "vix",
         "weight": 20,
-        "signal": 25.39,
+        "signal": 16.33,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-17",
-        "contribution": 5.078
+        "observed_date": "2026-12-18",
+        "contribution": 3.2659999999999996
       },
       {
         "metric": "indices",
@@ -77,7 +77,7 @@
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-21T15:35:29.609200+00:00"
+    "as_of": "2026-12-21T18:58:16.182306+00:00"
   },
   "taiwan": {
     "status": "authorized_scoped_historical",
@@ -149,8 +149,8 @@
     "as_of": "2026-12-21",
     "quality_gate": {
       "status": "PASS",
-      "evaluated_for_date": "2026-12-21",
-      "evaluated_at_utc": "2026-12-21T15:35:32.376845+00:00",
+      "evaluated_for_date": "2026-12-22",
+      "evaluated_at_utc": "2026-12-21T18:58:18.919081+00:00",
       "checks": [
         {
           "id": "publication",
