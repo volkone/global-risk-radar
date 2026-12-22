@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-22T20:03:04.579825+00:00",
+    "checked_at": "2026-12-22T20:30:26.185188+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-23",
-    "checked_at": "2026-12-22T19:20:17.995332+00:00",
+    "checked_at": "2026-12-22T20:30:26.685648+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -240,7 +240,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-22",
-      "checked_at": "2026-12-22T19:20:17.995332+00:00",
+      "checked_at": "2026-12-22T20:30:26.685648+00:00",
       "taiex_pct": -2.1588691898,
       "tse": {
         "up": 453,
@@ -360,12 +360,14 @@
     "tw_cash_inst": "2026-12-22T16:46:41.831749+00:00",
     "tw_futures": "2026-12-22T16:46:41.831749+00:00"
   },
-  "updated_utc": "2026-12-22T20:03:04.585620+00:00",
+  "updated_utc": "2026-12-22T20:30:26.812882+00:00",
   "request_stats": {
-    "requests": 0,
-    "success": 0,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
-    "by_host": {},
+    "by_host": {
+      "query1.finance.yahoo.com": 6
+    },
     "errors": [],
     "skipped": []
   },
@@ -755,7 +757,8 @@
       ],
       "provider": "FRED official API",
       "checked_at": "2026-12-22T19:20:16.996455+00:00",
-      "change20bp": -6.0
+      "change20bp": -6.0,
+      "cache_status": "cached"
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -1131,7 +1134,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-22T19:20:16.996455+00:00"
+      "checked_at": "2026-12-22T19:20:16.996455+00:00",
+      "cache_status": "cached"
     },
     "vix": {
       "name": "VIX",
@@ -1507,7 +1511,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-22T19:20:16.996455+00:00"
+      "checked_at": "2026-12-22T19:20:16.996455+00:00",
+      "cache_status": "cached"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2339,7 +2344,7 @@
       "drawdown_pct": 10.65,
       "reference": "近一年最高收盤價",
       "spx": 7349.16,
-      "checked_at": "2026-12-22T19:20:16.996455+00:00"
+      "checked_at": "2026-12-22T20:30:26.185188+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2358,7 +2363,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-22T19:20:17.993951+00:00",
+      "checked_at": "2026-12-22T20:30:26.684565+00:00",
       "value": 42.54,
       "date": "2026-12-21",
       "market_breadth": {
@@ -4088,7 +4093,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.111,
+      "value": 33.107,
       "date": "2026-12-22",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4451,11 +4456,11 @@
         },
         {
           "date": "2026-12-22",
-          "value": 33.111
+          "value": 33.107
         }
       ],
-      "checked_at": "2026-12-22T19:20:16.996455+00:00",
-      "dxy": 106.11
+      "checked_at": "2026-12-22T20:30:26.185188+00:00",
+      "dxy": 106.12
     }
   },
   "active_alerts": {
