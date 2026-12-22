@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-22T02:25:03.297735+00:00",
+    "checked_at": "2026-12-22T04:11:11.894775+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-22",
-    "checked_at": "2026-12-22T02:25:03.850382+00:00",
+    "checked_at": "2026-12-22T04:11:12.368702+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -238,27 +238,40 @@
       "us_date": "2026-12-21"
     },
     "market": {
-      "quote_at": "2026-12-22T10:24:00+08:00",
-      "taiex_pct": -0.8838408439,
-      "tpex_pct": 0.9776902887,
-      "relative_pp": 1.8615311326,
+      "quote_at": "2026-12-22T12:10:00+08:00",
+      "taiex_pct": -1.6683666201,
+      "tpex_pct": 0.0590551181,
+      "relative_pp": 1.7274217382000001,
       "gap_pct": -0.7503664536,
       "mode": "intraday",
       "date": "2026-12-22",
       "tse": {
-        "up": 161,
-        "down": 97,
-        "flat": 24,
+        "up": 128,
+        "down": 132,
+        "flat": 27,
         "limit_down": 0,
-        "compared": 282,
+        "compared": 287,
         "down_pct": null,
         "limit_down_pct": null,
         "members": 1095,
         "returned": 300,
-        "coverage_pct": 25.75,
-        "limit_coverage_pct": 98.58
+        "coverage_pct": 26.21,
+        "limit_coverage_pct": 100.0
       },
-      "captured_at": "2026-12-22T02:25:41.900681+00:00",
+      "otc": {
+        "up": 0,
+        "down": 1,
+        "flat": 1,
+        "limit_down": 0,
+        "compared": 2,
+        "down_pct": null,
+        "limit_down_pct": null,
+        "members": 903,
+        "returned": 3,
+        "coverage_pct": 0.22,
+        "limit_coverage_pct": 100.0
+      },
+      "captured_at": "2026-12-22T04:11:47.880452+00:00",
       "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
       "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
@@ -340,11 +353,11 @@
       }
     },
     "request_stats": {
-      "requests": 11,
-      "success": 5,
-      "failure": 6,
+      "requests": 18,
+      "success": 13,
+      "failure": 5,
       "by_host": {
-        "mis.twse.com.tw": 9,
+        "mis.twse.com.tw": 16,
         "openapi.twse.com.tw": 1,
         "www.tpex.org.tw": 1
       },
@@ -353,8 +366,7 @@
         "mis.twse.com.tw:TimeoutError",
         "mis.twse.com.tw:TimeoutError",
         "mis.twse.com.tw:TimeoutError",
-        "mis.twse.com.tw:TimeoutError",
-        "www.tpex.org.tw:TimeoutError"
+        "mis.twse.com.tw:TimeoutError"
       ],
       "skipped": [],
       "limit": 24
@@ -365,7 +377,7 @@
     "tw_cash_inst": "2026-12-21T15:35:21.644161+00:00",
     "tw_futures": "2026-12-21T15:35:21.644161+00:00"
   },
-  "updated_utc": "2026-12-22T02:25:42.192930+00:00",
+  "updated_utc": "2026-12-22T04:11:48.127617+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2349,7 +2361,7 @@
       "drawdown_pct": 10.65,
       "reference": "近一年最高收盤價",
       "spx": 7349.16,
-      "checked_at": "2026-12-22T02:25:03.297735+00:00"
+      "checked_at": "2026-12-22T04:11:11.894775+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2368,7 +2380,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-22T02:25:03.848040+00:00",
+      "checked_at": "2026-12-22T04:11:12.367052+00:00",
       "value": 42.54,
       "date": "2026-12-21",
       "market_breadth": {
@@ -4103,7 +4115,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.035,
+      "value": 33.08,
       "date": "2026-12-22",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4466,10 +4478,10 @@
         },
         {
           "date": "2026-12-22",
-          "value": 33.035
+          "value": 33.08
         }
       ],
-      "checked_at": "2026-12-22T02:25:03.297735+00:00",
+      "checked_at": "2026-12-22T04:11:11.894775+00:00",
       "dxy": 106.25
     }
   },
