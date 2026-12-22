@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-22T19:20:16.996455+00:00",
+    "checked_at": "2026-12-22T19:59:46.380092+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -360,15 +360,12 @@
     "tw_cash_inst": "2026-12-22T16:46:41.831749+00:00",
     "tw_futures": "2026-12-22T16:46:41.831749+00:00"
   },
-  "updated_utc": "2026-12-22T19:20:18.211051+00:00",
+  "updated_utc": "2026-12-22T19:59:46.386175+00:00",
   "request_stats": {
-    "requests": 9,
-    "success": 9,
+    "requests": 0,
+    "success": 0,
     "failure": 0,
-    "by_host": {
-      "api.stlouisfed.org": 3,
-      "query1.finance.yahoo.com": 6
-    },
+    "by_host": {},
     "errors": [],
     "skipped": []
   },
