@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-22T20:30:28.682099+00:00",
+  "generated_at": "2026-12-22T21:58:49.530211+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. This is not independent prospective validation, probability, or trading authorization.",
   "global": {
     "status": "provisional",
-    "score": 27.8,
+    "score": 28.5,
     "coverage": 1.0,
     "min_coverage": 0.85,
     "components": [
@@ -39,11 +39,11 @@
       {
         "metric": "indices",
         "weight": 20,
-        "signal": 35.5,
+        "signal": 39.47,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-21",
-        "contribution": 7.1
+        "observed_date": "2026-12-22",
+        "contribution": 7.894
       },
       {
         "metric": "nfci",
@@ -66,18 +66,18 @@
       {
         "metric": "breadth",
         "weight": 10,
-        "signal": 57.46,
+        "signal": 57.26,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-21",
-        "raw_value": 42.54,
+        "observed_date": "2026-12-22",
+        "raw_value": 42.74,
         "source": "DeanFi / Yahoo Finance（非官方）",
         "measure": "sp500_above_sma50",
-        "contribution": 5.746
+        "contribution": 5.726
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-22T20:30:26.812882+00:00"
+    "as_of": "2026-12-22T21:58:47.295249+00:00"
   },
   "taiwan": {
     "status": "authorized_scoped_historical",
@@ -150,7 +150,7 @@
     "quality_gate": {
       "status": "PASS",
       "evaluated_for_date": "2026-12-23",
-      "evaluated_at_utc": "2026-12-22T20:30:28.774031+00:00",
+      "evaluated_at_utc": "2026-12-22T21:58:49.645731+00:00",
       "checks": [
         {
           "id": "publication",
