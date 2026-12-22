@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-21T22:12:21.913703+00:00",
+    "checked_at": "2026-12-22T01:26:11.023583+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-22",
-    "checked_at": "2026-12-21T22:12:22.723415+00:00",
+    "checked_at": "2026-12-22T01:26:12.233864+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -238,35 +238,24 @@
       "us_date": "2026-12-21"
     },
     "market": {
-      "mode": "close",
-      "date": "2026-12-21",
-      "checked_at": "2026-12-21T22:12:22.723415+00:00",
-      "taiex_pct": 2.8183762785,
+      "quote_at": "2026-12-22T09:26:00+08:00",
+      "taiex_pct": -0.4447290774,
+      "tpex_pct": 1.6797900262,
+      "relative_pp": 2.1245191036,
+      "gap_pct": -0.7503664536,
+      "mode": "intraday",
+      "date": "2026-12-22",
       "tse": {
-        "up": 868,
-        "down": 157,
-        "flat": 57,
-        "limit_down": 0,
-        "compared": 1082,
-        "down_pct": 14.51,
-        "limit_down_pct": 0.0,
-        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261221&type=MS&response=json"
+        "members": 1095,
+        "returned": 0,
+        "coverage_pct": 0.0,
+        "limit_coverage_pct": 0,
+        "down_pct": null,
+        "limit_down_pct": null
       },
-      "otc": {
-        "up": 591,
-        "down": 223,
-        "flat": 61,
-        "limit_down": 4,
-        "compared": 875,
-        "down_pct": 25.49,
-        "limit_down_pct": 0.46,
-        "index_pct": 1.5458422175,
-        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F12%2F21&response=json"
-      },
-      "tpex_pct": 1.5458422175,
-      "relative_pp": -1.2725340610000002,
-      "gap_pct": 1.1507808285,
-      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json"
+      "captured_at": "2026-12-22T01:26:54.424638+00:00",
+      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
+      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
     "leverage": {
       "date": "2026-12-21",
@@ -346,11 +335,24 @@
       }
     },
     "request_stats": {
-      "requests": 0,
-      "success": 0,
-      "failure": 0,
-      "by_host": {},
-      "errors": [],
+      "requests": 11,
+      "success": 3,
+      "failure": 8,
+      "by_host": {
+        "mis.twse.com.tw": 9,
+        "openapi.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
+      },
+      "errors": [
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "www.tpex.org.tw:TimeoutError"
+      ],
       "skipped": [],
       "limit": 24
     }
@@ -360,12 +362,13 @@
     "tw_cash_inst": "2026-12-21T15:35:21.644161+00:00",
     "tw_futures": "2026-12-21T15:35:21.644161+00:00"
   },
-  "updated_utc": "2026-12-21T22:12:22.940257+00:00",
+  "updated_utc": "2026-12-22T01:26:54.674496+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 8,
+    "success": 8,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -1521,19 +1524,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 4.99,
-      "date": "2026-12-17",
+      "value": 4.98,
+      "date": "2026-12-18",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
-        {
-          "date": "2026-08-12",
-          "value": 4.68
-        },
-        {
-          "date": "2026-08-13",
-          "value": 4.63
-        },
         {
           "date": "2026-08-14",
           "value": 4.68
@@ -1877,11 +1872,14 @@
         {
           "date": "2026-12-17",
           "value": 4.99
+        },
+        {
+          "date": "2026-12-18",
+          "value": 4.98
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-20T22:24:20.883271+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-22T01:26:11.023583+00:00"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1969,8 +1967,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-20T22:24:20.883271+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-22T01:26:11.023583+00:00"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2348,7 +2345,7 @@
       "drawdown_pct": 10.65,
       "reference": "近一年最高收盤價",
       "spx": 7349.16,
-      "checked_at": "2026-12-21T22:12:21.913703+00:00"
+      "checked_at": "2026-12-22T01:26:11.023583+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2364,10 +2361,10 @@
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
       "expected_us_session": "2026-12-21",
-      "capture_status": "captured",
-      "requests": 2,
+      "capture_status": "cached",
+      "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-21T22:12:22.719704+00:00",
+      "checked_at": "2026-12-22T01:26:12.232213+00:00",
       "value": 42.54,
       "date": "2026-12-21",
       "market_breadth": {
@@ -2441,6 +2438,7 @@
           "value": 42.54
         }
       ],
+      "cache_status": "cached",
       "sox_ndx": {
         "status": "ok",
         "value": 0.363,
@@ -4096,15 +4094,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.012,
-      "date": "2026-12-21",
+      "value": 33.048,
+      "date": "2026-12-22",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-17",
-          "value": 31.85
-        },
         {
           "date": "2026-08-18",
           "value": 31.882
@@ -4459,11 +4453,15 @@
         },
         {
           "date": "2026-12-21",
-          "value": 33.012
+          "value": 33.104
+        },
+        {
+          "date": "2026-12-22",
+          "value": 33.048
         }
       ],
-      "checked_at": "2026-12-21T22:12:21.913703+00:00",
-      "dxy": 106.16
+      "checked_at": "2026-12-22T01:26:11.023583+00:00",
+      "dxy": 106.21
     }
   },
   "active_alerts": {
