@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-22T08:55:18.104667+00:00",
-  "snapshot_updated_at": "2026-12-22T08:55:17.951491+00:00",
-  "history_generated_at": "2026-12-22T08:55:18.012199+00:00",
+  "evaluated_at": "2026-12-22T16:47:00.372908+00:00",
+  "snapshot_updated_at": "2026-12-22T16:47:00.256928+00:00",
+  "history_generated_at": "2026-12-22T16:47:00.302067+00:00",
   "summary": {
     "pass": 13,
     "caution": 0,
@@ -13,7 +13,7 @@
       "quality": "pass",
       "source": "hy",
       "date": "2026-12-18",
-      "age_days": 4,
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -22,7 +22,7 @@
       "quality": "pass",
       "source": "ig",
       "date": "2026-12-18",
-      "age_days": 4,
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -31,7 +31,7 @@
       "quality": "pass",
       "source": "vix",
       "date": "2026-12-18",
-      "age_days": 4,
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -40,7 +40,7 @@
       "quality": "pass",
       "source": "us10y",
       "date": "2026-12-18",
-      "age_days": 4,
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -49,7 +49,7 @@
       "quality": "pass",
       "source": "nfci",
       "date": "2026-12-11",
-      "age_days": 11,
+      "age_days": 12,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -58,7 +58,7 @@
       "quality": "pass",
       "source": "indices",
       "date": "2026-12-21",
-      "age_days": 1,
+      "age_days": 2,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -67,7 +67,7 @@
       "quality": "pass",
       "source": "breadth",
       "date": "2026-12-21",
-      "age_days": 1,
+      "age_days": 2,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -159,25 +159,25 @@
     "margin": {
       "quality": "pass",
       "source": "margin.margin",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "age_days": 1,
-      "expected_date": "2026-12-21",
+      "expected_date": "2026-12-22",
       "errors": [],
       "warnings": []
     },
     "maint": {
       "quality": "pass",
       "source": "maint",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "age_days": 1,
-      "expected_date": "2026-12-21",
+      "expected_date": "2026-12-22",
       "errors": [],
       "warnings": []
     },
     "inst": {
       "quality": "blocked",
       "source": "inst",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "age_days": 1,
       "expected_date": null,
       "errors": [
@@ -191,7 +191,7 @@
       "quality": "pass",
       "source": "taiex.tw_price",
       "date": "2026-12-22",
-      "age_days": 0,
+      "age_days": 1,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -200,7 +200,7 @@
       "quality": "pass",
       "source": "fx",
       "date": "2026-12-22",
-      "age_days": 0,
+      "age_days": 1,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -208,18 +208,18 @@
     "inst.cash_inst": {
       "quality": "pass",
       "source": "inst.cash_inst",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "age_days": 1,
-      "expected_date": "2026-12-21",
+      "expected_date": "2026-12-22",
       "errors": [],
       "warnings": []
     },
     "inst.futures": {
       "quality": "pass",
       "source": "inst.futures",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "age_days": 1,
-      "expected_date": "2026-12-21",
+      "expected_date": "2026-12-22",
       "errors": [],
       "warnings": []
     }
