@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-23T00:46:11.082680+00:00",
+    "checked_at": "2026-12-23T02:21:23.405178+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-23",
-    "checked_at": "2026-12-23T00:46:12.155206+00:00",
+    "checked_at": "2026-12-23T02:21:24.271480+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -238,35 +238,29 @@
       "us_date": "2026-12-22"
     },
     "market": {
-      "mode": "close",
-      "date": "2026-12-22",
-      "checked_at": "2026-12-23T00:46:12.155206+00:00",
-      "taiex_pct": -2.1588691898,
+      "quote_at": "2026-12-23T10:20:00+08:00",
+      "taiex_pct": -2.8689475319,
+      "tpex_pct": -4.0886812934,
+      "relative_pp": -1.2197337614999997,
+      "gap_pct": -0.0232753665,
+      "mode": "intraday",
+      "date": "2026-12-23",
       "tse": {
-        "up": 453,
-        "down": 522,
-        "flat": 101,
-        "limit_down": 5,
-        "compared": 1076,
-        "down_pct": 48.51,
-        "limit_down_pct": 0.46,
-        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261222&type=MS&response=json"
+        "up": 99,
+        "down": 385,
+        "flat": 60,
+        "limit_down": 2,
+        "compared": 544,
+        "down_pct": null,
+        "limit_down_pct": null,
+        "members": 1095,
+        "returned": 599,
+        "coverage_pct": 49.68,
+        "limit_coverage_pct": 99.26
       },
-      "otc": {
-        "up": 380,
-        "down": 390,
-        "flat": 88,
-        "limit_down": 0,
-        "compared": 858,
-        "down_pct": 45.45,
-        "limit_down_pct": 0.0,
-        "index_pct": -0.2591863517,
-        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F12%2F22&response=json"
-      },
-      "tpex_pct": -0.2591863517,
-      "relative_pp": 1.8996828381,
-      "gap_pct": -0.7503664536,
-      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json"
+      "captured_at": "2026-12-23T02:21:58.309999+00:00",
+      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
+      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
     "leverage": {
       "date": "2026-12-22",
@@ -346,11 +340,18 @@
       }
     },
     "request_stats": {
-      "requests": 0,
-      "success": 0,
-      "failure": 0,
-      "by_host": {},
-      "errors": [],
+      "requests": 11,
+      "success": 9,
+      "failure": 2,
+      "by_host": {
+        "mis.twse.com.tw": 9,
+        "openapi.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
+      },
+      "errors": [
+        "mis.twse.com.tw:TimeoutError",
+        "www.tpex.org.tw:URLError"
+      ],
       "skipped": [],
       "limit": 24
     }
@@ -360,12 +361,13 @@
     "tw_cash_inst": "2026-12-22T16:46:41.831749+00:00",
     "tw_futures": "2026-12-22T16:46:41.831749+00:00"
   },
-  "updated_utc": "2026-12-23T00:46:12.403369+00:00",
+  "updated_utc": "2026-12-23T02:21:58.478242+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 8,
+    "success": 8,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -1521,15 +1523,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 4.98,
-      "date": "2026-12-18",
+      "value": 5.02,
+      "date": "2026-12-21",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
-        {
-          "date": "2026-08-14",
-          "value": 4.68
-        },
         {
           "date": "2026-08-17",
           "value": 4.72
@@ -1873,11 +1871,14 @@
         {
           "date": "2026-12-18",
           "value": 4.98
+        },
+        {
+          "date": "2026-12-21",
+          "value": 5.02
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-22T01:26:11.023583+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-23T02:21:23.405178+00:00"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1891,10 +1892,6 @@
       "unit": "index",
       "source_url": "https://fred.stlouisfed.org/series/NFCI",
       "history": [
-        {
-          "date": "2026-08-14",
-          "value": -0.544
-        },
         {
           "date": "2026-08-21",
           "value": -0.545
@@ -1965,8 +1962,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-22T01:26:11.023583+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-23T02:21:23.405178+00:00"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2343,7 +2339,8 @@
       ],
       "drawdown_pct": 11.84,
       "reference": "近一年最高收盤價",
-      "checked_at": "2026-12-23T00:46:11.082680+00:00"
+      "spx": 7318.07,
+      "checked_at": "2026-12-23T02:21:23.405178+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2362,7 +2359,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-23T00:46:12.153138+00:00",
+      "checked_at": "2026-12-23T02:21:24.270081+00:00",
       "value": 42.74,
       "date": "2026-12-22",
       "market_breadth": {
@@ -4096,7 +4093,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.083,
+      "value": 33.112,
       "date": "2026-12-23",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4459,11 +4456,11 @@
         },
         {
           "date": "2026-12-23",
-          "value": 33.083
+          "value": 33.112
         }
       ],
-      "checked_at": "2026-12-23T00:46:11.082680+00:00",
-      "dxy": 106.13
+      "checked_at": "2026-12-23T02:21:23.405178+00:00",
+      "dxy": 106.16
     }
   },
   "active_alerts": {
