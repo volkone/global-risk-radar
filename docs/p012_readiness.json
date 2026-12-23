@@ -2,10 +2,22 @@
   "schema_version": 1,
   "purpose": "P0/P1/P2 independent diagnostics; not production approval",
   "p0": {
-    "global_coverage": 1.0,
+    "global_coverage": 0.9,
     "minimum_coverage": 0.85,
-    "score": 28.9,
-    "missing_components": [],
+    "score": 25.8,
+    "missing_components": [
+      {
+        "metric": "breadth",
+        "weight": 10,
+        "reason": "quality_gate_not_passed",
+        "quality": "blocked",
+        "quality_errors": [
+          "source_not_verified",
+          "stale_cache",
+          "breadth_source_scope_or_completed_session_unverified"
+        ]
+      }
+    ],
     "complete": true
   },
   "p1": {
@@ -28,7 +40,17 @@
     "unmet_checks": []
   },
   "evidence_gaps": {
-    "p0": [],
+    "p0": [
+      {
+        "metric": "breadth",
+        "issue": [
+          "source_not_verified",
+          "stale_cache",
+          "breadth_source_scope_or_completed_session_unverified"
+        ],
+        "required_evidence": "verified market-breadth source and calibrated signal"
+      }
+    ],
     "p1": [],
     "p2": []
   },
