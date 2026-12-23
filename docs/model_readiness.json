@@ -1,7 +1,7 @@
 {
   "status": "BLOCKED",
   "evaluated_for_date": "2026-12-23",
-  "evaluated_at_utc": "2026-12-23T10:00:34.953188+00:00",
+  "evaluated_at_utc": "2026-12-23T15:39:51.646410+00:00",
   "checks": [
     {
       "id": "publication",
@@ -45,13 +45,13 @@
       "evidence": "storage/prospective/v2/forecasts/2026-12-23.json",
       "forecast_version": "warmstart_v2",
       "protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
-      "reason_code": "awaiting_issuance_window",
+      "reason_code": "missing_current_v2_forecast",
       "forecast_session": "2026-12-23",
       "next_session": "2026-12-24",
       "capture_deadline_taipei": "2026-12-24T08:30:00+08:00",
       "valid_until_taipei": "2026-12-24T14:15:00+08:00",
       "calendar_sha256": "79105ac6b3791f16c54a9b37459558e64b00cf83bf1b6a539205ef111ba5ce58",
-      "detail": "上一筆預測已到期，等待資料日 20:00 後的新預測。"
+      "detail": "尚無本交易日範圍的合格 V2 原始預測紀錄。"
     }
   ],
   "blockers": [
