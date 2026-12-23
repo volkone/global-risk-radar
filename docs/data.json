@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-22T21:58:46.357475+00:00",
+    "checked_at": "2026-12-23T00:46:11.082680+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-23",
-    "checked_at": "2026-12-22T21:58:47.120530+00:00",
+    "checked_at": "2026-12-23T00:46:12.155206+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -240,7 +240,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-22",
-      "checked_at": "2026-12-22T21:58:47.120530+00:00",
+      "checked_at": "2026-12-23T00:46:12.155206+00:00",
       "taiex_pct": -2.1588691898,
       "tse": {
         "up": 453,
@@ -360,7 +360,7 @@
     "tw_cash_inst": "2026-12-22T16:46:41.831749+00:00",
     "tw_futures": "2026-12-22T16:46:41.831749+00:00"
   },
-  "updated_utc": "2026-12-22T21:58:47.295249+00:00",
+  "updated_utc": "2026-12-23T00:46:12.403369+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2343,8 +2343,7 @@
       ],
       "drawdown_pct": 11.84,
       "reference": "近一年最高收盤價",
-      "spx": 7318.07,
-      "checked_at": "2026-12-22T21:58:46.357475+00:00"
+      "checked_at": "2026-12-23T00:46:11.082680+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2360,10 +2359,10 @@
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
       "expected_us_session": "2026-12-22",
-      "capture_status": "captured",
-      "requests": 2,
+      "capture_status": "cached",
+      "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-22T21:58:47.117409+00:00",
+      "checked_at": "2026-12-23T00:46:12.153138+00:00",
       "value": 42.74,
       "date": "2026-12-22",
       "market_breadth": {
@@ -2441,6 +2440,7 @@
           "value": 42.74
         }
       ],
+      "cache_status": "cached",
       "sox_ndx": {
         "status": "ok",
         "value": 0.351,
@@ -4096,15 +4096,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.09,
-      "date": "2026-12-22",
+      "value": 33.083,
+      "date": "2026-12-23",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-18",
-          "value": 31.882
-        },
         {
           "date": "2026-08-19",
           "value": 31.815
@@ -4459,10 +4455,14 @@
         },
         {
           "date": "2026-12-22",
-          "value": 33.09
+          "value": 33.016
+        },
+        {
+          "date": "2026-12-23",
+          "value": 33.083
         }
       ],
-      "checked_at": "2026-12-22T21:58:46.357475+00:00",
+      "checked_at": "2026-12-23T00:46:11.082680+00:00",
       "dxy": 106.13
     }
   },
