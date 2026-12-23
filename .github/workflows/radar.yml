@@ -11,8 +11,17 @@ on:
     - cron: '30 13 * * 1-5'
     - cron: '50 13 * * 1-5'
   workflow_dispatch:
+    inputs:
+      postclose_only:
+        description: "Only missing Taiwan post-close sources (bounded by the persisted ledger)"
+        required: false
+        type: boolean
+        default: false
+  issue_comment:
+    types: [created]
 concurrency:
-  group: global-risk-radar
+  # Untrusted or unrelated comments must never displace a real queued radar run.
+  group: ${{ (github.event_name != 'issue_comment' || (!github.event.issue.pull_request && github.event.issue.number == 10 && github.actor == 'volkone' && github.event.comment.user.id == 224431652 && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/radar-postclose '))) && 'global-risk-radar' || format('radar-ignored-comment-{0}', github.run_id) }}
   cancel-in-progress: false
 permissions:
   contents: write
@@ -20,10 +29,11 @@ permissions:
   id-token: write
 jobs:
   build:
+    if: ${{ github.event_name != 'issue_comment' || (!github.event.issue.pull_request && github.event.issue.number == 10 && github.actor == 'volkone' && github.event.comment.user.id == 224431652 && github.event.comment.author_association == 'OWNER' && startsWith(github.event.comment.body, '/radar-postclose ')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      RADAR_POSTCLOSE_ONLY: ${{ (github.event_name == 'schedule' && (github.event.schedule == '30 13 * * 1-5' || github.event.schedule == '50 13 * * 1-5')) && '1' || '0' }}
+      RADAR_POSTCLOSE_ONLY: ${{ (github.event_name == 'issue_comment' || (github.event_name == 'workflow_dispatch' && inputs.postclose_only) || (github.event_name == 'schedule' && (github.event.schedule == '30 13 * * 1-5' || github.event.schedule == '50 13 * * 1-5'))) && '1' || '0' }}
     outputs:
       pages_artifact_name: ${{ steps.pages_artifact.outputs.name }}
     steps:
@@ -33,6 +43,42 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Validate bounded post-close wake-up before any source request
+        if: env.RADAR_POSTCLOSE_ONLY == '1'
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, time, timedelta, timezone
+          from pathlib import Path
+          from taiwan_crash_watch import calendar
+          from taiwan_freshness import TAIPEI, POSTCLOSE, expected_session
+
+          # Targeted runs may never silently fall through to full collection.
+          snapshot = json.loads(Path("docs/data.json").read_text())
+          if not snapshot.get("metrics"):
+              raise SystemExit("Missing existing snapshot; abort targeted run")
+          if os.environ["GITHUB_EVENT_NAME"] == "issue_comment":
+              with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as event_file:
+                  event = json.load(event_file)
+              now = datetime.now(timezone.utc)
+              local = now.astimezone(TAIPEI)
+              anchor = expected_session(now, calendar(), POSTCLOSE)
+              # Accept today's trading session after 21:30, or its delayed
+              # wake-up before 09:00 the next calendar morning. Reject stale
+              # comments rather than spend another trading day's budget.
+              is_current_night = (
+                  local.time() >= POSTCLOSE and anchor == local.date().isoformat()
+              ) or (
+                  local.time() < time(9) and
+                  anchor == (local.date() - timedelta(days=1)).isoformat()
+              )
+              if not is_current_night or event["comment"]["body"] != f"/radar-postclose {anchor}":
+                  raise SystemExit("Watchdog session/time mismatch; no requests made")
+              print("Verified watchdog session:", anchor)
+          PY
       # Run before the slower full collector / forward ledger.
       - name: Capture eligible premarket warning first
         if: env.RADAR_POSTCLOSE_ONLY != '1'
