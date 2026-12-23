@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-23T15:39:43.286673+00:00",
+    "checked_at": "2026-12-23T17:17:59.600330+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -40,8 +40,8 @@
   },
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-23",
-    "checked_at": "2026-12-23T10:00:11.721058+00:00",
+    "date": "2026-12-24",
+    "checked_at": "2026-12-23T17:18:00.158123+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-23",
-      "checked_at": "2026-12-23T10:00:11.721058+00:00",
+      "checked_at": "2026-12-23T17:18:00.158123+00:00",
       "taiex_pct": -3.6111989684,
       "tse": {
         "up": 187,
@@ -307,7 +307,6 @@
       "expected_date": "2026-12-23",
       "markets": {
         "tse": {
-          "stocks_with_close": 1081,
           "ma20": {
             "above": 461,
             "eligible": 1034,
@@ -318,6 +317,7 @@
             "eligible": 1010,
             "pct": 19.1089
           },
+          "stocks_with_close": 1081,
           "ma20_change_5d_pp": 19.27,
           "ma60_change_5d_pp": 9.53,
           "date": "2026-12-23",
@@ -325,36 +325,33 @@
           "status": "ok"
         },
         "otc": {
+          "stocks_with_close": 861,
           "ma20": {
-            "above": 441,
-            "eligible": 741,
-            "pct": 59.5142
+            "above": 345,
+            "eligible": 740,
+            "pct": 46.6216
           },
           "ma60": {
-            "above": 146,
-            "eligible": 669,
-            "pct": 21.8236
+            "above": 135,
+            "eligible": 666,
+            "pct": 20.2703
           },
-          "stocks_with_close": 858,
-          "ma20_change_5d_pp": 31.25,
-          "ma60_change_5d_pp": 10.2,
-          "date": "2026-12-22",
-          "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F12%2F22&id=&response=json",
-          "status": "stale"
+          "ma20_change_5d_pp": 9.31,
+          "ma60_change_5d_pp": 6.86,
+          "date": "2026-12-23",
+          "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F12%2F23&id=&response=json",
+          "status": "ok"
         }
       }
     },
     "request_stats": {
-      "requests": 5,
-      "success": 4,
-      "failure": 1,
+      "requests": 1,
+      "success": 1,
+      "failure": 0,
       "by_host": {
-        "www.twse.com.tw": 3,
-        "www.tpex.org.tw": 2
+        "www.tpex.org.tw": 1
       },
-      "errors": [
-        "www.tpex.org.tw:TimeoutError"
-      ],
+      "errors": [],
       "skipped": [],
       "limit": 24
     }
@@ -364,14 +361,13 @@
     "tw_cash_inst": "2026-12-23T10:00:10.133747+00:00",
     "tw_futures": "2026-12-23T15:39:43.286673+00:00"
   },
-  "updated_utc": "2026-12-23T15:39:48.536601+00:00",
+  "updated_utc": "2026-12-23T17:18:07.207294+00:00",
   "request_stats": {
-    "requests": 5,
-    "success": 5,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
     "by_host": {
-      "www.twse.com.tw": 4,
-      "www.taifex.com.tw": 1
+      "query1.finance.yahoo.com": 6
     },
     "errors": [],
     "skipped": []
@@ -2345,7 +2341,7 @@
       "drawdown_pct": 10.65,
       "reference": "近一年最高收盤價",
       "spx": 7349.16,
-      "checked_at": "2026-12-23T10:00:10.133747+00:00"
+      "checked_at": "2026-12-23T17:17:59.600330+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2364,7 +2360,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-23T10:00:11.718932+00:00",
+      "checked_at": "2026-12-23T17:18:00.156137+00:00",
       "value": 42.74,
       "date": "2026-12-22",
       "market_breadth": {
@@ -2528,7 +2524,8 @@
           "reason": "證交所信用交易統計：融資金額（仟元）今日餘額；次日可能調帳",
           "source_unit": "仟元",
           "amount_thousands": 420230102,
-          "expected_date": "2026-12-23"
+          "expected_date": "2026-12-23",
+          "cache_status": "cached"
         }
       },
       "checked_at": "2026-12-23T15:39:43.286673+00:00",
@@ -2540,7 +2537,8 @@
       "scope": "TWSE上市市場",
       "source_unit": "仟元",
       "amount_thousands": 420230102,
-      "expected_date": "2026-12-23"
+      "expected_date": "2026-12-23",
+      "cache_status": "cached"
     },
     "maint": {
       "name": "全市場整戶擔保維持率",
@@ -2619,7 +2617,8 @@
           "contract": "臺股期貨",
           "trader": "外資及陸資",
           "checked_at": "2026-12-23T15:39:43.286673+00:00",
-          "expected_date": "2026-12-23"
+          "expected_date": "2026-12-23",
+          "cache_status": "cached"
         }
       },
       "cash_categories": [
@@ -4086,12 +4085,7 @@
         }
       },
       "drawdown_pct": 25.19,
-      "reference": "證交所近一年最高收盤價",
-      "yahoo_comparison": {
-        "date": "2026-12-23",
-        "value": 37271.12890625,
-        "status": "ok"
-      }
+      "reference": "證交所近一年最高收盤價"
     },
     "fx": {
       "name": "美元兌新台幣與美元指數",
@@ -4100,7 +4094,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.079,
+      "value": 33.062,
       "date": "2026-12-23",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4463,11 +4457,11 @@
         },
         {
           "date": "2026-12-23",
-          "value": 33.079
+          "value": 33.062
         }
       ],
-      "checked_at": "2026-12-23T10:00:10.133747+00:00",
-      "dxy": 106.26
+      "checked_at": "2026-12-23T17:17:59.600330+00:00",
+      "dxy": 106.4
     }
   },
   "active_alerts": {
