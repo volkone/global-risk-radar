@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-24T03:43:18.155484+00:00",
-  "snapshot_updated_at": "2026-12-24T03:43:18.044470+00:00",
-  "history_generated_at": "2026-12-24T03:43:18.088873+00:00",
+  "evaluated_at": "2026-12-24T10:33:42.123290+00:00",
+  "snapshot_updated_at": "2026-12-24T10:33:41.976029+00:00",
+  "history_generated_at": "2026-12-24T10:33:42.024116+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -194,8 +194,8 @@
     "taiex": {
       "quality": "pass",
       "source": "taiex.tw_price",
-      "date": "2026-12-23",
-      "age_days": 1,
+      "date": "2026-12-24",
+      "age_days": 0,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -212,9 +212,9 @@
     "inst.cash_inst": {
       "quality": "pass",
       "source": "inst.cash_inst",
-      "date": "2026-12-23",
-      "age_days": 1,
-      "expected_date": "2026-12-23",
+      "date": "2026-12-24",
+      "age_days": 0,
+      "expected_date": "2026-12-24",
       "errors": [],
       "warnings": []
     },
