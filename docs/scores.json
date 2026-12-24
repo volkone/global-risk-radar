@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-23T22:57:11.322211+00:00",
+  "generated_at": "2026-12-24T00:49:36.764086+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. This is not independent prospective validation, probability, or trading authorization.",
   "global": {
@@ -77,7 +77,7 @@
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-23T22:57:09.101079+00:00"
+    "as_of": "2026-12-24T00:49:33.829383+00:00"
   },
   "taiwan": {
     "status": "authorized_scoped_historical",
@@ -150,7 +150,7 @@
     "quality_gate": {
       "status": "PASS",
       "evaluated_for_date": "2026-12-24",
-      "evaluated_at_utc": "2026-12-23T22:57:11.439711+00:00",
+      "evaluated_at_utc": "2026-12-24T00:49:36.908029+00:00",
       "checks": [
         {
           "id": "publication",
@@ -365,7 +365,7 @@
         "signal": null,
         "eligible": false,
         "reason": "signal_not_yet_calibrated",
-        "observed_date": "2026-12-23"
+        "observed_date": "2026-12-24"
       }
     ],
     "deprecated": true,
