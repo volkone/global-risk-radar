@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T14:04:54.626920+00:00",
+  "generated_at": "2026-12-24T17:45:12.082134+00:00",
   "record_count": 371,
-  "revision_count": 381,
+  "revision_count": 382,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-24",
-      "value": 33.031,
+      "value": 32.975,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
