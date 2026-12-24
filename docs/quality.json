@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-24T10:33:42.123290+00:00",
-  "snapshot_updated_at": "2026-12-24T10:33:41.976029+00:00",
-  "history_generated_at": "2026-12-24T10:33:42.024116+00:00",
+  "evaluated_at": "2026-12-24T14:04:54.732000+00:00",
+  "snapshot_updated_at": "2026-12-24T14:04:54.583873+00:00",
+  "history_generated_at": "2026-12-24T14:04:54.626920+00:00",
   "summary": {
     "pass": 12,
     "caution": 0,
@@ -163,26 +163,26 @@
     "margin": {
       "quality": "pass",
       "source": "margin.margin",
-      "date": "2026-12-23",
-      "age_days": 1,
-      "expected_date": "2026-12-23",
+      "date": "2026-12-24",
+      "age_days": 0,
+      "expected_date": "2026-12-24",
       "errors": [],
       "warnings": []
     },
     "maint": {
       "quality": "pass",
       "source": "maint",
-      "date": "2026-12-23",
-      "age_days": 1,
-      "expected_date": "2026-12-23",
+      "date": "2026-12-24",
+      "age_days": 0,
+      "expected_date": "2026-12-24",
       "errors": [],
       "warnings": []
     },
     "inst": {
       "quality": "blocked",
       "source": "inst",
-      "date": "2026-12-23",
-      "age_days": 1,
+      "date": "2026-12-24",
+      "age_days": 0,
       "expected_date": null,
       "errors": [
         "source_not_verified",
@@ -221,9 +221,9 @@
     "inst.futures": {
       "quality": "pass",
       "source": "inst.futures",
-      "date": "2026-12-23",
-      "age_days": 1,
-      "expected_date": "2026-12-23",
+      "date": "2026-12-24",
+      "age_days": 0,
+      "expected_date": "2026-12-24",
       "errors": [],
       "warnings": []
     }
