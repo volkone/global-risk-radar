@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-25T19:28:35.765405+00:00",
+    "checked_at": "2026-12-25T20:03:29.252368+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,7 +41,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-26",
-    "checked_at": "2026-12-25T18:44:11.757418+00:00",
+    "checked_at": "2026-12-25T20:03:29.727110+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-24",
-      "checked_at": "2026-12-25T18:44:11.757418+00:00",
+      "checked_at": "2026-12-25T20:03:29.727110+00:00",
       "taiex_pct": 2.0629640153,
       "tse": {
         "up": 651,
@@ -359,12 +359,14 @@
     "tw_cash_inst": "2026-12-24T10:33:22.168372+00:00",
     "tw_futures": "2026-12-24T14:04:48.917715+00:00"
   },
-  "updated_utc": "2026-12-25T19:28:35.770009+00:00",
+  "updated_utc": "2026-12-25T20:03:29.950187+00:00",
   "request_stats": {
-    "requests": 0,
-    "success": 0,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
-    "by_host": {},
+    "by_host": {
+      "query1.finance.yahoo.com": 6
+    },
     "errors": [],
     "skipped": []
   },
@@ -2345,7 +2347,7 @@
       "drawdown_pct": 10.32,
       "reference": "近一年最高收盤價",
       "spx": 7430.93,
-      "checked_at": "2026-12-25T18:44:11.114732+00:00"
+      "checked_at": "2026-12-25T20:03:29.252368+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2364,7 +2366,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-25T18:44:11.755140+00:00",
+      "checked_at": "2026-12-25T20:03:29.724869+00:00",
       "value": 54.67,
       "date": "2026-12-24",
       "market_breadth": {
@@ -4107,7 +4109,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.983,
+      "value": 32.984,
       "date": "2026-12-25",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4470,10 +4472,10 @@
         },
         {
           "date": "2026-12-25",
-          "value": 32.983
+          "value": 32.984
         }
       ],
-      "checked_at": "2026-12-25T18:44:11.114732+00:00",
+      "checked_at": "2026-12-25T20:03:29.252368+00:00",
       "dxy": 106.06
     }
   },
