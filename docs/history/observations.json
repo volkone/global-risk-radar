@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T03:22:41.299310+00:00",
+  "generated_at": "2026-12-25T10:34:01.014131+00:00",
   "record_count": 377,
-  "revision_count": 387,
+  "revision_count": 389,
   "observations": [
     {
       "metric_id": "fx",
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-25",
-      "value": 32.986,
+      "value": 32.983,
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/"
     },
@@ -36,7 +36,7 @@
       "provider": "Yahoo Finance 非官方",
       "scope": "",
       "observation_date": "2026-12-24",
-      "value": 28003.512,
+      "value": 28003.51,
       "unit": "points",
       "source_url": "https://finance.yahoo.com/quote/%5ENDX/"
     },
