@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-27T19:47:38.690575+00:00",
+    "checked_at": "2026-12-27T23:55:02.332629+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,7 +41,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-28",
-    "checked_at": "2026-12-27T19:47:39.197297+00:00",
+    "checked_at": "2026-12-27T23:55:02.800478+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-24",
-      "checked_at": "2026-12-27T19:47:39.197297+00:00",
+      "checked_at": "2026-12-27T23:55:02.800478+00:00",
       "taiex_pct": 2.0629640153,
       "tse": {
         "up": 651,
@@ -359,7 +359,7 @@
     "tw_cash_inst": "2026-12-24T10:33:22.168372+00:00",
     "tw_futures": "2026-12-24T14:04:48.917715+00:00"
   },
-  "updated_utc": "2026-12-27T19:47:39.388339+00:00",
+  "updated_utc": "2026-12-27T23:55:02.969316+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2339,7 +2339,7 @@
       "drawdown_pct": 10.32,
       "reference": "近一年最高收盤價",
       "spx": 7430.93,
-      "checked_at": "2026-12-27T19:47:38.690575+00:00"
+      "checked_at": "2026-12-27T23:55:02.332629+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2358,7 +2358,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-27T19:47:39.195305+00:00",
+      "checked_at": "2026-12-27T23:55:02.798670+00:00",
       "value": 54.67,
       "date": "2026-12-24",
       "market_breadth": {
@@ -4097,7 +4097,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.018,
+      "value": 32.989,
       "date": "2026-12-27",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4460,11 +4460,11 @@
         },
         {
           "date": "2026-12-27",
-          "value": 33.018
+          "value": 32.989
         }
       ],
-      "checked_at": "2026-12-27T19:47:38.690575+00:00",
-      "dxy": 106.06
+      "checked_at": "2026-12-27T23:55:02.332629+00:00",
+      "dxy": 106.13
     }
   },
   "active_alerts": {
