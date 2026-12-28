@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-28T23:32:43.256996+00:00",
+    "checked_at": "2026-12-28T23:55:54.362896+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-29",
-    "checked_at": "2026-12-28T22:28:18.433308+00:00",
+    "checked_at": "2026-12-28T23:55:55.338009+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -240,7 +240,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-28",
-      "checked_at": "2026-12-28T22:28:18.433308+00:00",
+      "checked_at": "2026-12-28T23:55:55.338009+00:00",
       "taiex_pct": -0.4460565478,
       "tse": {
         "up": 260,
@@ -360,12 +360,14 @@
     "tw_cash_inst": "2026-12-28T14:00:44.757956+00:00",
     "tw_futures": "2026-12-28T14:00:44.757956+00:00"
   },
-  "updated_utc": "2026-12-28T23:32:43.262296+00:00",
+  "updated_utc": "2026-12-28T23:55:55.478993+00:00",
   "request_stats": {
-    "requests": 0,
-    "success": 0,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
-    "by_host": {},
+    "by_host": {
+      "query1.finance.yahoo.com": 6
+    },
     "errors": [],
     "skipped": []
   },
@@ -2334,7 +2336,7 @@
       "drawdown_pct": 10.57,
       "reference": "近一年最高收盤價",
       "spx": 7418.97,
-      "checked_at": "2026-12-28T22:28:17.430982+00:00"
+      "checked_at": "2026-12-28T23:55:54.362896+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2353,7 +2355,7 @@
       "capture_status": "waiting",
       "requests": 1,
       "request_limit": 2,
-      "checked_at": "2026-12-28T22:28:18.429946+00:00",
+      "checked_at": "2026-12-28T23:55:55.335687+00:00",
       "value": 54.67,
       "date": "2026-12-24",
       "market_breadth": {
@@ -4429,8 +4431,8 @@
           "value": 33.06
         }
       ],
-      "checked_at": "2026-12-28T22:28:17.430982+00:00",
-      "dxy": 106.4
+      "checked_at": "2026-12-28T23:55:54.362896+00:00",
+      "dxy": 106.42
     }
   },
   "active_alerts": {
