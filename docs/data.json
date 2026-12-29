@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-28T23:55:54.362896+00:00",
+    "checked_at": "2026-12-29T01:55:00.146249+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-29",
-    "checked_at": "2026-12-28T23:55:55.338009+00:00",
+    "checked_at": "2026-12-29T01:55:00.923157+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -238,35 +238,42 @@
       "us_date": "2026-12-28"
     },
     "market": {
-      "mode": "close",
-      "date": "2026-12-28",
-      "checked_at": "2026-12-28T23:55:55.338009+00:00",
-      "taiex_pct": -0.4460565478,
+      "quote_at": "2026-12-29T09:54:00+08:00",
+      "taiex_pct": 1.9551448442,
+      "tpex_pct": 3.0325059715,
+      "relative_pp": 1.0773611273,
+      "gap_pct": 0.9505856034,
+      "mode": "intraday",
+      "date": "2026-12-29",
       "tse": {
-        "up": 260,
-        "down": 735,
-        "flat": 77,
-        "limit_down": 7,
-        "compared": 1072,
-        "down_pct": 68.56,
-        "limit_down_pct": 0.65,
-        "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261228&type=MS&response=json"
+        "up": 172,
+        "down": 59,
+        "flat": 30,
+        "limit_down": 0,
+        "compared": 261,
+        "down_pct": null,
+        "limit_down_pct": null,
+        "members": 1096,
+        "returned": 300,
+        "coverage_pct": 23.81,
+        "limit_coverage_pct": 100.0
       },
       "otc": {
-        "up": 275,
-        "down": 523,
-        "flat": 76,
-        "limit_down": 20,
-        "compared": 874,
-        "down_pct": 59.84,
-        "limit_down_pct": 2.29,
-        "index_pct": -0.4651643581,
-        "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date=2026%2F12%2F28&response=json"
+        "up": 85,
+        "down": 37,
+        "flat": 8,
+        "limit_down": 0,
+        "compared": 130,
+        "down_pct": null,
+        "limit_down_pct": null,
+        "members": 903,
+        "returned": 153,
+        "coverage_pct": 14.4,
+        "limit_coverage_pct": 100.0
       },
-      "tpex_pct": -0.4651643581,
-      "relative_pp": -0.019107810300000028,
-      "gap_pct": -0.1953469004,
-      "gap_source_url": "https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json"
+      "captured_at": "2026-12-29T01:55:50.957858+00:00",
+      "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
+      "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
     "leverage": {
       "date": "2026-12-28",
@@ -346,11 +353,25 @@
       }
     },
     "request_stats": {
-      "requests": 0,
-      "success": 0,
-      "failure": 0,
-      "by_host": {},
-      "errors": [],
+      "requests": 18,
+      "success": 9,
+      "failure": 9,
+      "by_host": {
+        "mis.twse.com.tw": 16,
+        "openapi.twse.com.tw": 1,
+        "www.tpex.org.tw": 1
+      },
+      "errors": [
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError"
+      ],
       "skipped": [],
       "limit": 24
     }
@@ -360,7 +381,7 @@
     "tw_cash_inst": "2026-12-28T14:00:44.757956+00:00",
     "tw_futures": "2026-12-28T14:00:44.757956+00:00"
   },
-  "updated_utc": "2026-12-28T23:55:55.478993+00:00",
+  "updated_utc": "2026-12-29T01:55:51.125198+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2336,15 +2357,15 @@
       "drawdown_pct": 10.57,
       "reference": "近一年最高收盤價",
       "spx": 7418.97,
-      "checked_at": "2026-12-28T23:55:54.362896+00:00"
+      "checked_at": "2026-12-29T01:55:00.146249+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
       "group": "美股",
       "source": "DeanFi / Yahoo Finance 非官方",
       "frequency": "daily",
-      "status": "unavailable",
-      "reason": "HTTPError:HTTP Error 503: Backend.max_conn reached",
+      "status": "ok",
+      "reason": "S&P 500 收盤站上 50 日均線比例；非交易所認證",
       "provider": "DeanFi / Yahoo Finance（非官方）",
       "scope": "S&P 500 成分證券",
       "unit": "%",
@@ -2352,68 +2373,95 @@
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
       "expected_us_session": "2026-12-28",
-      "capture_status": "waiting",
-      "requests": 1,
+      "capture_status": "captured",
+      "requests": 2,
       "request_limit": 2,
-      "checked_at": "2026-12-28T23:55:55.335687+00:00",
-      "value": 54.67,
-      "date": "2026-12-24",
+      "checked_at": "2026-12-29T01:55:00.919523+00:00",
+      "value": 53.88,
+      "date": "2026-12-28",
       "market_breadth": {
         "version": "sp500_breadth_v1",
         "measure": "sp500_above_sma50",
-        "date": "2026-12-24",
+        "date": "2026-12-28",
         "scope": "S&P 500 成分證券",
         "provider": "DeanFi / Yahoo Finance（非官方）",
         "source_official": false,
-        "captured_at_utc": "2026-12-24T22:56:09.679129+00:00",
+        "captured_at_utc": "2026-12-29T01:55:00.919510+00:00",
         "members_reported": 503,
         "stocks_with_latest_close": 503,
         "ma20": {
-          "above": 320,
+          "above": 336,
           "total": 503,
-          "pct": 63.62
+          "pct": 66.8
         },
         "ma50": {
-          "above": 275,
+          "above": 271,
           "total": 503,
-          "pct": 54.67
+          "pct": 53.88
         },
         "ma200": {
-          "above": 299,
+          "above": 305,
           "total": 503,
-          "pct": 59.44
+          "pct": 60.64
         },
         "advance_decline": {
-          "advances": 443,
-          "declines": 60,
-          "unchanged": 0,
+          "advances": 246,
+          "declines": 256,
+          "unchanged": 1,
           "excluded_count": 0
         },
-        "risk_signal": 45.33,
+        "risk_signal": 46.12,
         "ma50_previous_5d": {
-          "date": "2026-12-17",
-          "pct": 36.58
+          "date": "2026-12-18",
+          "pct": 43.34
         },
-        "ma50_change_5d_pp": 18.09,
+        "ma50_change_5d_pp": 10.54,
         "sources": {
           "daily": {
             "url": "https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/advance-decline/daily_breadth.json",
-            "response_sha256": "57595322effd93b24b548d0efd057525cda9f9a9faca1366eadd3e1e94505a56",
-            "retrieved_at_utc": "2026-12-24T22:56:09.275330+00:00",
-            "generated_at_utc": "2026-12-24T22:06:22.575646+00:00"
+            "response_sha256": "0e018b045d344b36a32bd48953c7c04e3ecf1ac6d9d5b1de9bd2d8b8cecf64ee",
+            "retrieved_at_utc": "2026-12-29T01:55:00.791397+00:00",
+            "generated_at_utc": "2026-12-28T22:06:32.771479+00:00"
           },
           "history": {
             "url": "https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/advance-decline/ma_percentage_historical.json",
-            "response_sha256": "fb5e78872092c625f8afd2baf6ec80b1f8e64d94e39de66332a1437ae94cb0db",
-            "retrieved_at_utc": "2026-12-24T22:56:09.679129+00:00",
-            "generated_at_utc": "2026-12-24T22:06:29.863081+00:00"
+            "response_sha256": "29b60bd454f3ff65fea4c05afff28e1c0e137e95116d39eed2a64072d2b73ce5",
+            "retrieved_at_utc": "2026-12-29T01:55:00.919510+00:00",
+            "generated_at_utc": "2026-12-28T22:06:50.364537+00:00"
           }
         },
         "source_limitations": "Same-vendor consistency, not independent security-level certification; denominator uses members with latest close (individual SMA eligibility not exposed)."
       },
-      "history": [],
-      "cache_status": "stale",
-      "last_error": "HTTPError:HTTP Error 503: Backend.max_conn reached",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "value": 29.22
+        },
+        {
+          "date": "2026-12-17",
+          "value": 36.45
+        },
+        {
+          "date": "2026-12-18",
+          "value": 43.14
+        },
+        {
+          "date": "2026-12-21",
+          "value": 42.54
+        },
+        {
+          "date": "2026-12-22",
+          "value": 42.74
+        },
+        {
+          "date": "2026-12-24",
+          "value": 54.67
+        },
+        {
+          "date": "2026-12-28",
+          "value": 53.88
+        }
+      ],
       "sox_ndx": {
         "status": "ok",
         "value": 0.3518,
@@ -4065,15 +4113,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.06,
-      "date": "2026-12-28",
+      "value": 33.043,
+      "date": "2026-12-29",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
       "history": [
-        {
-          "date": "2026-08-23",
-          "value": 31.822
-        },
         {
           "date": "2026-08-24",
           "value": 31.812
@@ -4428,11 +4472,15 @@
         },
         {
           "date": "2026-12-28",
-          "value": 33.06
+          "value": 32.985
+        },
+        {
+          "date": "2026-12-29",
+          "value": 33.043
         }
       ],
-      "checked_at": "2026-12-28T23:55:54.362896+00:00",
-      "dxy": 106.42
+      "checked_at": "2026-12-29T01:55:00.146249+00:00",
+      "dxy": 106.36
     }
   },
   "active_alerts": {
