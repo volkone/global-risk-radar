@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-29T21:28:27.361767+00:00",
-  "snapshot_updated_at": "2026-12-29T21:28:27.180960+00:00",
-  "history_generated_at": "2026-12-29T21:28:27.232362+00:00",
+  "evaluated_at": "2026-12-29T23:39:37.353587+00:00",
+  "snapshot_updated_at": "2026-12-29T23:39:37.193165+00:00",
+  "history_generated_at": "2026-12-29T23:39:37.250895+00:00",
   "summary": {
-    "pass": 12,
+    "pass": 13,
     "caution": 0,
-    "blocked": 8
+    "blocked": 7
   },
   "metrics": {
     "hy": {
@@ -64,16 +64,12 @@
       "warnings": []
     },
     "breadth": {
-      "quality": "blocked",
+      "quality": "pass",
       "source": "breadth",
-      "date": "2026-12-28",
-      "age_days": 2,
+      "date": "2026-12-29",
+      "age_days": 1,
       "expected_date": null,
-      "errors": [
-        "source_not_verified",
-        "stale_cache",
-        "breadth_source_scope_or_completed_session_unverified"
-      ],
+      "errors": [],
       "warnings": []
     },
     "prime": {
@@ -229,21 +225,6 @@
     }
   },
   "issues": [
-    {
-      "metric": "breadth",
-      "severity": "error",
-      "code": "source_not_verified"
-    },
-    {
-      "metric": "breadth",
-      "severity": "error",
-      "code": "stale_cache"
-    },
-    {
-      "metric": "breadth",
-      "severity": "error",
-      "code": "breadth_source_scope_or_completed_session_unverified"
-    },
     {
       "metric": "prime",
       "severity": "error",

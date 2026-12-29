@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-29T21:28:26.200888+00:00",
+    "checked_at": "2026-12-29T23:39:36.321388+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,7 +41,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-30",
-    "checked_at": "2026-12-29T21:28:26.984224+00:00",
+    "checked_at": "2026-12-29T23:39:36.931743+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-29",
-      "checked_at": "2026-12-29T21:28:26.984224+00:00",
+      "checked_at": "2026-12-29T23:39:36.931743+00:00",
       "taiex_pct": 2.3873564378,
       "tse": {
         "up": 832,
@@ -359,7 +359,7 @@
     "tw_cash_inst": "2026-12-29T09:37:18.626970+00:00",
     "tw_futures": "2026-12-29T14:08:13.285308+00:00"
   },
-  "updated_utc": "2026-12-29T21:28:27.180960+00:00",
+  "updated_utc": "2026-12-29T23:39:37.193165+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2339,15 +2339,15 @@
       "drawdown_pct": 11.11,
       "reference": "近一年最高收盤價",
       "spx": 7393.4,
-      "checked_at": "2026-12-29T21:28:26.200888+00:00"
+      "checked_at": "2026-12-29T23:39:36.321388+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
       "group": "美股",
       "source": "DeanFi / Yahoo Finance 非官方",
       "frequency": "daily",
-      "status": "unavailable",
-      "reason": "ValueError:breadth_daily_history_disagree_ma20",
+      "status": "ok",
+      "reason": "S&P 500 收盤站上 50 日均線比例；非交易所認證",
       "provider": "DeanFi / Yahoo Finance（非官方）",
       "scope": "S&P 500 成分證券",
       "unit": "%",
@@ -2355,68 +2355,99 @@
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
       "expected_us_session": "2026-12-29",
-      "capture_status": "waiting",
+      "capture_status": "captured",
       "requests": 2,
       "request_limit": 2,
-      "checked_at": "2026-12-29T21:28:26.982124+00:00",
-      "value": 53.88,
-      "date": "2026-12-28",
+      "checked_at": "2026-12-29T23:39:36.925881+00:00",
+      "value": 52.49,
+      "date": "2026-12-29",
       "market_breadth": {
         "version": "sp500_breadth_v1",
         "measure": "sp500_above_sma50",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "scope": "S&P 500 成分證券",
         "provider": "DeanFi / Yahoo Finance（非官方）",
         "source_official": false,
-        "captured_at_utc": "2026-12-29T01:55:00.919510+00:00",
+        "captured_at_utc": "2026-12-29T23:39:36.925870+00:00",
         "members_reported": 503,
         "stocks_with_latest_close": 503,
         "ma20": {
-          "above": 336,
+          "above": 333,
           "total": 503,
-          "pct": 66.8
+          "pct": 66.2
         },
         "ma50": {
-          "above": 271,
+          "above": 264,
           "total": 503,
-          "pct": 53.88
+          "pct": 52.49
         },
         "ma200": {
-          "above": 305,
+          "above": 298,
           "total": 503,
-          "pct": 60.64
+          "pct": 59.24
         },
         "advance_decline": {
-          "advances": 246,
-          "declines": 256,
-          "unchanged": 1,
+          "advances": 207,
+          "declines": 292,
+          "unchanged": 4,
           "excluded_count": 0
         },
-        "risk_signal": 46.12,
+        "risk_signal": 47.51,
         "ma50_previous_5d": {
-          "date": "2026-12-18",
-          "pct": 43.34
+          "date": "2026-12-21",
+          "pct": 42.74
         },
-        "ma50_change_5d_pp": 10.54,
+        "ma50_change_5d_pp": 9.75,
         "sources": {
           "daily": {
             "url": "https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/advance-decline/daily_breadth.json",
-            "response_sha256": "0e018b045d344b36a32bd48953c7c04e3ecf1ac6d9d5b1de9bd2d8b8cecf64ee",
-            "retrieved_at_utc": "2026-12-29T01:55:00.791397+00:00",
-            "generated_at_utc": "2026-12-28T22:06:32.771479+00:00"
+            "response_sha256": "c9fcd741ac9f641c5d2d2037fdc1e9bd5e2dffc2cd51bab7c92b3d2331e4e627",
+            "retrieved_at_utc": "2026-12-29T23:39:36.860719+00:00",
+            "generated_at_utc": "2026-12-29T22:06:36.901111+00:00"
           },
           "history": {
             "url": "https://raw.githubusercontent.com/DeanFinancials/deanfi-data/main/advance-decline/ma_percentage_historical.json",
-            "response_sha256": "29b60bd454f3ff65fea4c05afff28e1c0e137e95116d39eed2a64072d2b73ce5",
-            "retrieved_at_utc": "2026-12-29T01:55:00.919510+00:00",
-            "generated_at_utc": "2026-12-28T22:06:50.364537+00:00"
+            "response_sha256": "6c77780d514d3a3d1ec47ed06fe31c9e51444147da5a08768321f9132201a7aa",
+            "retrieved_at_utc": "2026-12-29T23:39:36.925870+00:00",
+            "generated_at_utc": "2026-12-29T22:06:48.589365+00:00"
           }
         },
         "source_limitations": "Same-vendor consistency, not independent security-level certification; denominator uses members with latest close (individual SMA eligibility not exposed)."
       },
-      "history": [],
-      "cache_status": "stale",
-      "last_error": "ValueError:breadth_daily_history_disagree_ma20",
+      "history": [
+        {
+          "date": "2026-12-16",
+          "value": 29.22
+        },
+        {
+          "date": "2026-12-17",
+          "value": 36.45
+        },
+        {
+          "date": "2026-12-18",
+          "value": 43.14
+        },
+        {
+          "date": "2026-12-21",
+          "value": 42.54
+        },
+        {
+          "date": "2026-12-22",
+          "value": 42.74
+        },
+        {
+          "date": "2026-12-24",
+          "value": 54.67
+        },
+        {
+          "date": "2026-12-28",
+          "value": 53.88
+        },
+        {
+          "date": "2026-12-29",
+          "value": 52.49
+        }
+      ],
       "sox_ndx": {
         "status": "ok",
         "value": 0.3471,
@@ -4068,7 +4099,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 32.983,
+      "value": 33.005,
       "date": "2026-12-29",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4431,11 +4462,11 @@
         },
         {
           "date": "2026-12-29",
-          "value": 32.983
+          "value": 33.005
         }
       ],
-      "checked_at": "2026-12-29T21:28:26.200888+00:00",
-      "dxy": 106.78
+      "checked_at": "2026-12-29T23:39:36.321388+00:00",
+      "dxy": 106.77
     }
   },
   "active_alerts": {
