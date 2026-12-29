@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-29T03:13:32.128489+00:00",
+    "checked_at": "2026-12-29T04:56:18.486083+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -42,7 +42,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2026-12-29",
-    "checked_at": "2026-12-29T03:13:33.480010+00:00",
+    "checked_at": "2026-12-29T04:56:19.174766+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -238,40 +238,40 @@
       "us_date": "2026-12-28"
     },
     "market": {
-      "quote_at": "2026-12-29T11:12:00+08:00",
-      "taiex_pct": 2.5321135221,
-      "tpex_pct": 4.0191089417,
-      "relative_pp": 1.4869954196,
+      "quote_at": "2026-12-29T12:56:00+08:00",
+      "taiex_pct": 2.3108849828,
+      "tpex_pct": 3.7906324644,
+      "relative_pp": 1.4797474815999996,
       "gap_pct": 0.9505856034,
       "mode": "intraday",
       "date": "2026-12-29",
       "tse": {
-        "up": 805,
-        "down": 168,
-        "flat": 80,
+        "up": 133,
+        "down": 44,
+        "flat": 18,
         "limit_down": 0,
-        "compared": 1053,
-        "down_pct": 15.95,
-        "limit_down_pct": 0.0,
+        "compared": 195,
+        "down_pct": null,
+        "limit_down_pct": null,
         "members": 1096,
-        "returned": 1095,
-        "coverage_pct": 96.08,
-        "limit_coverage_pct": 99.91
+        "returned": 196,
+        "coverage_pct": 17.79,
+        "limit_coverage_pct": 100.0
       },
       "otc": {
-        "up": 466,
-        "down": 154,
-        "flat": 62,
+        "up": 88,
+        "down": 43,
+        "flat": 14,
         "limit_down": 1,
-        "compared": 682,
+        "compared": 145,
         "down_pct": null,
         "limit_down_pct": null,
         "members": 903,
-        "returned": 752,
-        "coverage_pct": 75.53,
+        "returned": 153,
+        "coverage_pct": 16.06,
         "limit_coverage_pct": 100.0
       },
-      "captured_at": "2026-12-29T03:13:54.195835+00:00",
+      "captured_at": "2026-12-29T04:56:54.215580+00:00",
       "index_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw%7Cotc_o00.tw&json=1&delay=0",
       "breadth_source_url": "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
     },
@@ -354,14 +354,18 @@
     },
     "request_stats": {
       "requests": 18,
-      "success": 17,
-      "failure": 1,
+      "success": 13,
+      "failure": 5,
       "by_host": {
         "mis.twse.com.tw": 16,
         "openapi.twse.com.tw": 1,
         "www.tpex.org.tw": 1
       },
       "errors": [
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
+        "mis.twse.com.tw:TimeoutError",
         "mis.twse.com.tw:TimeoutError"
       ],
       "skipped": [],
@@ -373,12 +377,13 @@
     "tw_cash_inst": "2026-12-28T14:00:44.757956+00:00",
     "tw_futures": "2026-12-28T14:00:44.757956+00:00"
   },
-  "updated_utc": "2026-12-29T03:13:54.387961+00:00",
+  "updated_utc": "2026-12-29T04:56:54.462608+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 9,
+    "success": 9,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 3,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -402,15 +407,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 3.55,
-      "date": "2026-12-23",
+      "value": 3.53,
+      "date": "2026-12-24",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "history": [
-        {
-          "date": "2026-08-20",
-          "value": 2.75
-        },
         {
           "date": "2026-08-21",
           "value": 2.7
@@ -766,12 +767,15 @@
         {
           "date": "2026-12-23",
           "value": 3.55
+        },
+        {
+          "date": "2026-12-24",
+          "value": 3.53
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-28T03:17:08.442621+00:00",
-      "change20bp": -22.0,
-      "cache_status": "cached"
+      "checked_at": "2026-12-29T04:56:18.486083+00:00",
+      "change20bp": -24.0
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -781,14 +785,10 @@
       "status": "ok",
       "reason": "尚未接入可靠來源",
       "value": 0.96,
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
       "history": [
-        {
-          "date": "2026-08-20",
-          "value": 0.82
-        },
         {
           "date": "2026-08-21",
           "value": 0.81
@@ -1144,11 +1144,14 @@
         {
           "date": "2026-12-23",
           "value": 0.96
+        },
+        {
+          "date": "2026-12-24",
+          "value": 0.96
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-28T03:17:08.442621+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-29T04:56:18.486083+00:00"
     },
     "vix": {
       "name": "VIX",
@@ -1157,15 +1160,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 15.68,
-      "date": "2026-12-23",
+      "value": 14.82,
+      "date": "2026-12-24",
       "unit": "index",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
       "history": [
-        {
-          "date": "2026-08-20",
-          "value": 16.01
-        },
         {
           "date": "2026-08-21",
           "value": 15.13
@@ -1521,11 +1520,14 @@
         {
           "date": "2026-12-23",
           "value": 15.68
+        },
+        {
+          "date": "2026-12-24",
+          "value": 14.82
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-28T03:17:08.442621+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-29T04:56:18.486083+00:00"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2349,7 +2351,7 @@
       "drawdown_pct": 10.57,
       "reference": "近一年最高收盤價",
       "spx": 7418.97,
-      "checked_at": "2026-12-29T03:13:32.128489+00:00"
+      "checked_at": "2026-12-29T04:56:18.486083+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2368,7 +2370,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-29T03:13:33.477743+00:00",
+      "checked_at": "2026-12-29T04:56:19.171810+00:00",
       "value": 53.88,
       "date": "2026-12-28",
       "market_breadth": {
@@ -4111,7 +4113,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.072,
+      "value": 33.062,
       "date": "2026-12-29",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4474,10 +4476,10 @@
         },
         {
           "date": "2026-12-29",
-          "value": 33.072
+          "value": 33.062
         }
       ],
-      "checked_at": "2026-12-29T03:13:32.128489+00:00",
+      "checked_at": "2026-12-29T04:56:18.486083+00:00",
       "dxy": 106.43
     }
   },

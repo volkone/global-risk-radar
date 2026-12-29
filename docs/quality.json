@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-29T03:13:54.809946+00:00",
-  "snapshot_updated_at": "2026-12-29T03:13:54.387961+00:00",
-  "history_generated_at": "2026-12-29T03:13:54.436469+00:00",
+  "evaluated_at": "2026-12-29T04:56:54.607527+00:00",
+  "snapshot_updated_at": "2026-12-29T04:56:54.462608+00:00",
+  "history_generated_at": "2026-12-29T04:56:54.518758+00:00",
   "summary": {
     "pass": 13,
     "caution": 0,
@@ -12,8 +12,8 @@
     "hy": {
       "quality": "pass",
       "source": "hy",
-      "date": "2026-12-23",
-      "age_days": 6,
+      "date": "2026-12-24",
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -21,8 +21,8 @@
     "ig": {
       "quality": "pass",
       "source": "ig",
-      "date": "2026-12-23",
-      "age_days": 6,
+      "date": "2026-12-24",
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -30,8 +30,8 @@
     "vix": {
       "quality": "pass",
       "source": "vix",
-      "date": "2026-12-23",
-      "age_days": 6,
+      "date": "2026-12-24",
+      "age_days": 5,
       "expected_date": null,
       "errors": [],
       "warnings": []
