@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-29T19:58:07.739870+00:00",
+    "checked_at": "2026-12-29T20:56:11.231001+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -359,14 +359,12 @@
     "tw_cash_inst": "2026-12-29T09:37:18.626970+00:00",
     "tw_futures": "2026-12-29T14:08:13.285308+00:00"
   },
-  "updated_utc": "2026-12-29T19:58:08.436715+00:00",
+  "updated_utc": "2026-12-29T20:56:11.234194+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 0,
+    "success": 0,
     "failure": 0,
-    "by_host": {
-      "query1.finance.yahoo.com": 6
-    },
+    "by_host": {},
     "errors": [],
     "skipped": []
   },
