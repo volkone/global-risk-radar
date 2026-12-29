@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-29T14:08:21.649922+00:00",
+  "generated_at": "2026-12-29T18:02:05.803451+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. This is not independent prospective validation, probability, or trading authorization.",
   "global": {
     "status": "provisional",
-    "score": 25.9,
+    "score": 27.0,
     "coverage": 1.0,
     "min_coverage": 0.85,
     "components": [
@@ -57,11 +57,11 @@
       {
         "metric": "us10y",
         "weight": 5,
-        "signal": 59.17,
+        "signal": 80.83,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-22",
-        "contribution": 2.9585000000000004
+        "observed_date": "2026-12-24",
+        "contribution": 4.0415
       },
       {
         "metric": "breadth",
@@ -77,19 +77,80 @@
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-29T14:08:19.360046+00:00"
+    "as_of": "2026-12-29T18:02:03.143605+00:00"
   },
   "taiwan": {
-    "status": "formal_model_blocked",
-    "score": null,
-    "coverage": 0,
-    "components": [],
-    "formal_model_validated": false,
-    "as_of": null,
+    "status": "authorized_scoped_historical",
+    "score": 52.02288,
+    "coverage": 1.0,
+    "components": [
+      {
+        "metric": "foreign_tx_short_pressure",
+        "label": "外資台指期淨空壓力",
+        "raw_value": 0.8912260584451651,
+        "signal": 99.7134670487106,
+        "eligible": true,
+        "reason": null,
+        "effective_weight": 0.16666666666666666,
+        "contribution": 16.6189111747851
+      },
+      {
+        "metric": "margin_deleveraging_20d",
+        "label": "融資 20 日減槓桿",
+        "raw_value": 3.2427133253893237,
+        "signal": 87.24928366762178,
+        "eligible": true,
+        "reason": null,
+        "effective_weight": 0.16666666666666666,
+        "contribution": 14.541547277936964
+      },
+      {
+        "metric": "institutional_net_selling_5d",
+        "label": "法人現貨 5 日淨賣超",
+        "raw_value": -89586478673.0,
+        "signal": 12.034383954154729,
+        "eligible": true,
+        "reason": null,
+        "effective_weight": 0.16666666666666666,
+        "contribution": 2.005730659025788
+      },
+      {
+        "metric": "twd_depreciation_20d",
+        "label": "台幣 20 日貶值",
+        "raw_value": 0.5780346820809301,
+        "signal": 58.59598853868195,
+        "eligible": true,
+        "reason": null,
+        "effective_weight": 0.16666666666666666,
+        "contribution": 9.765998089780325
+      },
+      {
+        "metric": "hy_oas_widening_20d",
+        "label": "高收益債利差 20 日擴大",
+        "raw_value": -0.2200000000000002,
+        "signal": 17.151607963246555,
+        "eligible": true,
+        "reason": null,
+        "effective_weight": 0.16666666666666666,
+        "contribution": 2.8586013272077593
+      },
+      {
+        "metric": "prior_us_vix_level",
+        "label": "VIX 水準",
+        "raw_value": 15.68,
+        "signal": 37.392550143266476,
+        "eligible": true,
+        "reason": null,
+        "effective_weight": 0.16666666666666666,
+        "contribution": 6.232091690544412
+      }
+    ],
+    "formal_model_validated": true,
+    "as_of": "2026-12-29",
     "quality_gate": {
-      "status": "BLOCKED",
-      "evaluated_for_date": "2026-12-29",
-      "evaluated_at_utc": "2026-12-29T14:08:21.788792+00:00",
+      "status": "PASS",
+      "evaluated_for_date": "2026-12-30",
+      "evaluated_at_utc": "2026-12-29T18:02:05.940044+00:00",
       "checks": [
         {
           "id": "publication",
@@ -129,22 +190,33 @@
         {
           "id": "current_forecast",
           "label": "V2 可追溯前瞻分數",
-          "passed": false,
+          "passed": true,
           "evidence": "storage/prospective/v2/forecasts/2026-12-29.json",
           "forecast_version": "warmstart_v2",
           "protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
-          "reason_code": "missing_current_v2_forecast",
+          "reason_code": "verified_v2_forecast",
           "forecast_session": "2026-12-29",
           "next_session": "2026-12-30",
           "capture_deadline_taipei": "2026-12-30T08:30:00+08:00",
           "valid_until_taipei": "2026-12-30T14:15:00+08:00",
           "calendar_sha256": "79105ac6b3791f16c54a9b37459558e64b00cf83bf1b6a539205ef111ba5ce58",
-          "detail": "尚無本交易日範圍的合格 V2 原始預測紀錄。"
+          "detail": "事前留存、官方交易日、輸入與來源證據雜湊及凍結分數重算一致；此項不等於正式模型授權。",
+          "created_at_utc": "2026-12-29T18:01:51.949566+00:00",
+          "started_at_utc": "2026-12-29T18:01:40.136466+00:00",
+          "signal_observed_session": "2026-12-24",
+          "github_run_id": "52580975104",
+          "forecast_sha256": "152c24e8ceb5542745f736672dd290b799d9d9073c056186a9fa11104b75a5b0",
+          "inputs_sha256": "98a545cf5a5e921702124dc25d10f7051b13c653ff14a58a15c05cf694a372e0",
+          "retained_evidence_sha256": "fcd63a7d756f1db44df68975e704a7444f8ee6f68f3adfd4d7aaaa1c230eb2de",
+          "official_response_evidence_count": 36,
+          "validated_history_input_count": 39,
+          "score": 52.02288,
+          "valid_factors": 6,
+          "source_release_minute_certified": false,
+          "independent_validation_passed": false
         }
       ],
-      "blockers": [
-        "V2 可追溯前瞻分數"
-      ],
+      "blockers": [],
       "source_panel_sha256": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
       "frozen_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
       "forecast_version": "warmstart_v2",
@@ -156,24 +228,24 @@
       "independent_validation_passed": false,
       "live_trading_authorized": false
     },
-    "formal_forecast_sha256": null,
-    "formal_target_session": null,
+    "formal_forecast_sha256": "152c24e8ceb5542745f736672dd290b799d9d9073c056186a9fa11104b75a5b0",
+    "formal_target_session": "2026-12-30",
     "formal_scoring_authorized": true,
     "formal_authorization_sha256": "1420e79f4520cfb8f71e53bd3de10d5ccc8dded113718dd4959e71793ff051f6",
     "formal_scoring_scope": "historical_validation_risk_display_only",
     "formal_validation_basis": "historical_expanding_window",
     "independent_validation_passed": false,
     "live_trading_authorized": false,
-    "reason": "V2 可追溯前瞻分數",
+    "reason": "",
     "latest_research": {
-      "date": "2026-12-28",
-      "score": 59.0033,
-      "signal_date": "2026-12-23",
+      "date": "2026-12-29",
+      "score": 52.02288,
+      "signal_date": "2026-12-24",
       "components": [
         {
           "metric": "foreign_tx_short_pressure",
           "label": "外資台指期淨空壓力",
-          "raw_value": 0.8854356552114295,
+          "raw_value": 0.8912260584451651,
           "signal": 99.7134670487106,
           "eligible": true,
           "reason": null,
@@ -183,7 +255,7 @@
         {
           "metric": "margin_deleveraging_20d",
           "label": "融資 20 日減槓桿",
-          "raw_value": 3.2035632486590027,
+          "raw_value": 3.2427133253893237,
           "signal": 87.24928366762178,
           "eligible": true,
           "reason": null,
@@ -193,12 +265,12 @@
         {
           "metric": "institutional_net_selling_5d",
           "label": "法人現貨 5 日淨賣超",
-          "raw_value": -77877143579.0,
-          "signal": 14.613180515759312,
+          "raw_value": -89586478673.0,
+          "signal": 12.034383954154729,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 2.4355300859598854
+          "contribution": 2.005730659025788
         },
         {
           "metric": "twd_depreciation_20d",
@@ -213,34 +285,34 @@
         {
           "metric": "hy_oas_widening_20d",
           "label": "高收益債利差 20 日擴大",
-          "raw_value": -0.14000000000000012,
-          "signal": 31.240428790199083,
+          "raw_value": -0.2200000000000002,
+          "signal": 17.151607963246555,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 5.206738131699847
+          "contribution": 2.8586013272077593
         },
         {
           "metric": "prior_us_vix_level",
           "label": "VIX 水準",
-          "raw_value": 17.35,
-          "signal": 62.607449856733524,
+          "raw_value": 15.68,
+          "signal": 37.392550143266476,
           "eligible": true,
           "reason": null,
           "effective_weight": 0.16666666666666666,
-          "contribution": 10.434574976122255
+          "contribution": 6.232091690544412
         }
       ],
       "status": "prospective_research_warmstart",
-      "created_at_utc": "2026-12-28T17:49:59.997278+00:00",
-      "next_session": "2026-12-29",
+      "created_at_utc": "2026-12-29T18:01:51.949566+00:00",
+      "next_session": "2026-12-30",
       "warmup_sessions": 23,
       "forecast_version": "warmstart_v2",
       "protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
-      "forecast_sha256": "9800a00929763b1fc18ef3bfbf203c11ece17b852b1918022f82375a516b37f8",
-      "inputs_sha256": "6de3ee4e8652e6dfe468ff77246b8461b5ed49a1ed5ca98293c4d747d46e6a1e",
-      "capture_deadline_taipei": "2026-12-29T08:30:00+08:00",
-      "github_run_id": "52351411621",
+      "forecast_sha256": "152c24e8ceb5542745f736672dd290b799d9d9073c056186a9fa11104b75a5b0",
+      "inputs_sha256": "98a545cf5a5e921702124dc25d10f7051b13c653ff14a58a15c05cf694a372e0",
+      "capture_deadline_taipei": "2026-12-30T08:30:00+08:00",
+      "github_run_id": "52580975104",
       "valid_factors": 6
     },
     "warmstart_error": null,
@@ -299,5 +371,5 @@
     "deprecated": true,
     "use_scope": "inactive_legacy_diagnostic"
   },
-  "formal_model_status": "BLOCKED"
+  "formal_model_status": "PASS"
 }

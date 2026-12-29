@@ -1,7 +1,7 @@
 {
-  "status": "BLOCKED",
-  "evaluated_for_date": "2026-12-29",
-  "evaluated_at_utc": "2026-12-29T14:08:21.788792+00:00",
+  "status": "PASS",
+  "evaluated_for_date": "2026-12-30",
+  "evaluated_at_utc": "2026-12-29T18:02:05.940044+00:00",
   "checks": [
     {
       "id": "publication",
@@ -41,22 +41,33 @@
     {
       "id": "current_forecast",
       "label": "V2 可追溯前瞻分數",
-      "passed": false,
+      "passed": true,
       "evidence": "storage/prospective/v2/forecasts/2026-12-29.json",
       "forecast_version": "warmstart_v2",
       "protocol_sha256": "d6e7381d342fe04ea185b8ea3a36b1871b53d7c5130e1cb1730d328f1d8b0d0f",
-      "reason_code": "missing_current_v2_forecast",
+      "reason_code": "verified_v2_forecast",
       "forecast_session": "2026-12-29",
       "next_session": "2026-12-30",
       "capture_deadline_taipei": "2026-12-30T08:30:00+08:00",
       "valid_until_taipei": "2026-12-30T14:15:00+08:00",
       "calendar_sha256": "79105ac6b3791f16c54a9b37459558e64b00cf83bf1b6a539205ef111ba5ce58",
-      "detail": "尚無本交易日範圍的合格 V2 原始預測紀錄。"
+      "detail": "事前留存、官方交易日、輸入與來源證據雜湊及凍結分數重算一致；此項不等於正式模型授權。",
+      "created_at_utc": "2026-12-29T18:01:51.949566+00:00",
+      "started_at_utc": "2026-12-29T18:01:40.136466+00:00",
+      "signal_observed_session": "2026-12-24",
+      "github_run_id": "52580975104",
+      "forecast_sha256": "152c24e8ceb5542745f736672dd290b799d9d9073c056186a9fa11104b75a5b0",
+      "inputs_sha256": "98a545cf5a5e921702124dc25d10f7051b13c653ff14a58a15c05cf694a372e0",
+      "retained_evidence_sha256": "fcd63a7d756f1db44df68975e704a7444f8ee6f68f3adfd4d7aaaa1c230eb2de",
+      "official_response_evidence_count": 36,
+      "validated_history_input_count": 39,
+      "score": 52.02288,
+      "valid_factors": 6,
+      "source_release_minute_certified": false,
+      "independent_validation_passed": false
     }
   ],
-  "blockers": [
-    "V2 可追溯前瞻分數"
-  ],
+  "blockers": [],
   "source_panel_sha256": "161505e9ee16550400c21749236ab5d4c4eb3690d07003bbf986ba09b48fe472",
   "frozen_protocol_sha256": "5bdab8f8ae59e2081b9ac84e59237a0d6c717b6c7162c5140b6c1136ed45fc08",
   "forecast_version": "warmstart_v2",
