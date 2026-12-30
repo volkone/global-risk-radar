@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-30T14:02:23.554836+00:00",
-  "snapshot_updated_at": "2026-12-30T14:02:23.410860+00:00",
-  "history_generated_at": "2026-12-30T14:02:23.450733+00:00",
+  "evaluated_at": "2026-12-30T15:11:49.329367+00:00",
+  "snapshot_updated_at": "2026-12-30T15:11:49.195648+00:00",
+  "history_generated_at": "2026-12-30T15:11:49.238071+00:00",
   "summary": {
-    "pass": 12,
+    "pass": 13,
     "caution": 0,
-    "blocked": 8
+    "blocked": 7
   },
   "metrics": {
     "hy": {
@@ -188,14 +188,12 @@
       "warnings": []
     },
     "taiex": {
-      "quality": "blocked",
+      "quality": "pass",
       "source": "taiex.tw_price",
-      "date": "2026-12-29",
-      "age_days": 1,
+      "date": "2026-12-30",
+      "age_days": 0,
       "expected_date": null,
-      "errors": [
-        "stale_cache"
-      ],
+      "errors": [],
       "warnings": []
     },
     "fx": {
@@ -361,11 +359,6 @@
       "metric": "inst",
       "severity": "error",
       "code": "missing_unit"
-    },
-    {
-      "metric": "taiex",
-      "severity": "error",
-      "code": "stale_cache"
     }
   ],
   "policy": "Only pass metrics are eligible for automatic risk scoring; caution requires review; blocked excluded."
