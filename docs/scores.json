@@ -1,12 +1,12 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-30T20:52:57.332761+00:00",
+  "generated_at": "2026-12-30T21:25:21.721238+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. This is not independent prospective validation, probability, or trading authorization.",
   "global": {
     "status": "provisional",
-    "score": 26.7,
-    "coverage": 1.0,
+    "score": 24.9,
+    "coverage": 0.9,
     "min_coverage": 0.85,
     "components": [
       {
@@ -16,7 +16,7 @@
         "eligible": true,
         "reason": null,
         "observed_date": "2026-12-28",
-        "contribution": 6.3325
+        "contribution": 7.036111111111111
       },
       {
         "metric": "ig",
@@ -25,7 +25,7 @@
         "eligible": true,
         "reason": null,
         "observed_date": "2026-12-28",
-        "contribution": 1.84
+        "contribution": 2.0444444444444443
       },
       {
         "metric": "vix",
@@ -34,16 +34,16 @@
         "eligible": true,
         "reason": null,
         "observed_date": "2026-12-28",
-        "contribution": 2.0780000000000003
+        "contribution": 2.308888888888889
       },
       {
         "metric": "indices",
         "weight": 20,
-        "signal": 37.03,
+        "signal": 39.17,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-29",
-        "contribution": 7.406000000000001
+        "observed_date": "2026-12-30",
+        "contribution": 8.704444444444446
       },
       {
         "metric": "nfci",
@@ -52,7 +52,7 @@
         "eligible": true,
         "reason": null,
         "observed_date": "2026-12-25",
-        "contribution": 1.298
+        "contribution": 1.4422222222222223
       },
       {
         "metric": "us10y",
@@ -61,23 +61,23 @@
         "eligible": true,
         "reason": null,
         "observed_date": "2026-12-28",
-        "contribution": 3.0
+        "contribution": 3.3333333333333335
       },
       {
         "metric": "breadth",
         "weight": 10,
-        "signal": 47.51,
-        "eligible": true,
-        "reason": null,
+        "signal": null,
+        "eligible": false,
+        "reason": "quality_gate_not_passed",
         "observed_date": "2026-12-29",
-        "raw_value": 52.49,
+        "raw_value": null,
         "source": "DeanFi / Yahoo Finance（非官方）",
         "measure": "sp500_above_sma50",
-        "contribution": 4.7509999999999994
+        "contribution": null
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-30T20:52:53.970827+00:00"
+    "as_of": "2026-12-30T21:25:19.519778+00:00"
   },
   "taiwan": {
     "status": "authorized_scoped_historical",
@@ -150,7 +150,7 @@
     "quality_gate": {
       "status": "PASS",
       "evaluated_for_date": "2026-12-31",
-      "evaluated_at_utc": "2026-12-30T20:52:57.502932+00:00",
+      "evaluated_at_utc": "2026-12-30T21:25:21.834066+00:00",
       "checks": [
         {
           "id": "publication",
