@@ -13,7 +13,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-30T15:11:35.975931+00:00",
+    "checked_at": "2026-12-30T19:31:52.196194+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,8 +41,8 @@
   },
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2026-12-30",
-    "checked_at": "2026-12-30T15:11:37.893867+00:00",
+    "date": "2026-12-31",
+    "checked_at": "2026-12-30T19:31:53.364555+00:00",
     "trading_day": true,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -240,7 +240,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-30",
-      "checked_at": "2026-12-30T15:11:37.893867+00:00",
+      "checked_at": "2026-12-30T19:31:53.364555+00:00",
       "taiex_pct": 0.7774967221,
       "tse": {
         "up": 521,
@@ -326,7 +326,6 @@
           "status": "ok"
         },
         "otc": {
-          "stocks_with_close": 864,
           "ma20": {
             "above": 431,
             "eligible": 736,
@@ -337,6 +336,7 @@
             "eligible": 659,
             "pct": 25.9484
           },
+          "stocks_with_close": 864,
           "ma20_change_5d_pp": -0.95,
           "ma60_change_5d_pp": 4.12,
           "date": "2026-12-30",
@@ -346,13 +346,10 @@
       }
     },
     "request_stats": {
-      "requests": 4,
-      "success": 4,
+      "requests": 0,
+      "success": 0,
       "failure": 0,
-      "by_host": {
-        "www.twse.com.tw": 2,
-        "www.tpex.org.tw": 2
-      },
+      "by_host": {},
       "errors": [],
       "skipped": [],
       "limit": 24
@@ -363,14 +360,14 @@
     "tw_cash_inst": "2026-12-30T14:02:16.094351+00:00",
     "tw_futures": "2026-12-30T14:02:16.094351+00:00"
   },
-  "updated_utc": "2026-12-30T15:11:49.195648+00:00",
+  "updated_utc": "2026-12-30T19:31:53.580495+00:00",
   "request_stats": {
-    "requests": 7,
-    "success": 7,
+    "requests": 8,
+    "success": 8,
     "failure": 0,
     "by_host": {
-      "query1.finance.yahoo.com": 6,
-      "www.twse.com.tw": 1
+      "api.stlouisfed.org": 2,
+      "query1.finance.yahoo.com": 6
     },
     "errors": [],
     "skipped": []
@@ -1526,14 +1523,10 @@
       "status": "ok",
       "reason": "尚未接入可靠來源",
       "value": 5.04,
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
-        {
-          "date": "2026-08-21",
-          "value": 4.74
-        },
         {
           "date": "2026-08-24",
           "value": 4.7
@@ -1873,11 +1866,14 @@
         {
           "date": "2026-12-24",
           "value": 5.04
+        },
+        {
+          "date": "2026-12-28",
+          "value": 5.04
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-29T18:01:54.668991+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-30T19:31:52.196194+00:00"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1886,70 +1882,66 @@
       "frequency": "weekly",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": -0.438,
-      "date": "2026-12-18",
+      "value": -0.458,
+      "date": "2026-12-25",
       "unit": "index",
       "source_url": "https://fred.stlouisfed.org/series/NFCI",
       "history": [
         {
-          "date": "2026-08-21",
-          "value": -0.545
-        },
-        {
           "date": "2026-08-28",
-          "value": -0.543
+          "value": -0.54
         },
         {
           "date": "2026-09-04",
-          "value": -0.538
+          "value": -0.536
         },
         {
           "date": "2026-09-11",
-          "value": -0.531
+          "value": -0.528
         },
         {
           "date": "2026-09-18",
-          "value": -0.52
+          "value": -0.518
         },
         {
           "date": "2026-09-25",
-          "value": -0.508
+          "value": -0.506
         },
         {
           "date": "2026-10-02",
-          "value": -0.495
+          "value": -0.493
         },
         {
           "date": "2026-10-09",
-          "value": -0.483
+          "value": -0.481
         },
         {
           "date": "2026-10-16",
-          "value": -0.471
+          "value": -0.469
         },
         {
           "date": "2026-10-23",
-          "value": -0.459
+          "value": -0.456
         },
         {
           "date": "2026-10-30",
-          "value": -0.449
+          "value": -0.445
         },
         {
           "date": "2026-11-06",
-          "value": -0.439
+          "value": -0.436
         },
         {
           "date": "2026-11-13",
-          "value": -0.433
+          "value": -0.429
         },
         {
           "date": "2026-11-20",
-          "value": -0.427
+          "value": -0.424
         },
         {
           "date": "2026-11-27",
-          "value": -0.426
+          "value": -0.424
         },
         {
           "date": "2026-12-04",
@@ -1957,16 +1949,19 @@
         },
         {
           "date": "2026-12-11",
-          "value": -0.433
+          "value": -0.436
         },
         {
           "date": "2026-12-18",
-          "value": -0.438
+          "value": -0.445
+        },
+        {
+          "date": "2026-12-25",
+          "value": -0.458
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-29T18:01:54.668991+00:00",
-      "cache_status": "cached"
+      "checked_at": "2026-12-30T19:31:52.196194+00:00"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2344,7 +2339,7 @@
       "drawdown_pct": 11.11,
       "reference": "近一年最高收盤價",
       "spx": 7393.4,
-      "checked_at": "2026-12-30T15:11:35.975931+00:00"
+      "checked_at": "2026-12-30T19:31:52.196194+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2363,7 +2358,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-30T15:11:37.891870+00:00",
+      "checked_at": "2026-12-30T19:31:53.361763+00:00",
       "value": 52.49,
       "date": "2026-12-29",
       "market_breadth": {
@@ -4096,12 +4091,7 @@
         }
       },
       "drawdown_pct": 21.57,
-      "reference": "證交所近一年最高收盤價",
-      "yahoo_comparison": {
-        "date": "2026-12-30",
-        "value": 39075.91015625,
-        "status": "ok"
-      }
+      "reference": "證交所近一年最高收盤價"
     },
     "fx": {
       "name": "美元兌新台幣與美元指數",
@@ -4110,7 +4100,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.072,
+      "value": 33.048,
       "date": "2026-12-30",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4473,11 +4463,11 @@
         },
         {
           "date": "2026-12-30",
-          "value": 33.072
+          "value": 33.048
         }
       ],
-      "checked_at": "2026-12-30T15:11:35.975931+00:00",
-      "dxy": 106.83
+      "checked_at": "2026-12-30T19:31:52.196194+00:00",
+      "dxy": 106.88
     }
   },
   "active_alerts": {
