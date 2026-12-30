@@ -1,9 +1,10 @@
 {
-  "session": "2026-12-29",
+  "session": "2026-12-30",
   "attempts": [
     {
-      "started_at": "2026-12-29T14:08:11.813472+00:00",
+      "started_at": "2026-12-30T14:02:14.807423+00:00",
       "sources": [
+        "cash_inst",
         "futures",
         "margin",
         "maint"
