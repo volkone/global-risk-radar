@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T18:46:34.589676+00:00",
-  "record_count": 421,
+  "generated_at": "2026-12-31T19:50:50.044668+00:00",
+  "record_count": 422,
   "revision_count": 417,
   "observations": [
     {
@@ -219,6 +219,15 @@
       "value": 38774.44,
       "unit": "points",
       "source_url": "https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?response=json&date=20261201"
+    },
+    {
+      "metric_id": "us10y",
+      "provider": "FRED official API",
+      "scope": "",
+      "observation_date": "2026-12-29",
+      "value": 5.07,
+      "unit": "%",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
     },
     {
       "metric_id": "vix",
