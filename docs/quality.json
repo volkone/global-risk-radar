@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "evaluated_at": "2026-12-31T03:52:52.532593+00:00",
-  "snapshot_updated_at": "2026-12-31T03:52:52.416873+00:00",
-  "history_generated_at": "2026-12-31T03:52:52.461796+00:00",
+  "evaluated_at": "2026-12-31T10:56:49.326780+00:00",
+  "snapshot_updated_at": "2026-12-31T10:56:49.211564+00:00",
+  "history_generated_at": "2026-12-31T10:56:49.258004+00:00",
   "summary": {
     "pass": 13,
     "caution": 0,
@@ -12,8 +12,8 @@
     "hy": {
       "quality": "pass",
       "source": "hy",
-      "date": "2026-12-28",
-      "age_days": 3,
+      "date": "2026-12-29",
+      "age_days": 2,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -21,8 +21,8 @@
     "ig": {
       "quality": "pass",
       "source": "ig",
-      "date": "2026-12-28",
-      "age_days": 3,
+      "date": "2026-12-29",
+      "age_days": 2,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -30,8 +30,8 @@
     "vix": {
       "quality": "pass",
       "source": "vix",
-      "date": "2026-12-28",
-      "age_days": 3,
+      "date": "2026-12-29",
+      "age_days": 2,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -190,8 +190,8 @@
     "taiex": {
       "quality": "pass",
       "source": "taiex.tw_price",
-      "date": "2026-12-30",
-      "age_days": 1,
+      "date": "2026-12-31",
+      "age_days": 0,
       "expected_date": null,
       "errors": [],
       "warnings": []
@@ -208,9 +208,9 @@
     "inst.cash_inst": {
       "quality": "pass",
       "source": "inst.cash_inst",
-      "date": "2026-12-30",
-      "age_days": 1,
-      "expected_date": "2026-12-30",
+      "date": "2026-12-31",
+      "age_days": 0,
+      "expected_date": "2026-12-31",
       "errors": [],
       "warnings": []
     },
