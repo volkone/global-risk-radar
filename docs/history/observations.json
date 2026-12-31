@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T10:56:49.258004+00:00",
-  "record_count": 418,
+  "generated_at": "2026-12-31T14:04:47.661018+00:00",
+  "record_count": 421,
   "revision_count": 416,
   "observations": [
     {
@@ -21,6 +21,33 @@
       "value": -21414638341.0,
       "unit": "TWD",
       "source_url": "https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json"
+    },
+    {
+      "metric_id": "inst.futures",
+      "provider": "TAIFEX",
+      "scope": "",
+      "observation_date": "2026-12-31",
+      "value": -102910.0,
+      "unit": "口",
+      "source_url": "https://www.taifex.com.tw/cht/3/futContractsDateExcel?queryDate=2026%2F12%2F31&commodityId=TXF&queryType=1"
+    },
+    {
+      "metric_id": "maint",
+      "provider": "TWSE",
+      "scope": "上市櫃整戶信用交易",
+      "observation_date": "2026-12-31",
+      "value": 172.27,
+      "unit": "%",
+      "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/BFIJ3U_TREND?response=json&days=1&date=20261231"
+    },
+    {
+      "metric_id": "margin.margin",
+      "provider": "TWSE",
+      "scope": "TWSE上市市場",
+      "observation_date": "2026-12-31",
+      "value": 421880970000.0,
+      "unit": "TWD",
+      "source_url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?selectType=ALL&response=json"
     },
     {
       "metric_id": "taiex.tw_price",
