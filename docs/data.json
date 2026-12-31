@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2026-12-31T20:43:05.575332+00:00",
+    "checked_at": "2026-12-31T21:00:40.506748+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,7 +41,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2027-01-01",
-    "checked_at": "2026-12-31T19:50:49.752466+00:00",
+    "checked_at": "2026-12-31T21:00:41.053510+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-31",
-      "checked_at": "2026-12-31T19:50:49.752466+00:00",
+      "checked_at": "2026-12-31T21:00:41.053510+00:00",
       "taiex_pct": -0.6158269891,
       "tse": {
         "up": 554,
@@ -359,12 +359,14 @@
     "tw_cash_inst": "2026-12-31T10:56:28.229396+00:00",
     "tw_futures": "2026-12-31T14:04:41.357819+00:00"
   },
-  "updated_utc": "2026-12-31T20:43:05.580108+00:00",
+  "updated_utc": "2026-12-31T21:00:41.315432+00:00",
   "request_stats": {
-    "requests": 0,
-    "success": 0,
+    "requests": 6,
+    "success": 6,
     "failure": 0,
-    "by_host": {},
+    "by_host": {
+      "query1.finance.yahoo.com": 6
+    },
     "errors": [],
     "skipped": []
   },
@@ -1873,7 +1875,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T19:50:48.662022+00:00"
+      "checked_at": "2026-12-31T19:50:48.662022+00:00",
+      "cache_status": "cached"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1961,7 +1964,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T19:50:48.662022+00:00"
+      "checked_at": "2026-12-31T19:50:48.662022+00:00",
+      "cache_status": "cached"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2339,7 +2343,7 @@
       "drawdown_pct": 11.75,
       "reference": "近一年最高收盤價",
       "spx": 7331.44,
-      "checked_at": "2026-12-31T19:50:48.662022+00:00"
+      "checked_at": "2026-12-31T21:00:40.506748+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2358,7 +2362,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2026-12-31T19:50:49.749467+00:00",
+      "checked_at": "2026-12-31T21:00:41.049667+00:00",
       "value": 44.14,
       "date": "2026-12-30",
       "market_breadth": {
@@ -4104,7 +4108,7 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 33.112,
+      "value": 33.116,
       "date": "2026-12-31",
       "unit": "TWD per USD",
       "source_url": "https://finance.yahoo.com/quote/TWD=X/",
@@ -4467,11 +4471,11 @@
         },
         {
           "date": "2026-12-31",
-          "value": 33.112
+          "value": 33.116
         }
       ],
-      "checked_at": "2026-12-31T19:50:48.662022+00:00",
-      "dxy": 107.46
+      "checked_at": "2026-12-31T21:00:40.506748+00:00",
+      "dxy": 107.47
     }
   },
   "active_alerts": {
