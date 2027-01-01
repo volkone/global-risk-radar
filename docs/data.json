@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2027-01-01T08:20:39.449909+00:00",
+    "checked_at": "2027-01-01T17:25:17.036402+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -40,8 +40,8 @@
   },
   "taiwan_crash_watch": {
     "schema_version": 1,
-    "date": "2027-01-01",
-    "checked_at": "2027-01-01T08:20:40.807320+00:00",
+    "date": "2027-01-02",
+    "checked_at": "2027-01-01T17:25:18.331053+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-31",
-      "checked_at": "2027-01-01T08:20:40.807320+00:00",
+      "checked_at": "2027-01-01T17:25:18.331053+00:00",
       "taiex_pct": -0.6158269891,
       "tse": {
         "up": 554,
@@ -359,12 +359,13 @@
     "tw_cash_inst": "2026-12-31T10:56:28.229396+00:00",
     "tw_futures": "2026-12-31T14:04:41.357819+00:00"
   },
-  "updated_utc": "2027-01-01T08:20:41.027113+00:00",
+  "updated_utc": "2027-01-01T17:25:18.487100+00:00",
   "request_stats": {
-    "requests": 6,
-    "success": 6,
+    "requests": 9,
+    "success": 9,
     "failure": 0,
     "by_host": {
+      "api.stlouisfed.org": 3,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -388,15 +389,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 3.51,
-      "date": "2026-12-29",
+      "value": 3.56,
+      "date": "2026-12-30",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "history": [
-        {
-          "date": "2026-08-25",
-          "value": 2.7
-        },
         {
           "date": "2026-08-26",
           "value": 2.67
@@ -752,12 +749,15 @@
         {
           "date": "2026-12-29",
           "value": 3.51
+        },
+        {
+          "date": "2026-12-30",
+          "value": 3.56
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T10:56:28.229396+00:00",
-      "change20bp": -9.0,
-      "cache_status": "cached"
+      "checked_at": "2027-01-01T17:25:17.036402+00:00",
+      "change20bp": 5.0
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -767,14 +767,10 @@
       "status": "ok",
       "reason": "尚未接入可靠來源",
       "value": 0.96,
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
       "history": [
-        {
-          "date": "2026-08-25",
-          "value": 0.81
-        },
         {
           "date": "2026-08-26",
           "value": 0.8
@@ -1130,11 +1126,14 @@
         {
           "date": "2026-12-29",
           "value": 0.96
+        },
+        {
+          "date": "2026-12-30",
+          "value": 0.96
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T10:56:28.229396+00:00",
-      "cache_status": "cached"
+      "checked_at": "2027-01-01T17:25:17.036402+00:00"
     },
     "vix": {
       "name": "VIX",
@@ -1143,15 +1142,11 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 15.55,
-      "date": "2026-12-29",
+      "value": 16.82,
+      "date": "2026-12-30",
       "unit": "index",
       "source_url": "https://fred.stlouisfed.org/series/VIXCLS",
       "history": [
-        {
-          "date": "2026-08-25",
-          "value": 15.45
-        },
         {
           "date": "2026-08-26",
           "value": 15.21
@@ -1507,11 +1502,14 @@
         {
           "date": "2026-12-29",
           "value": 15.55
+        },
+        {
+          "date": "2026-12-30",
+          "value": 16.82
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T10:56:28.229396+00:00",
-      "cache_status": "cached"
+      "checked_at": "2027-01-01T17:25:17.036402+00:00"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -2343,7 +2341,7 @@
       "drawdown_pct": 12.68,
       "reference": "近一年最高收盤價",
       "spx": 7265.61,
-      "checked_at": "2027-01-01T08:20:39.449909+00:00"
+      "checked_at": "2027-01-01T17:25:17.036402+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2362,7 +2360,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2027-01-01T08:20:40.803888+00:00",
+      "checked_at": "2027-01-01T17:25:18.328522+00:00",
       "value": 37.57,
       "date": "2026-12-31",
       "market_breadth": {
@@ -4483,7 +4481,7 @@
           "value": 33.067
         }
       ],
-      "checked_at": "2027-01-01T08:20:39.449909+00:00",
+      "checked_at": "2027-01-01T17:25:17.036402+00:00",
       "dxy": 107.44
     }
   },
