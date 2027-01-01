@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2027-01-01T00:36:08.025221+00:00",
+    "checked_at": "2027-01-01T01:40:22.453796+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,7 +41,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2027-01-01",
-    "checked_at": "2027-01-01T00:36:08.772089+00:00",
+    "checked_at": "2027-01-01T01:40:22.896694+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-31",
-      "checked_at": "2027-01-01T00:36:08.772089+00:00",
+      "checked_at": "2027-01-01T01:40:22.896694+00:00",
       "taiex_pct": -0.6158269891,
       "tse": {
         "up": 554,
@@ -359,7 +359,7 @@
     "tw_cash_inst": "2026-12-31T10:56:28.229396+00:00",
     "tw_futures": "2026-12-31T14:04:41.357819+00:00"
   },
-  "updated_utc": "2027-01-01T00:36:08.959494+00:00",
+  "updated_utc": "2027-01-01T01:40:23.065089+00:00",
   "request_stats": {
     "requests": 6,
     "success": 6,
@@ -2343,7 +2343,7 @@
       "drawdown_pct": 12.68,
       "reference": "近一年最高收盤價",
       "spx": 7265.61,
-      "checked_at": "2027-01-01T00:36:08.025221+00:00"
+      "checked_at": "2027-01-01T01:40:22.453796+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2359,10 +2359,10 @@
       "breadth_measure": "sp500_above_sma50",
       "source_url": "https://github.com/DeanFinancials/deanfi-data",
       "expected_us_session": "2026-12-31",
-      "capture_status": "captured",
-      "requests": 2,
+      "capture_status": "cached",
+      "requests": 0,
       "request_limit": 2,
-      "checked_at": "2027-01-01T00:36:08.767424+00:00",
+      "checked_at": "2027-01-01T01:40:22.894298+00:00",
       "value": 37.57,
       "date": "2026-12-31",
       "market_breadth": {
@@ -2460,6 +2460,7 @@
           "value": 37.57
         }
       ],
+      "cache_status": "cached",
       "sox_ndx": {
         "status": "ok",
         "value": 0.3426,
@@ -4477,7 +4478,7 @@
           "value": 33.067
         }
       ],
-      "checked_at": "2027-01-01T00:36:08.025221+00:00",
+      "checked_at": "2027-01-01T01:40:22.453796+00:00",
       "dxy": 107.45
     }
   },
