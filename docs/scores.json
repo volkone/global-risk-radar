@@ -1,11 +1,11 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-31T21:00:44.762993+00:00",
+  "generated_at": "2027-01-01T00:36:11.578149+00:00",
   "model_status": "separate_global_prototype_and_evidence_gated_taiwan",
   "disclaimer": "Global is provisional; historical Taiwan reconstruction is research-only. Formal Taiwan risk-score display is limited to the explicitly authorized historical-validation scope and a fresh V2 forecast. This is not independent prospective validation, probability, or trading authorization.",
   "global": {
     "status": "provisional",
-    "score": 28.5,
+    "score": 29.8,
     "coverage": 1.0,
     "min_coverage": 0.85,
     "components": [
@@ -39,11 +39,11 @@
       {
         "metric": "indices",
         "weight": 20,
-        "signal": 39.17,
+        "signal": 42.27,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-30",
-        "contribution": 7.8340000000000005
+        "observed_date": "2026-12-31",
+        "contribution": 8.454
       },
       {
         "metric": "nfci",
@@ -66,18 +66,18 @@
       {
         "metric": "breadth",
         "weight": 10,
-        "signal": 55.86,
+        "signal": 62.43,
         "eligible": true,
         "reason": null,
-        "observed_date": "2026-12-30",
-        "raw_value": 44.14,
+        "observed_date": "2026-12-31",
+        "raw_value": 37.57,
         "source": "DeanFi / Yahoo Finance（非官方）",
         "measure": "sp500_above_sma50",
-        "contribution": 5.586
+        "contribution": 6.242999999999999
       }
     ],
     "model_id": "global_breadth_v3",
-    "as_of": "2026-12-31T21:00:41.315432+00:00"
+    "as_of": "2027-01-01T00:36:08.959494+00:00"
   },
   "taiwan": {
     "status": "authorized_scoped_historical",
@@ -150,7 +150,7 @@
     "quality_gate": {
       "status": "PASS",
       "evaluated_for_date": "2027-01-01",
-      "evaluated_at_utc": "2026-12-31T21:00:44.937944+00:00",
+      "evaluated_at_utc": "2027-01-01T00:36:11.705514+00:00",
       "checks": [
         {
           "id": "publication",
