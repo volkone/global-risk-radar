@@ -12,7 +12,7 @@
       }
     ],
     "max_attempts": 2,
-    "checked_at": "2027-01-01T17:25:17.036402+00:00",
+    "checked_at": "2027-01-01T19:52:12.732570+00:00",
     "complete": true,
     "sources": {
       "margin": {
@@ -41,7 +41,7 @@
   "taiwan_crash_watch": {
     "schema_version": 1,
     "date": "2027-01-02",
-    "checked_at": "2027-01-01T17:25:18.331053+00:00",
+    "checked_at": "2027-01-01T19:52:13.819253+00:00",
     "trading_day": false,
     "rule_version": "taiwan-selloff-v1",
     "rule": {
@@ -239,7 +239,7 @@
     "market": {
       "mode": "close",
       "date": "2026-12-31",
-      "checked_at": "2027-01-01T17:25:18.331053+00:00",
+      "checked_at": "2027-01-01T19:52:13.819253+00:00",
       "taiex_pct": -0.6158269891,
       "tse": {
         "up": 554,
@@ -359,13 +359,13 @@
     "tw_cash_inst": "2026-12-31T10:56:28.229396+00:00",
     "tw_futures": "2026-12-31T14:04:41.357819+00:00"
   },
-  "updated_utc": "2027-01-01T17:25:18.487100+00:00",
+  "updated_utc": "2027-01-01T19:52:14.075407+00:00",
   "request_stats": {
-    "requests": 9,
-    "success": 9,
+    "requests": 8,
+    "success": 8,
     "failure": 0,
     "by_host": {
-      "api.stlouisfed.org": 3,
+      "api.stlouisfed.org": 2,
       "query1.finance.yahoo.com": 6
     },
     "errors": [],
@@ -757,7 +757,8 @@
       ],
       "provider": "FRED official API",
       "checked_at": "2027-01-01T17:25:17.036402+00:00",
-      "change20bp": 5.0
+      "change20bp": 5.0,
+      "cache_status": "cached"
     },
     "ig": {
       "name": "美國投資等級債利差",
@@ -1133,7 +1134,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2027-01-01T17:25:17.036402+00:00"
+      "checked_at": "2027-01-01T17:25:17.036402+00:00",
+      "cache_status": "cached"
     },
     "vix": {
       "name": "VIX",
@@ -1509,7 +1511,8 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2027-01-01T17:25:17.036402+00:00"
+      "checked_at": "2027-01-01T17:25:17.036402+00:00",
+      "cache_status": "cached"
     },
     "us10y": {
       "name": "美國10年期公債殖利率",
@@ -1518,8 +1521,8 @@
       "frequency": "daily",
       "status": "ok",
       "reason": "尚未接入可靠來源",
-      "value": 5.07,
-      "date": "2026-12-29",
+      "value": 5.06,
+      "date": "2026-12-30",
       "unit": "%",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "history": [
@@ -1870,11 +1873,14 @@
         {
           "date": "2026-12-29",
           "value": 5.07
+        },
+        {
+          "date": "2026-12-30",
+          "value": 5.06
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T19:50:48.662022+00:00",
-      "cache_status": "cached"
+      "checked_at": "2027-01-01T19:52:12.732570+00:00"
     },
     "nfci": {
       "name": "芝加哥金融情勢指數",
@@ -1962,8 +1968,7 @@
         }
       ],
       "provider": "FRED official API",
-      "checked_at": "2026-12-31T19:50:48.662022+00:00",
-      "cache_status": "cached"
+      "checked_at": "2027-01-01T19:52:12.732570+00:00"
     },
     "indices": {
       "name": "S&P 500 / Nasdaq 100",
@@ -2341,7 +2346,7 @@
       "drawdown_pct": 12.68,
       "reference": "近一年最高收盤價",
       "spx": 7265.61,
-      "checked_at": "2027-01-01T17:25:17.036402+00:00"
+      "checked_at": "2027-01-01T19:52:12.732570+00:00"
     },
     "breadth": {
       "name": "美股市場廣度｜S&P 500 站上50日線",
@@ -2360,7 +2365,7 @@
       "capture_status": "cached",
       "requests": 0,
       "request_limit": 2,
-      "checked_at": "2027-01-01T17:25:18.328522+00:00",
+      "checked_at": "2027-01-01T19:52:13.815463+00:00",
       "value": 37.57,
       "date": "2026-12-31",
       "market_breadth": {
@@ -4481,7 +4486,7 @@
           "value": 33.067
         }
       ],
-      "checked_at": "2027-01-01T17:25:17.036402+00:00",
+      "checked_at": "2027-01-01T19:52:12.732570+00:00",
       "dxy": 107.44
     }
   },
